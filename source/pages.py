@@ -12,7 +12,7 @@ def page(title, desc, search, css, body, js=''):
     h = re.sub(r'<meta name="claude:search" content="[^"]*">', f'<meta name="claude:search" content="{search}">', h)
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', h)
     h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{title}">', h)
-    return (h + css + '\n</style>\n<script>try{const m=localStorage.getItem("alc-site-theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>\n</head>\n<body>\n' + chrome_top + '\n<main>\n' + body + '\n</main>\n' + foot +
+    return (h + css + '\n</style>\n<script>try{const m=localStorage.getItem("alc-site-theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>\n<script>try{if(!sessionStorage.getItem(\"alc-ld\"))document.documentElement.classList.add(\"ld\")}catch(e){}</script>\n<link rel=\"stylesheet\" href=\"assets/motion.css\">\n<script src=\"assets/motion.js\" defer></script>\n</head>\n<body>\n' + chrome_top + '\n<main>\n' + body + '\n</main>\n' + foot +
             '<script>\n{\nconst $=s=>document.querySelector(s);\n$("#yr").textContent=new Date().getFullYear();\n'
             'document.querySelectorAll(".tgl").forEach(b=>b.addEventListener("click",()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("alc-site-theme",n)}catch(e){}}));\n'
             'document.querySelectorAll(".drop a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".menu").open=false}));\n'
@@ -66,7 +66,7 @@ about = page(
     <p class="lede">We trade a focused range: dried red chilli, black pepper, coconut and related spices and coconut products. Each one is bought by grade and checked against a sample before it ships.</p>
     <a class="btn red" href="./#contact">Talk to us</a>
   </div>
-  <img class="ph2" src="images/spices.jpg" alt="Open sacks of spices in a market">
+  <img loading="lazy" decoding="async" class="ph2" src="images/spices.jpg" alt="Open sacks of spices in a market">
 </div></section>
 
 <section class="band alt"><div class="wrap split rev">
@@ -75,7 +75,7 @@ about = page(
     <h2>Fair, reliable trade from the farm gate</h2>
     <p class="lede">To give growers and suppliers a dependable route to international buyers, and to give buyers consistent product, clear terms and documents they can rely on.</p>
   </div>
-  <img class="ph2" src="images/coconut-farm.jpg" alt="Coconut palms on a farm">
+  <img loading="lazy" decoding="async" class="ph2" src="images/coconut-farm.jpg" alt="Coconut palms on a farm">
 </div></section>
 
 <section class="band"><div class="wrap split">
@@ -84,7 +84,7 @@ about = page(
     <h2>A name buyers trust for Indian produce</h2>
     <p class="lede">To grow Alcanza into a trusted trading partner across the Gulf and Asia, known for transparency: every order tracked from day 1 until it reaches the customer's hands.</p>
   </div>
-  <img class="ph2" src="images/ship-sea.jpg" alt="Cargo ship at sea">
+  <img loading="lazy" decoding="async" class="ph2" src="images/ship-sea.jpg" alt="Cargo ship at sea">
 </div></section>
 
 <section class="band alt"><div class="wrap">
@@ -102,8 +102,8 @@ about = page(
   <span class="kick">Our offices</span>
   <h2>Two offices, one team</h2>
   <div class="offices">
-    <div class="off"><img src="images/dubai-creek.jpg" alt="Dhows moored on Dubai Creek"><div><small>United Arab Emirates</small><h3>Dubai</h3><p>Buyer relations, imports into the UAE and local distribution.</p></div></div>
-    <div class="off"><img src="images/coconut-farm.jpg" alt="Coconut palms beside a green field"><div><small>India</small><h3>Thiruvananthapuram (Trivandrum), Kerala</h3><p>Sourcing, supplier network, quality checks and export documentation.</p></div></div>
+    <div class="off"><img loading="lazy" decoding="async" src="images/dubai-creek.jpg" alt="Dhows moored on Dubai Creek"><div><small>United Arab Emirates</small><h3>Dubai</h3><p>Buyer relations, imports into the UAE and local distribution.</p></div></div>
+    <div class="off"><img loading="lazy" decoding="async" src="images/coconut-farm.jpg" alt="Coconut palms beside a green field"><div><small>India</small><h3>Thiruvananthapuram (Trivandrum), Kerala</h3><p>Sourcing, supplier network, quality checks and export documentation.</p></div></div>
   </div>
   <p class="lede" style="margin-top:24px">Email <a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a> or WhatsApp <a href="https://wa.me/917675991956">+91 76759 91956</a>.</p>
 </div></section>
@@ -166,7 +166,7 @@ gallery = page(
   <h2>Want to see your order at every step?</h2>
   <a class="btn" href="./#desk">How we track orders</a>
 </div></section>
-<dialog id="lb" aria-label="Photo viewer"><img id="lbimg" alt=""><p id="lbcap"></p><div class="lbx"><button type="button" id="lbp" aria-label="Previous photo">←</button><button type="button" id="lbc">Close</button><button type="button" id="lbn" aria-label="Next photo">→</button></div></dialog>''',
+<dialog id="lb" aria-label="Photo viewer"><img loading="lazy" decoding="async" id="lbimg" alt=""><p id="lbcap"></p><div class="lbx"><button type="button" id="lbp" aria-label="Previous photo">←</button><button type="button" id="lbc">Close</button><button type="button" id="lbn" aria-label="Next photo">→</button></div></dialog>''',
  '''const figs=[...document.querySelectorAll('.gi')],lb=$('#lb');let cur=0;
 const vis=()=>figs.filter(f=>!f.hidden);
 const show=i=>{const v=vis();cur=(i+v.length)%v.length;const im=v[cur].querySelector('img');$('#lbimg').src=im.src;$('#lbimg').alt=im.alt;$('#lbcap').textContent=im.alt;};

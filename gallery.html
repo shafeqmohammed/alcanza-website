@@ -291,6 +291,9 @@ dialog p{color:#fff;text-align:center;margin:12px 0 0;font-weight:600}
 
 </style>
 <script>try{const m=localStorage.getItem("alc-site-theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+<script>try{if(!sessionStorage.getItem('alc-ld'))document.documentElement.classList.add('ld')}catch(e){}</script>
+<link rel="stylesheet" href="assets/motion.css">
+<script src="assets/motion.js" defer></script>
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -331,7 +334,7 @@ dialog p{color:#fff;text-align:center;margin:12px 0 0;font-weight:600}
   <h2>Want to see your order at every step?</h2>
   <a class="btn" href="./#desk">How we track orders</a>
 </div></section>
-<dialog id="lb" aria-label="Photo viewer"><img id="lbimg" alt=""><p id="lbcap"></p><div class="lbx"><button type="button" id="lbp" aria-label="Previous photo">←</button><button type="button" id="lbc">Close</button><button type="button" id="lbn" aria-label="Next photo">→</button></div></dialog>
+<dialog id="lb" aria-label="Photo viewer"><img loading="lazy" decoding="async" id="lbimg" alt=""><p id="lbcap"></p><div class="lbx"><button type="button" id="lbp" aria-label="Previous photo">←</button><button type="button" id="lbc">Close</button><button type="button" id="lbn" aria-label="Next photo">→</button></div></dialog>
 </main>
 <footer class="band">
   <div class="wrap">
