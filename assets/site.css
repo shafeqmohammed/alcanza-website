@@ -559,7 +559,6 @@ h1,h2,h3{overflow-wrap:break-word}
 @media (max-width:1000px){.sz{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:640px){.sz{grid-template-columns:repeat(2,minmax(0,1fr))}.sizes{padding:18px}}
 
-.reel{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}.reel::-webkit-scrollbar{display:none}.reel .tr{padding-inline:max(5vw,16px)}.reel a{scroll-snap-align:start}
 
 /* ---- phone: drop secondary blocks to cut scrolling (all still on desktop) ---- */
 @media (max-width:640px){
@@ -592,3 +591,8 @@ h1,h2,h3{overflow-wrap:break-word}
 }
 
 @media (max-width:640px){.kgrid>div{width:100%;min-width:0}.kd h2{overflow-wrap:anywhere}}
+
+/* photo strip: auto-scrolls, pauses on hover or touch */
+@media (prefers-reduced-motion:no-preference){.reel .tr{animation:mq 55s linear infinite}.reel:hover .tr,.reel:active .tr,.reel:focus-within .tr{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.reel{overflow-x:auto}}
+@media (max-width:640px){.has-hero #reel{display:block!important}#reel{padding-top:8px!important;padding-bottom:36px!important}#reel .sh{margin-bottom:14px}.reel a{width:46vw}.reel .tr{animation-duration:40s}}

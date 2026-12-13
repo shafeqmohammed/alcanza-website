@@ -266,7 +266,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 </div></section>
 
 <section class="band" id="reel" style="padding-bottom:clamp(40px,5vw,70px)"><div class="wrap"><div class="sh"><span class="kick">Gallery</span><h2>From the farm to the port</h2></div></div>
-  <div class="reel"><div class="tr">{(lambda s: s)(''.join(f'<a href="gallery.html"><img loading="lazy" decoding="async" src="images/{f}.jpg" alt=""><span>{c}</span></a>' for f, c in [('chilli-drying', 'Origin'), ('export', 'Export'), ('b-note-coconut', 'Kerala'), ('warehouse', 'Warehouse'), ('b-spices', 'Market'), ('container-yard', 'Port'), ('b-note-chilli', 'Origin'), ('truck-road', 'Delivery'), ('pepper', 'Products'), ('dubai-creek', 'Dubai')]))}</div></div>
+  <div class="reel"><div class="tr">{(lambda s: s + s.replace('<img ', '<img aria-hidden="true" '))(''.join(f'<a href="gallery.html"><img loading="lazy" decoding="async" src="images/{f}.jpg" alt=""><span>{c}</span></a>' for f, c in [('chilli-drying', 'Origin'), ('export', 'Export'), ('b-note-coconut', 'Kerala'), ('warehouse', 'Warehouse'), ('b-spices', 'Market'), ('container-yard', 'Port'), ('b-note-chilli', 'Origin'), ('truck-road', 'Delivery'), ('pepper', 'Products'), ('dubai-creek', 'Dubai')]))}</div></div>
 </section>
 
 <section class="band qt" id="contact"><div class="wrap">
