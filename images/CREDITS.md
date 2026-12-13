@@ -38,3 +38,5 @@ Image URLs: https://images.unsplash.com/<id>
 | b-note-chilli.jpg | (see source) | photo-1793146886049-0c7fb16e1f09 |
 | b-note-ship.jpg | (see source) | photo-1568347877321-f8935c7dc5a3 |
 | b-note-coconut.jpg | (see source) | photo-1537191072641-5e19cc173c6a |
+| onion.jpg | Pile of red onions | Pexels, "Abundance of Red Onions" by Engin Akyurt (Pexels License) https://www.pexels.com/photo/abundance-of-red-onions-16701914/ |
+| cashew.jpg | Whole cashew kernels | Pexels, "Photo of Cashew Nuts" by Nikita Belokhonov (Pexels License) https://www.pexels.com/photo/photo-of-cashew-nuts-4663476/ |

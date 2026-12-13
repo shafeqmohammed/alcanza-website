@@ -84,7 +84,7 @@ def page(slug, title, desc, body):
     <div><h4>Services</h4><ul><li><a href="./#services">Export from India</a></li><li><a href="./#services">Import into the UAE</a></li><li><a href="./#kerala">Kerala distribution</a></li><li><a href="./#tracking">Order tracking</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a></li><li><a href="{WA}">WhatsApp +91 76759 91956</a></li><li>Dubai, United Arab Emirates</li><li>Thiruvananthapuram, Kerala, India</li><li><a href="{TRADE}" target="_blank" rel="noopener">Trade Desk login ↗</a></li></ul></div>
   </div>
-  <div class="wrap legal"><span>© <span class="yr">2026</span> Alcanza Global Exim LLP</span><span>Photos: Unsplash · Video: Pexels (representative)</span></div>
+  <div class="wrap legal"><span>© <span class="yr">2026</span> Alcanza Global Exim LLP</span><span>Photos: Unsplash and Pexels · Video: Pexels (representative)</span></div>
 </footer>
 <button class="totop" type="button" aria-label="Back to top">↑</button>
 <a class="wa" href="{WA}?text=Hello%20Alcanza%2C%20I%27d%20like%20a%20quote%20for%20" aria-label="Chat on WhatsApp">{WA_SVG}<span>WhatsApp us</span></a>
@@ -103,8 +103,10 @@ P = [
  ('Dried red chilli', 'Teja S17, 334 and Byadgi', '0904 21', 'Guntur, Andhra Pradesh · Byadgi, Karnataka', 'Loose-packed, pressed bales or bags to your spec', 'b-chilli', 'A pile of dried red chillies'),
  ('Black pepper', 'Whole, graded by density', '0904 11', 'Kerala and Karnataka', 'Bags to your spec, e.g. 25 kg or 50 kg', 'b-pepper', 'Whole black peppercorns'),
  ('Coconut', 'Semi-husked, mature', '0801 19', 'Kerala, Karnataka and Tamil Nadu', 'Mesh bags, by the container', 'b-coconut-shells', 'Husked coconuts with coir'),
+ ('Cashew kernels', 'W180, W240, W320, W450 and splits', '0801 32', 'Kollam, Kerala, the home of Indian cashew processing', 'Vacuum-packed tins or pouches, 2 × 10 kg cartons', 'cashew', 'Whole white cashew kernels'),
+ ('Onion', 'Red onion, 40–60 mm and above', '0703 10', 'Nashik, Maharashtra and Karnataka', 'Mesh bags of 10, 25 or 50 kg, by the container', 'onion', 'A pile of red onions'),
 ]
-MORE = ['Cardamom', 'Turmeric', 'Desiccated coconut', 'Coconut oil', 'Cashew kernels', 'Coir products', 'Fresh fruit and vegetables']
+MORE = ['Cardamom', 'Turmeric', 'Desiccated coconut', 'Coconut oil', 'Coir products', 'Fresh fruit and vegetables']
 TS = [('Order and payment', ['Order confirmed (PO signed)', 'Payment terms accepted', 'Advance received or LC opened']),
       ('Procurement and packing', ['Goods bought from supplier', 'Quality check and lab report', 'Packed and labelled']),
       ('Origin and export', ['Container booked', 'Goods loaded into container and sealed', 'Container reached the port', 'Export customs cleared', 'Loaded on vessel, sailed']),
@@ -118,7 +120,7 @@ MK = [('UAE', 'First shipments, January 2027'), ('Oman', 'Next after the UAE'), 
 KROUTE = [('Thiruvananthapuram', 'Hub and warehouse · twice a week', True), ('Kollam', 'Weekly run'), ('Alappuzha', 'Weekly run'), ('Kochi (Ernakulam)', 'Weekly run'), ('Thrissur', 'Fortnightly, from launch'), ('Kozhikode', 'Planned next')]
 KFACTS = [('South and central Kerala', 'Delivery areas at launch'), ('Weekly runs', 'Next-day delivery in Thiruvananthapuram'), ('₹5,000', 'Minimum order value'), ('UPI or bank transfer', '15-day credit for approved accounts')]
 KWHO = ['Supermarkets', 'Kirana and provision stores', 'Hotels and restaurants', 'Bakeries', 'Caterers', 'Food manufacturers']
-KR = [('Dried red chilli, whole', 'Teja S17, stemless', '1 kg, 5 kg, 25 kg', '5 kg'), ('Kashmiri chilli powder', 'Colour grade', '100 g, 250 g, 1 kg', '5 kg'), ('Black pepper, whole', '550 g/l', '100 g, 500 g, 1 kg, 25 kg', '5 kg'), ('Turmeric powder', 'Curcumin 3% or more', '100 g, 250 g, 1 kg, 10 kg', '10 kg'), ('Coriander powder', 'Machine cleaned', '250 g, 1 kg, 10 kg', '10 kg'), ('Desiccated coconut', 'Fine, high fat', '500 g, 1 kg, 25 kg', '10 kg'), ('Coconut oil', 'Cold-pressed', '500 ml, 1 l, 5 l, 15 kg tin', '20 l')]
+KR = [('Dried red chilli, whole', 'Teja S17, stemless', '1 kg, 5 kg, 25 kg', '5 kg'), ('Kashmiri chilli powder', 'Colour grade', '100 g, 250 g, 1 kg', '5 kg'), ('Black pepper, whole', '550 g/l', '100 g, 500 g, 1 kg, 25 kg', '5 kg'), ('Turmeric powder', 'Curcumin 3% or more', '100 g, 250 g, 1 kg, 10 kg', '10 kg'), ('Coriander powder', 'Machine cleaned', '250 g, 1 kg, 10 kg', '10 kg'), ('Desiccated coconut', 'Fine, high fat', '500 g, 1 kg, 25 kg', '10 kg'), ('Cashew kernels', 'W320 and W240', '250 g, 500 g, 1 kg, 10 kg tin', '5 kg'), ('Onion', 'Red, medium', '5 kg, 10 kg, 25 kg bags', '50 kg'), ('Coconut oil', 'Cold-pressed', '500 ml, 1 l, 5 l, 15 kg tin', '20 l')]
 WHY = [('check', 'Sample first', 'You see and test the product before you commit to a container.'), ('doc', 'Documents that clear', 'Phytosanitary certificate, certificate of origin and lab reports prepared for your customs.'), ('user', 'One named contact', 'A real person on WhatsApp and email from enquiry to delivery.'), ('track', 'Tracked in 19 steps', 'Dates, photos and videos at every stage in our Alcanza Trade app.')]
 
 # ---------------- home ----------------
@@ -143,7 +145,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
       <div class="hs on" data-d="9" aria-roledescription="slide" aria-label="1 of 3">
         <span class="kick">Export from India</span>
         <h1>Spices and coconut, from the farm gate <em>to your port.</em></h1>
-        <p>Black pepper, dried red chilli and coconut, sourced at origin, checked against your specification and shipped on FOB, CFR or CIF terms.</p>
+        <p>Black pepper, dried red chilli, coconut, cashew kernels and onion, sourced at origin, checked against your specification and shipped on FOB, CFR or CIF terms.</p>
         <div class="ctas"><a class="btn red" href="#contact" data-type="export">Get an export quote <span class="ar">→</span></a><button class="play" type="button" data-reel="{REEL}"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i>Watch how we ship</button></div>
       </div>
       <div class="hs" data-d="9" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
@@ -185,14 +187,14 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 </div></section>
 
 <section class="band counters" aria-label="Alcanza in numbers"><div class="wrap">
-  <div class="ct"><b>3<sup>+</sup></b><span>Core export products: chilli, pepper and coconut</span></div>
+  <div class="ct"><b>5</b><span>Core export products: chilli, pepper, coconut, cashew and onion</span></div>
   <div class="ct"><b>4</b><span>First export markets: UAE, Oman, Qatar, Malaysia</span></div>
   <div class="ct"><b>19</b><span>Tracking steps logged on every order</span></div>
   <div class="ct"><b>2</b><span>Offices: Dubai and Thiruvananthapuram</span></div>
 </div></section>
 
 <section class="band" id="products"><div class="wrap">
-  <div class="sh center"><span class="kick">What we ship</span><h2>Three products we know well</h2><p class="lede">Grades, packing and specifications are agreed per order and confirmed against a sample before shipment.</p></div>
+  <div class="sh center"><span class="kick">What we ship</span><h2>Spices, coconut, cashew and onion</h2><p class="lede">Grades, packing and specifications are agreed per order and confirmed against a sample before shipment.</p></div>
   <div class="pgrid">{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">HS {hs}</span></div><div class="body"><h3>{n}</h3><dl><dt>Grades</dt><dd>{g}</dd><dt>Origin</dt><dd>{o}</dd><dt>Packing</dt><dd>{pk}</dd></dl><a class="btn ink" href="#contact" data-product="{n}" data-type="export">Quote for {n.lower()} <span class="ar">→</span></a></div></article>""" for n, g, hs, o, pk, img, alt in P)}</div>
   <div class="more"><span class="muted">Also on request:</span>{''.join(f'<span class="chip">{m}</span>' for m in MORE)}</div>
 </div></section>
@@ -316,7 +318,7 @@ about = f'''<section class="ptitle">
     <span class="kick">Who we are</span>
     <h2>Rooted in Kerala, trading from Dubai</h2>
     <p class="lede">Alcanza Global Exim LLP is an India-registered export and import company. Our office in Thiruvananthapuram works with farmers, aggregators and processors across Kerala and South India, and runs our Kerala distribution. Our Dubai office looks after buyers in the UAE and the wider Gulf.</p>
-    <p class="lede">We trade a focused range: dried red chilli, black pepper, coconut and related spice and coconut products. Each one is bought by grade and checked against a sample before it ships.</p>
+    <p class="lede">We trade a focused range: dried red chilli, black pepper, coconut, cashew kernels and onion, plus related spice and coconut products. Each one is bought by grade and checked against a sample before it ships.</p>
     <a class="btn red" href="./#contact">Talk to us <span class="ar">→</span></a>
   </div>
   <img loading="lazy" decoding="async" class="ph2" src="images/spices.jpg" alt="Open sacks of spices in a market">
@@ -384,7 +386,7 @@ G = [
  ('chilli', 'Dried red chillies', 'origin'), ('b-hero-chilli', 'Dried red chillies, close up', 'origin'), ('chilli-drying', 'Chillies drying in the sun', 'origin'), ('b-note-chilli', 'Dried chillies in woven market baskets', 'origin'),
  ('chilli-plant', 'Red chillies on the plant', 'origin'), ('pepper', 'Whole black peppercorns', 'origin'), ('b-pepper', 'Black peppercorns, close up', 'origin'), ('coconut', 'Husked coconuts', 'origin'),
  ('b-coconut', 'Halved white coconuts', 'origin'), ('coconuts-brown', 'Husked coconut halves on coir fibre', 'origin'), ('b-coconut-shells', 'Husked coconuts with coir', 'origin'),
- ('coconut-farm', 'Coconut palms in Kerala country', 'origin'), ('b-note-coconut', 'Green coconuts on a palm', 'origin'), ('spices', 'Spices at market', 'origin'), ('b-spices', 'Market trays of ground spices', 'origin'),
+ ('cashew', 'Whole cashew kernels', 'origin'), ('onion', 'Red onions', 'origin'), ('coconut-farm', 'Coconut palms in Kerala country', 'origin'), ('b-note-coconut', 'Green coconuts on a palm', 'origin'), ('spices', 'Spices at market', 'origin'), ('b-spices', 'Market trays of ground spices', 'origin'),
 ]
 CAT = {'export': 'Export shipments', 'import': 'Import and UAE', 'local': 'Warehouse and distribution', 'origin': 'Origin and products'}
 items = ''.join(f'<figure class="gi" data-c="{c}"><button type="button" aria-label="Open photo: {cap}"><img loading="lazy" decoding="async" src="images/{f}.jpg" alt="{cap}"><figcaption><small>{CAT[c]}</small>{cap}</figcaption></button></figure>' for f, cap, c in G)
@@ -404,7 +406,7 @@ gallery = f'''<section class="ptitle">
 <dialog class="lb" aria-label="Photo viewer"><img id="lbimg" alt=""><p id="lbcap"></p><div class="lbx"><button type="button" id="lbp" aria-label="Previous photo">←</button><button type="button" id="lbc">Close</button><button type="button" id="lbn" aria-label="Next photo">→</button></div></dialog>'''
 
 pages = {
- 'index.html': page('home', 'Alcanza Global Exim · Spices and coconut from origin to your port', 'Alcanza Global Exim LLP exports black pepper, dried red chilli (Teja S17, 334, Byadgi) and coconut from India on FOB, CFR and CIF terms, imports into the UAE, and distributes across Kerala. Every order tracked in 19 steps.', home),
+ 'index.html': page('home', 'Alcanza Global Exim · Spices and coconut from origin to your port', 'Alcanza Global Exim LLP exports black pepper, dried red chilli (Teja S17, 334, Byadgi), coconut, cashew kernels and onion from India on FOB, CFR and CIF terms, imports into the UAE, and distributes across Kerala. Every order tracked in 19 steps.', home),
  'about.html': page('about', 'About us · Alcanza Global Exim', 'About Alcanza Global Exim LLP: export, import and Kerala distribution of Indian spices and coconut, with offices in Dubai and Thiruvananthapuram.', about),
  'gallery.html': page('gallery', 'Gallery · Alcanza Global Exim', 'Photos of export and import shipments, warehouse and distribution, and the spices and coconut Alcanza Global Exim trades.', gallery),
 }
