@@ -19,7 +19,7 @@ header{transition:box-shadow .3s ease,background-color .3s ease}
 header.scrolled{box-shadow:0 6px 24px rgba(10,14,30,.12)}
 
 /* live dot */
-.alive{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2FBF71;margin-bottom:12px}
+.alive{display:flex;width:fit-content;align-items:center;gap:8px;font:700 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2FBF71;margin-bottom:12px}
 .alive::before{content:"";width:9px;height:9px;border-radius:50%;background:#2FBF71;box-shadow:0 0 0 0 rgba(47,191,113,.6)}
 
 /* hover polish (works with or without motion) */

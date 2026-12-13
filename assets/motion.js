@@ -55,13 +55,13 @@
     if(RM||!('IntersectionObserver' in window))return;
 
     /* scroll reveals */
-    var groups=['.ways','.pgrid','.cards','#svc','#cats','#ngrid','#stats','#why','.grid','.steps','.terms','.vals','.mlist','.doclist','.dpoints','.proc','.ticks'];
-    var singles='section h2,section .lede,section .kick,section .tag,.wimg,.ph2,.note,.redband .wrap>*,.ptitle .wrap>*,.split>*,.track,.ct form,.ct .wrap>div,.legal';
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
-    function mark(el,cls,delay){if(el.closest('.hero,.slider,#ald')||el.classList.contains('rv'))return;el.classList.add('rv');if(cls)el.classList.add(cls);if(delay)el.style.setProperty('--d',delay+'s');io.observe(el)}
+    var groups=['.strip .wrap','.pgrid','.cards','.feat','.terms','.proc','.kfacts','.who','.doclist','.offices','.tl','.mv','.ticks','.dpoints','.counters .wrap','.more','.cinfo','footer.site .cols','#grid','.filters'];
+    var singles='section h2,section .lede,section .kick,.sh .btn,.ph2,.note,.route,.krange,.track,.panel,.mkimg,.stackimg,.cta .wrap>*,.ptitle .wrap>*,.split>*,[data-rv]';
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('rv','in','rv-l','rv-r','rv-z');t.style.removeProperty('--d')},1100+(parseFloat(t.style.getPropertyValue('--d'))||0)*1000)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    function mark(el,cls,delay){if(el.closest('.hero,#ald,.qt .info>.kick')||el.classList.contains('rv'))return;el.classList.add('rv');if(cls)el.classList.add(cls);if(delay)el.style.setProperty('--d',delay+'s');io.observe(el)}
     function scan(){
-      groups.forEach(function(g){d.querySelectorAll(g).forEach(function(box){[].forEach.call(box.children,function(c,i){mark(c,box.matches('.grid,#cats,#ngrid')?'rv-z':'',Math.min(i,8)*.08)})})});
-      d.querySelectorAll(singles).forEach(function(el,i){var c='';if(el.parentNode&&el.parentNode.classList&&el.parentNode.classList.contains('split'))c=el.previousElementSibling?'rv-r':'rv-l';mark(el,c,0)});
+      groups.forEach(function(g){d.querySelectorAll(g).forEach(function(box){[].forEach.call(box.children,function(c,i){mark(c,box.matches('#grid,.pgrid,.offices')?'rv-z':'',Math.min(i,8)*.08)})})});
+      d.querySelectorAll(singles).forEach(function(el,i){var c='';if(el.dataset&&el.dataset.rv)c='rv-'+el.dataset.rv;else if(el.parentNode&&el.parentNode.classList&&(el.parentNode.classList.contains('split')||el.parentNode.classList.contains('ab')||el.parentNode.classList.contains('why')||el.parentNode.classList.contains('kgrid')))c=el.previousElementSibling?'rv-r':'rv-l';mark(el,c,0)});
     }
     scan();setTimeout(scan,400);
 
@@ -73,7 +73,7 @@
       tn.nodeValue=m[1]+'0'+m[3];requestAnimationFrame(f);
     }
     var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);co.unobserve(e.target)}})},{threshold:.6});
-    setTimeout(function(){d.querySelectorAll('.st b,.facts li b,[data-count]').forEach(function(b){co.observe(b)})},50);
+    setTimeout(function(){d.querySelectorAll('.ct b,[data-count]').forEach(function(b){co.observe(b)})},50);
 
     /* tracking steps light up in order */
     setTimeout(function(){
