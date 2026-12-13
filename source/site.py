@@ -10,7 +10,8 @@ LOGO = R('source/logo.svg').replace('fill="#14171f"', 'fill="currentColor"').rep
 ICON = urllib.parse.quote(R('source/icon.svg'))
 TRADE = 'https://shafeqmohammed.github.io/Alcanza-trade-desk/'
 WA = 'https://wa.me/917675991956'
-HAS_VIDEO = all(os.path.exists(os.path.join(ROOT, f'video/{n}.mp4')) for n in ('hero-port', 'hero-spice', 'hero-truck'))
+VID = lambda n: os.path.exists(os.path.join(ROOT, f'video/{n}.mp4'))
+HAS_VIDEO = VID('hero-port')
 
 I = {  # stroke icons, 24x24
  'ship': '<path d="M3 17l2 4h14l2-4H3Z"/><path d="M5 16V9h14v7"/><path d="M9 9V5h6v4"/>',
@@ -83,7 +84,7 @@ def page(slug, title, desc, body):
     <div><h4>Services</h4><ul><li><a href="./#services">Export from India</a></li><li><a href="./#services">Import into the UAE</a></li><li><a href="./#kerala">Kerala distribution</a></li><li><a href="./#tracking">Order tracking</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a></li><li><a href="{WA}">WhatsApp +91 76759 91956</a></li><li>Dubai, United Arab Emirates</li><li>Thiruvananthapuram, Kerala, India</li><li><a href="{TRADE}" target="_blank" rel="noopener">Trade Desk login ↗</a></li></ul></div>
   </div>
-  <div class="wrap legal"><span>© <span class="yr">2026</span> Alcanza Global Exim LLP</span><span>Photos and video: Unsplash, Pexels and Mixkit (representative)</span></div>
+  <div class="wrap legal"><span>© <span class="yr">2026</span> Alcanza Global Exim LLP</span><span>Photos: Unsplash · Video: Pexels (representative)</span></div>
 </footer>
 <button class="totop" type="button" aria-label="Back to top">↑</button>
 <a class="wa" href="{WA}?text=Hello%20Alcanza%2C%20I%27d%20like%20a%20quote%20for%20" aria-label="Chat on WhatsApp">{WA_SVG}<span>WhatsApp us</span></a>
@@ -125,15 +126,15 @@ def hero_media():
     clips = [('hero-port', 'hero'), ('hero-spice', 'b-hero-chilli'), ('hero-truck', 'b-hero-warehouse')]
     out = []
     for i, (v, img) in enumerate(clips):
-        if HAS_VIDEO:
+        if VID(v):
             poster = f'video/{v}.jpg' if os.path.exists(os.path.join(ROOT, f'video/{v}.jpg')) else f'images/{img}.jpg'
             src = f' src="video/{v}.mp4"' if i == 0 else f' data-src="video/{v}.mp4"'
-            out.append(f'<video{src} poster="{poster}" muted playsinline preload="{"auto" if i == 0 else "none"}" aria-hidden="true"{" class=on" if i == 0 else ""}></video>')
+            out.append(f'<video{src} poster="{poster}" muted loop playsinline preload="{"auto" if i == 0 else "none"}" aria-hidden="true"{" class=on" if i == 0 else ""}></video>')
         else:
             out.append(f'<img src="images/{img}.jpg" alt=""{" fetchpriority=high" if i == 0 else " loading=lazy"} decoding="async"{" class=on" if i == 0 else ""}>')
     return ''.join(out)
 
-REEL = ','.join(f'video/{v}.mp4' for v in ('hero-port', 'hero-spice', 'hero-truck')) if HAS_VIDEO else ''
+REEL = ','.join(f'video/{v}.mp4' for v in ('hero-port', 'hero-spice', 'hero-truck') if VID(v))
 
 home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Highlights">
   <div class="media">{hero_media()}</div>
