@@ -30,7 +30,7 @@ I = {  # stroke icons, 24x24
 ico = lambda k, c='': f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"{" class=%s" % chr(34)+c+chr(34) if c else ""}>{I[k]}</svg>'
 WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg>'
 
-NAV = [('./', 'Home', 'home'), ('./#services', 'Services', ''), ('./#products', 'Products', ''), ('./#packaging', 'Packaging', ''), ('./#kerala', 'Kerala supply', ''), ('./#tracking', 'Tracking', ''), ('about.html', 'About', 'about'), ('gallery.html', 'Gallery', 'gallery'), ('./#contact', 'Contact', '')]
+NAV = [('./', 'Home', 'home'), ('./#services', 'Services', ''), ('./#products', 'Products', ''), ('./#kerala', 'Kerala supply', ''), ('./#tracking', 'Tracking', ''), ('about.html', 'About', 'about'), ('gallery.html', 'Gallery', 'gallery'), ('./#contact', 'Contact', '')]
 
 
 def page(slug, title, desc, body):
@@ -202,14 +202,13 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 </div></section>
 
 <section class="band" id="products"><div class="wrap">
-  <div class="sh center"><span class="kick">What we ship</span><h2>Spices, coconut, cashew and onion</h2><p class="lede">Grades, packing and specifications are agreed per order and confirmed against a sample before shipment.</p></div>
-  <div class="pgrid">{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">HS {hs}</span></div><div class="body"><h3>{n}</h3><dl><dt>Grades</dt><dd>{g}</dd><dt>Origin</dt><dd>{o}</dd><dt>Packing</dt><dd>{pk}</dd></dl><a class="btn ink" href="#contact" data-product="{n}" data-type="export">Quote for {n.lower()} <span class="ar">→</span></a></div></article>""" for n, g, hs, o, pk, img, alt in P)}</div>
+  <div class="sh center"><span class="kick">Our products</span><h2>Spices, nuts, onion and food packaging</h2><p class="lede">Grades, packing and specifications are agreed per order and confirmed against a sample before shipment. Food packaging comes in plastic, aluminium and paper.</p></div>
+  <div class="pgrid">{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">HS {hs}</span></div><div class="body"><h3>{n}</h3><dl><dt>Grades</dt><dd>{g}</dd><dt>Origin</dt><dd>{o}</dd><dt>Packing</dt><dd>{pk}</dd></dl><a class="btn ink" href="#contact" data-product="{n}" data-type="export">Quote for {n.lower()} <span class="ar">→</span></a></div></article>""" for n, g, hs, o, pk, img, alt in P)}{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">Packaging</span></div><div class="body"><h3>{n}</h3><p class="muted" style="font-size:15px">{t}</p><a class="btn ink" href="#packaging">See sizes <span class="ar">→</span></a></div></article>""" for n, t, img, alt in PACK)}</div>
   <div class="more"><span class="muted">Also on request:</span>{''.join(f'<span class="chip">{m}</span>' for m in MORE)}</div>
 </div></section>
 
 <section class="band alt" id="packaging"><div class="wrap">
-  <div class="sh"><span class="kick">Food packaging</span><h2>Containers, aluminium and paper for food businesses</h2><p class="lede">Alongside our spices, we supply food packaging to restaurants, cloud kitchens, caterers, bakeries and stores. Available in plastic, aluminium and paper, in the sizes kitchens use every day.</p></div>
-  <div class="pgrid pk">{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"></div><div class="body"><h3>{n}</h3><p class="muted" style="font-size:15px">{t}</p><a class="btn ink" href="#contact" data-product="{n}" data-type="local">Ask for prices <span class="ar">→</span></a></div></article>""" for n, t, img, alt in PACK)}</div>
+  <div class="sh"><span class="kick">Food packaging</span><h2>Food containers in every size kitchens use</h2><p class="lede">Alongside our spices, we supply food packaging to restaurants, cloud kitchens, caterers, bakeries and stores. Available in plastic, aluminium and paper, in the sizes kitchens use every day.</p></div>
   <div class="sizes"><h3>Container sizes: RO (round) and RE (rectangular)</h3><div class="sz">{''.join(f'<a href="#contact" data-product="Food container {c}" data-type="local"><b>{c}</b><span>{sh}</span><small>{oz} · {ml.replace('about ', '~')}</small></a>' for c, sh, oz, ml in SIZES)}</div><p class="note">Available in plastic, aluminium and paper. Tell us the size, material and quantity, and we will quote by the carton.</p></div>
 </div></section>
 
@@ -267,7 +266,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 </div></section>
 
 <section class="band" style="padding-bottom:clamp(40px,5vw,70px)"><div class="wrap"><div class="sh"><span class="kick">Gallery</span><h2>From the farm to the port</h2></div></div>
-  <div class="reel"><div class="tr">{(lambda s: s + s)(''.join(f'<a href="gallery.html"><img loading="lazy" decoding="async" src="images/{f}.jpg" alt=""><span>{c}</span></a>' for f, c in [('chilli-drying', 'Origin'), ('export', 'Export'), ('b-note-coconut', 'Kerala'), ('warehouse', 'Warehouse'), ('b-spices', 'Market'), ('container-yard', 'Port'), ('b-note-chilli', 'Origin'), ('truck-road', 'Delivery'), ('pepper', 'Products'), ('dubai-creek', 'Dubai')]))}</div></div>
+  <div class="reel"><div class="tr">{(lambda s: s)(''.join(f'<a href="gallery.html"><img loading="lazy" decoding="async" src="images/{f}.jpg" alt=""><span>{c}</span></a>' for f, c in [('chilli-drying', 'Origin'), ('export', 'Export'), ('b-note-coconut', 'Kerala'), ('warehouse', 'Warehouse'), ('b-spices', 'Market'), ('container-yard', 'Port'), ('b-note-chilli', 'Origin'), ('truck-road', 'Delivery'), ('pepper', 'Products'), ('dubai-creek', 'Dubai')]))}</div></div>
 </section>
 
 <section class="band qt" id="contact"><div class="wrap">

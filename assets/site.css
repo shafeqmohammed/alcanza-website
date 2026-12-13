@@ -156,7 +156,7 @@ html[data-theme=dark] .menu summary{background:#fff;color:#14171F}
 @media (max-width:860px){.counters .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
 
 /* products */
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .pc{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
 .pc .im{position:relative;overflow:hidden;aspect-ratio:4/3;background:#2A2E39}
 .pc .im img{width:100%;height:100%;object-fit:cover}
@@ -166,7 +166,8 @@ html[data-theme=dark] .menu summary{background:#fff;color:#14171F}
 .pc dt{color:var(--mute)}.pc dd{margin:0;font-weight:500}
 .pc .btn{margin-top:auto;align-self:flex-start}
 .more{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:30px}
-@media (max-width:960px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.pgrid{grid-template-columns:1fr}}
 
 /* Kerala distribution */
@@ -403,8 +404,6 @@ dialog.lb p{color:#fff;text-align:center;margin:12px 0 0;font-weight:600}
 @media (prefers-reduced-motion:no-preference){
   .marq .tr{animation:mq 38s linear infinite}
   .marq.ink .tr{animation-direction:reverse;animation-duration:46s}
-  .reel .tr{animation:mq 60s linear infinite}
-  .reel:hover .tr{animation-play-state:paused}
   @keyframes mq{to{transform:translateX(-50%)}}
   .play i::before{animation:ring 2.2s ease-out infinite}
   .play i::after{animation:ring 2.2s 1.1s ease-out infinite}
@@ -559,3 +558,5 @@ h1,h2,h3{overflow-wrap:break-word}
 .sizes .note{margin:16px 0 0}
 @media (max-width:1000px){.sz{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:640px){.sz{grid-template-columns:repeat(2,minmax(0,1fr))}.sizes{padding:18px}}
+
+.reel{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}.reel::-webkit-scrollbar{display:none}.reel .tr{padding-inline:max(5vw,16px)}.reel a{scroll-snap-align:start}

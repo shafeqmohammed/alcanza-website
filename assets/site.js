@@ -19,13 +19,6 @@ $$('.hs h1,.hs .h1').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEac
 /* header sits transparent over the hero until you scroll past it */
 const hdr=$('header.site');if(hdr&&$('.hero')){const hh=$('.hero');const upd=()=>hdr.classList.toggle('over',hh.getBoundingClientRect().bottom>hdr.offsetHeight+10);addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()}
 
-/* hide the header while scrolling down, bring it back on scroll up */
-if(hdr){let last=scrollY,tk=0;const mn=$('.menu');
-  const run=()=>{tk=0;const y=scrollY,dy=y-last;if(Math.abs(dy)<6)return;
-    const hide=dy>0&&y>hdr.offsetHeight+160&&!(mn&&mn.open);hdr.classList.toggle('hide',hide);last=y};
-  addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(run)}},{passive:true});
-  hdr.addEventListener('focusin',()=>hdr.classList.remove('hide'));}
-
 /* hero: slides synced with video clips (or photos) */
 const hero=$('.hero');
 if(hero){
