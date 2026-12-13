@@ -30,7 +30,7 @@ I = {  # stroke icons, 24x24
 ico = lambda k, c='': f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"{" class=%s" % chr(34)+c+chr(34) if c else ""}>{I[k]}</svg>'
 WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg>'
 
-NAV = [('./', 'Home', 'home'), ('./#services', 'Services', ''), ('./#products', 'Products', ''), ('./#kerala', 'Kerala supply', ''), ('./#tracking', 'Tracking', ''), ('about.html', 'About', 'about'), ('gallery.html', 'Gallery', 'gallery'), ('./#contact', 'Contact', '')]
+NAV = [('./', 'Home', 'home'), ('./#services', 'Services', ''), ('./#products', 'Products', ''), ('./#packaging', 'Packaging', ''), ('./#kerala', 'Kerala supply', ''), ('./#tracking', 'Tracking', ''), ('about.html', 'About', 'about'), ('gallery.html', 'Gallery', 'gallery'), ('./#contact', 'Contact', '')]
 
 
 def page(slug, title, desc, body):
@@ -81,7 +81,7 @@ def page(slug, title, desc, body):
     <div><a class="logo" href="./" aria-label="Alcanza Global Exim, home">{LOGO}</a>
       <p>Export of Indian spices and coconut to the Gulf and Asia, imports into the UAE, and wholesale distribution across Kerala. Every order tracked in our Alcanza Trade app.</p></div>
     <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="gallery.html">Shipment gallery</a></li><li><a href="./#process">How we work</a></li><li><a href="./#registrations">Registrations</a></li></ul></div>
-    <div><h4>Services</h4><ul><li><a href="./#services">Export from India</a></li><li><a href="./#services">Import into the UAE</a></li><li><a href="./#kerala">Kerala distribution</a></li><li><a href="./#tracking">Order tracking</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="./#services">Export from India</a></li><li><a href="./#services">Import into the UAE</a></li><li><a href="./#kerala">Kerala distribution</a></li><li><a href="./#packaging">Food packaging</a></li><li><a href="./#tracking">Order tracking</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a></li><li><a href="{WA}">WhatsApp +91 76759 91956</a></li><li>Dubai, United Arab Emirates</li><li>Thiruvananthapuram, Kerala, India</li><li><a href="{TRADE}" target="_blank" rel="noopener">Trade Desk login ↗</a></li></ul></div>
   </div>
   <div class="wrap legal"><span>© <span class="yr">2026</span> Alcanza Global Exim LLP</span><span>Photos: Unsplash and Pexels · Video: Pexels (representative)</span></div>
@@ -119,9 +119,18 @@ MK = [('UAE', 'First shipments, January 2027'), ('Oman', 'Next after the UAE'), 
 # Kerala distribution: SAMPLE data, to be confirmed
 KROUTE = [('Thiruvananthapuram', 'Hub and warehouse · twice a week', True), ('Kollam', 'Weekly run'), ('Alappuzha', 'Weekly run'), ('Kochi (Ernakulam)', 'Weekly run'), ('Thrissur', 'Fortnightly, from launch'), ('Kozhikode', 'Planned next')]
 KFACTS = [('South and central Kerala', 'Delivery areas at launch'), ('Weekly runs', 'Next-day delivery in Thiruvananthapuram'), ('₹5,000', 'Minimum order value'), ('UPI or bank transfer', '15-day credit for approved accounts')]
-KWHO = ['Supermarkets', 'Kirana and provision stores', 'Hotels and restaurants', 'Bakeries', 'Caterers', 'Food manufacturers']
-KR = [('Dried red chilli, whole', 'Teja S17, stemless', '1 kg, 5 kg, 25 kg', '5 kg'), ('Kashmiri chilli powder', 'Colour grade', '100 g, 250 g, 1 kg', '5 kg'), ('Black pepper, whole', '550 g/l', '100 g, 500 g, 1 kg, 25 kg', '5 kg'), ('Turmeric powder', 'Curcumin 3% or more', '100 g, 250 g, 1 kg, 10 kg', '10 kg'), ('Coriander powder', 'Machine cleaned', '250 g, 1 kg, 10 kg', '10 kg'), ('Desiccated coconut', 'Fine, high fat', '500 g, 1 kg, 25 kg', '10 kg'), ('Cashew kernels', 'W320 and W240', '250 g, 500 g, 1 kg, 10 kg tin', '5 kg'), ('Onion', 'Red, medium', '5 kg, 10 kg, 25 kg bags', '50 kg'), ('Coconut oil', 'Cold-pressed', '500 ml, 1 l, 5 l, 15 kg tin', '20 l')]
+KWHO = ['Supermarkets', 'Kirana and provision stores', 'Hotels and restaurants', 'Cloud kitchens', 'Bakeries', 'Caterers', 'Food manufacturers']
+KR = [('Dried red chilli, whole', 'Teja S17, stemless', '1 kg, 5 kg, 25 kg', '5 kg'), ('Kashmiri chilli powder', 'Colour grade', '100 g, 250 g, 1 kg', '5 kg'), ('Black pepper, whole', '550 g/l', '100 g, 500 g, 1 kg, 25 kg', '5 kg'), ('Turmeric powder', 'Curcumin 3% or more', '100 g, 250 g, 1 kg, 10 kg', '10 kg'), ('Coriander powder', 'Machine cleaned', '250 g, 1 kg, 10 kg', '10 kg'), ('Desiccated coconut', 'Fine, high fat', '500 g, 1 kg, 25 kg', '10 kg'), ('Cashew kernels', 'W320 and W240', '250 g, 500 g, 1 kg, 10 kg tin', '5 kg'), ('Onion', 'Red, medium', '5 kg, 10 kg, 25 kg bags', '50 kg'), ('Coconut oil', 'Cold-pressed', '500 ml, 1 l, 5 l, 15 kg tin', '20 l'), ('Food containers', 'RO16 to RE38, plastic, aluminium or paper', 'Cartons', '1 carton')]
 WHY = [('check', 'Sample first', 'You see and test the product before you commit to a container.'), ('doc', 'Documents that clear', 'Phytosanitary certificate, certificate of origin and lab reports prepared for your customs.'), ('user', 'One named contact', 'A real person on WhatsApp and email from enquiry to delivery.'), ('track', 'Tracked in 19 steps', 'Dates, photos and videos at every stage in our Alcanza Trade app.')]
+
+
+# Food packaging (sizes from Shafeq, 2026-12-14)
+PACK = [
+ ('Plastic food containers', 'Round and rectangular takeaway containers with lids, in the RO and RE size series.', 'pack-containers', 'Clear plastic takeaway containers with lids'),
+ ('Aluminium', 'Aluminium foil containers with lids and foil rolls for kitchens, caterers and takeaway.', 'pack-foil', 'Aluminium foil food containers'),
+ ('Paper', 'Paper cups, kraft boxes, bowls and bags, and food-wrapping paper.', 'pack-paper', 'Kraft paper food boxes and bags'),
+]
+SIZES = [('RO16', 'Round', '16 oz', 'about 470 ml'), ('RO24', 'Round', '24 oz', 'about 710 ml'), ('RE12', 'Rectangular', '12 oz', 'about 350 ml'), ('RE16', 'Rectangular', '16 oz', 'about 470 ml'), ('RE24', 'Rectangular', '24 oz', 'about 710 ml'), ('RE28', 'Rectangular', '28 oz', 'about 830 ml'), ('RE32', 'Rectangular', '32 oz', 'about 950 ml'), ('RE38', 'Rectangular', '38 oz', 'about 1,120 ml')]
 
 # ---------------- home ----------------
 def hero_media():
@@ -196,6 +205,12 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
   <div class="sh center"><span class="kick">What we ship</span><h2>Spices, coconut, cashew and onion</h2><p class="lede">Grades, packing and specifications are agreed per order and confirmed against a sample before shipment.</p></div>
   <div class="pgrid">{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">HS {hs}</span></div><div class="body"><h3>{n}</h3><dl><dt>Grades</dt><dd>{g}</dd><dt>Origin</dt><dd>{o}</dd><dt>Packing</dt><dd>{pk}</dd></dl><a class="btn ink" href="#contact" data-product="{n}" data-type="export">Quote for {n.lower()} <span class="ar">→</span></a></div></article>""" for n, g, hs, o, pk, img, alt in P)}</div>
   <div class="more"><span class="muted">Also on request:</span>{''.join(f'<span class="chip">{m}</span>' for m in MORE)}</div>
+</div></section>
+
+<section class="band alt" id="packaging"><div class="wrap">
+  <div class="sh"><span class="kick">Food packaging</span><h2>Containers, aluminium and paper for food businesses</h2><p class="lede">Alongside our spices, we supply food packaging to restaurants, cloud kitchens, caterers, bakeries and stores. Available in plastic, aluminium and paper, in the sizes kitchens use every day.</p></div>
+  <div class="pgrid pk">{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"></div><div class="body"><h3>{n}</h3><p class="muted" style="font-size:15px">{t}</p><a class="btn ink" href="#contact" data-product="{n}" data-type="local">Ask for prices <span class="ar">→</span></a></div></article>""" for n, t, img, alt in PACK)}</div>
+  <div class="sizes"><h3>Container sizes: RO (round) and RE (rectangular)</h3><div class="sz">{''.join(f'<a href="#contact" data-product="Food container {c}" data-type="local"><b>{c}</b><span>{sh}</span><small>{oz} · {ml.replace('about ', '~')}</small></a>' for c, sh, oz, ml in SIZES)}</div><p class="note">Available in plastic, aluminium and paper. Tell us the size, material and quantity, and we will quote by the carton.</p></div>
 </div></section>
 
 <section class="band kd" id="kerala"><div class="wrap">
@@ -285,7 +300,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
         <label class="f exp-only">Destination port<input name="port" maxlength="120" placeholder="e.g. Jebel Ali"></label>
         <label class="f full">Requirements<textarea name="message" maxlength="3900" placeholder="Grade, packing, specifications, target price, delivery date"></textarea></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <datalist id="plist">{''.join(f'<option value="{html.escape(x)}">' for x in [p[0] for p in P] + [k[0] for k in KR] + MORE)}</datalist>
+        <datalist id="plist">{''.join(f'<option value="{html.escape(x)}">' for x in [p[0] for p in P] + [k[0] for k in KR] + [x[0] for x in PACK] + ['Food container ' + z[0] for z in SIZES] + MORE)}</datalist>
         <button class="btn red" type="submit">Send request <span class="ar">→</span></button>
         <p id="msg" role="status"></p>
       </form>

@@ -40,3 +40,6 @@ Image URLs: https://images.unsplash.com/<id>
 | b-note-coconut.jpg | (see source) | photo-1537191072641-5e19cc173c6a |
 | onion.jpg | Pile of red onions | Pexels, "Abundance of Red Onions" by Engin Akyurt (Pexels License) https://www.pexels.com/photo/abundance-of-red-onions-16701914/ |
 | cashew.jpg | Whole cashew kernels | Pexels, "Photo of Cashew Nuts" by Nikita Belokhonov (Pexels License) https://www.pexels.com/photo/photo-of-cashew-nuts-4663476/ |
+| pack-containers.jpg | Clear plastic food container | Pexels, Nenad Delibos (Pexels License) https://www.pexels.com/photo/plastic-food-container-on-reflective-surface-37851490/ |
+| pack-foil.jpg | Aluminium foil trays | Pexels, Mateusz Feliksik (Pexels License) https://www.pexels.com/photo/grilled-meat-and-vegetables-in-aluminum-foil-party-platter-trays-13422454/ |
+| pack-paper.jpg | Kraft paper cups | Pexels, cottonbro studio (Pexels License) https://www.pexels.com/photo/brown-and-white-paper-cups-3737672/ |
