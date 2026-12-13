@@ -17,3 +17,5 @@ Lists near the top of the script in `source/template.html`:
 - `RG` – registrations (shown as "In process" until numbers are added), `DC` – shipment documents
 
 The quote form sends to the Trade Desk Supabase table `web_enquiries`. Partner & team login links to https://shafeqmohammed.github.io/Alcanza-trade-desk/.
+
+Live: https://shafeqmohammed.github.io/alcanza-website/ (Option B: /option-b/)
