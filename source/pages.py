@@ -102,7 +102,7 @@ about = page(
   <h2>Two offices, one team</h2>
   <div class="offices">
     <div class="off"><img src="images/dubai-creek.jpg" alt="Dhows moored on Dubai Creek"><div><small>United Arab Emirates</small><h3>Dubai</h3><p>Buyer relations, imports into the UAE and local distribution.</p></div></div>
-    <div class="off"><img src="images/coconuts-brown.jpg" alt="Brown coconuts"><div><small>India</small><h3>Thiruvananthapuram (Trivandrum), Kerala</h3><p>Sourcing, supplier network, quality checks and export documentation.</p></div></div>
+    <div class="off"><img src="images/coconut-farm.jpg" alt="Coconut palms beside a green field"><div><small>India</small><h3>Thiruvananthapuram (Trivandrum), Kerala</h3><p>Sourcing, supplier network, quality checks and export documentation.</p></div></div>
   </div>
   <p class="lede" style="margin-top:24px">Email <a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a> or WhatsApp <a href="https://wa.me/917675991956">+91 76759 91956</a>.</p>
 </div></section>
@@ -114,11 +114,11 @@ about = page(
 
 G = [
  ('hero','Container ship and cranes at the port','export'),('export','Container vessel at the terminal','export'),('port','Loading under the gantry cranes','export'),
- ('containers','Shipping containers ready for export','export'),('forklift-containers','Container handling at the yard','export'),('ship-sea','Cargo ship at sea','export'),
+ ('containers','Shipping containers ready for export','export'),('forklift-containers','Container handling at the yard','export'),('ship-sea','Cargo ship at sea','export'),('container-yard','Container terminal and gantry cranes','export'),
  ('dubai-creek','Dubai Creek, where trade has run for generations','import'),('dubai-dhow','Traditional dhow at a Dubai pier','import'),('truck-road','Trucking from port to warehouse','import'),
- ('warehouse','Warehouse racking and pallets','local'),('forklift-warehouse','Pallets moving through the warehouse','local'),('van-loading','Loading cartons for local delivery','local'),('van-boxes','Cartons ready for the delivery run','local'),
+ ('warehouse','Warehouse racking and pallets','local'),('forklift-warehouse','Pallets moving through the warehouse','local'),('van-loading','Loading cartons for local delivery','local'),
  ('chilli','Dried red chillies','origin'),('chilli-drying','Chillies drying in the sun','origin'),('chilli-plant','Red chillies on the plant','origin'),('pepper','Whole black peppercorns','origin'),
- ('coconut','Husked coconuts','origin'),('coconuts-brown','Mature brown coconuts','origin'),('coconut-farm','Coconut palms in Kerala country','origin'),('spices','Spices at market','origin'),
+ ('coconut','Husked coconuts','origin'),('coconuts-brown','Husked coconut halves on coir fibre','origin'),('coconut-farm','Coconut palms in Kerala country','origin'),('spices','Spices at market','origin'),
 ]
 CAT = {'export':'Export shipments','import':'Import and UAE','local':'Warehouse and local supply','origin':'Origin and products'}
 GCSS = PCSS + '''
