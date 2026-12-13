@@ -4,8 +4,8 @@ Marketing website for Alcanza Global Exim LLP: export of Indian spices and cocon
 
 ## Files
 
-- `index.html` – the published page (one self-contained file: styles, logo and illustrations inline).
-- `source/template.html` – the editable source. Run `python3 source/build.py source/template.html index.html` to rebuild; it inlines `source/logo.svg` and `source/icon.svg`.
+- `index.html`, `about.html`, `gallery.html` – the published pages. Photos live in `images/` (free Unsplash photos, see `images/CREDITS.md`).
+- `source/template.html` – the editable source. Run `python3 source/build.py source/template.html index.html` then `python3 source/pages.py index.html .` to rebuild; about and gallery reuse the home page's header, footer and styles. The gallery list `G` is in `source/pages.py`.
 
 ## Editing content
 
