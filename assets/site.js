@@ -66,6 +66,10 @@ $$('[role=tablist]').forEach(tl=>{const tabs=[...tl.querySelectorAll('[role=tab]
 const tf=$('#trk');if(tf)tf.addEventListener('submit',e=>{e.preventDefault();const v=(tf.querySelector('input').value||'').trim();const r=$('#trkres');
   r.innerHTML=v?`Order <b>${v.replace(/[<>&"]/g,'')}</b>: live tracking for our buyers is in the Alcanza Trade app, with every step logged with dates, photos and videos. Sign in with the email you placed the order with, or <a href="https://wa.me/917675991956?text=${encodeURIComponent('Tracking update for order '+v)}">ask us on WhatsApp</a> for an update.<br><a class="btn red" style="margin-top:14px" href="https://shafeqmohammed.github.io/Alcanza-trade-desk/" target="_blank" rel="noopener">Open Alcanza Trade ↗</a>`:'Please enter your order or PO number.'});
 
+/* phone: collapsed long lists get a 'show all' button */
+$$('[data-clip]').forEach(el=>{const b=d.createElement('button');b.type='button';b.className='mmore';b.textContent=el.dataset.more||'Show all';b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',()=>{const o=el.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':(el.dataset.more||'Show all')});el.after(b)});
+
 /* route + process line animate when seen */
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.35});$$('.route,.proc').forEach(x=>io.observe(x))}
 else $$('.route,.proc').forEach(x=>x.classList.add('go'));

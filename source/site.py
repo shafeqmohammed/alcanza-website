@@ -173,7 +173,6 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
   <a class="svc" href="#tracking"><span class="n">04</span><div class="ic">{ico('track')}</div><h3>Order tracking</h3><p>19 steps logged with photos and videos, day 1 to delivery.</p></a>
 </div></section>
 
-{marquee(['Teja S17 chilli', 'Black pepper', 'Byadgi chilli', 'Semi-husked coconut', 'Kerala distribution', 'FOB · CFR · CIF', 'Tracked in 19 steps', '334 chilli', 'Desiccated coconut'])}
 
 <section class="band" id="about"><div class="wrap ab">
   <div class="stackimg" data-rv="l"><span class="blk"></span><img loading="lazy" decoding="async" class="i1" src="images/b-who-ship.jpg" alt="Container ship at sea under an evening sky"><img loading="lazy" decoding="async" class="i2" src="images/spices.jpg" alt="Sacks of spices at a market"><div class="badge"><b>19</b><span>tracking steps<br>on every order</span></div></div>
@@ -211,7 +210,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
     </div>
     <div class="route"><h3>Delivery route</h3><ol><span class="prog" aria-hidden="true"></span><span class="truck" aria-hidden="true">{ico('van')}</span>{''.join(f'<li class="{"hub" if len(r) > 2 else ""}"><b>{r[0]}</b><span>{r[1]}</span></li>' for r in KROUTE)}</ol></div>
   </div>
-  <div class="krange"><table><thead><tr><th>Product</th><th>Grade</th><th>Pack sizes</th><th>Minimum order</th></tr></thead><tbody>{''.join('<tr>' + ''.join(f'<td data-l="{l}">{c}</td>' for l, c in zip(['Product', 'Grade', 'Pack sizes', 'Minimum order'], r)) + '</tr>' for r in KR)}</tbody></table></div>
+  <div class="krange" data-clip data-more="Show the full range"><table><thead><tr><th>Product</th><th>Grade</th><th>Pack sizes</th><th>Minimum order</th></tr></thead><tbody>{''.join('<tr>' + ''.join(f'<td data-l="{l}">{c}</td>' for l, c in zip(['Product', 'Grade', 'Pack sizes', 'Minimum order'], r)) + '</tr>' for r in KR)}</tbody></table></div>
   <p class="note">Sample range, route and terms for review. Final products, pack sizes, prices and areas will be confirmed at launch.</p>
 </div></section>
 
@@ -226,7 +225,6 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
   </div>
 </div></section>
 
-{marquee(['Sourced at origin', 'Checked by grade', 'Shipped on time', 'Tracked to your door', 'Kerala · Dubai'], 'ink')}
 
 <section class="band desk" id="tracking"><div class="wrap">
   <div>
@@ -235,7 +233,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
     <ul class="dpoints"><li><b>Photos and videos</b>of quality checks, packing, loading and sealing</li><li><b>Documents on record</b>bill of lading, invoice, packing list, phytosanitary certificate and certificate of origin</li><li><b>One timeline</b>kept by our team and partners, with updates sent to you at each step</li></ul>
     <div class="ctas"><a class="btn red" href="#contact" data-tab="tab-t">Track an order <span class="ar">→</span></a><a class="btn line" style="color:#fff" href="{TRADE}" target="_blank" rel="noopener">Partner &amp; team login ↗</a></div>
   </div>
-  <div class="track" aria-label="The 19 tracking steps"><div id="tsteps">{''.join(f'<div class="ph"><h3>{h}</h3><ol>' + ''.join(f'<li><span>{n}</span>{x}</li>' for n, x in s) + '</ol></div>' for h, s in [(h, list(zip(range(sum(len(t[1]) for t in TS[:i]) + 1, 99), s))) for i, (h, s) in enumerate(TS)])}</div></div>
+  <div class="track" data-clip data-more="Show all 19 steps" aria-label="The 19 tracking steps"><div id="tsteps">{''.join(f'<div class="ph"><h3>{h}</h3><ol>' + ''.join(f'<li><span>{n}</span>{x}</li>' for n, x in s) + '</ol></div>' for h, s in [(h, list(zip(range(sum(len(t[1]) for t in TS[:i]) + 1, 99), s))) for i, (h, s) in enumerate(TS)])}</div></div>
 </div></section>
 
 <section class="band"><div class="wrap why">
@@ -250,7 +248,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 
 <section class="band alt" id="registrations"><div class="wrap">
   <div class="sh"><span class="kick">Registrations and documents</span><h2>Know who you are dealing with</h2><p class="lede">Our registrations are being completed ahead of the first shipment. Numbers will be listed here as each one is issued.</p></div>
-  <div class="regs"><ul class="doclist">{''.join(f'<li><span>{r}</span><span class="pill">In process</span></li>' for r in REGS)}</ul><ul class="doclist">{''.join(f'<li><span>{x}</span></li>' for x in DOCS)}</ul></div>
+  <div class="regs" data-clip data-more="Show all registrations and documents"><ul class="doclist">{''.join(f'<li><span>{r}</span><span class="pill">In process</span></li>' for r in REGS)}</ul><ul class="doclist">{''.join(f'<li><span>{x}</span></li>' for x in DOCS)}</ul></div>
 </div></section>
 
 <section class="band" style="padding-bottom:clamp(40px,5vw,70px)"><div class="wrap"><div class="sh"><span class="kick">Gallery</span><h2>From the farm to the port</h2></div></div>
