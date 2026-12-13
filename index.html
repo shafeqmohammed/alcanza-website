@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alcanza Global Exim</title>
-<meta name="claude:search" content="Marketing website for an Indian spice and coconut export and local distribution company. Visitors browse export products and a local supply range table, see how export orders work, request a quote and find a team login link. Full-width photo of a container port, product photos of chillies, pepper and coconut, ink and signal red brand colours, Montserrat headings. Similar to a B2B agri-commodity exporter or trading company homepage.">
+<meta name="claude:search" content="Marketing website for an Indian spice and coconut export and local distribution company. Visitors browse export products and a local supply range table, see how export orders work, request a quote, see the 19-step order tracking and find a team login link. Full-width photo of a container port, product photos of chillies, pepper and coconut, ink and signal red brand colours, Montserrat headings. Similar to a B2B agri-commodity exporter or trading company homepage.">
 <meta name="description" content="Alcanza Global Exim LLP exports black pepper, dried red chilli (Teja S17, 334, Byadgi) and coconut from India, with FOB, CFR and CIF terms, and supplies local wholesale, retail and food-service buyers.">
 <meta property="og:title" content="Alcanza Global Exim: spices and coconut, from origin to your port">
 <meta property="og:description" content="Export of black pepper, dried red chilli and coconut from India, plus local distribution. Request a quote.">
@@ -141,12 +141,12 @@ header .btn{min-height:44px;padding:0 18px}
 .steps li:first-child::before{background:var(--red);color:#fff}
 .steps h3{font-size:17px;margin-bottom:6px}
 .steps p{font-size:15px;color:var(--mute);margin:0}
-.terms{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.terms{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .term{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 .term b{display:block;font:700 22px/1.2 Montserrat,sans-serif;margin-bottom:6px}
 @media (max-width:960px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}}
 @media (max-width:560px){.steps{grid-template-columns:1fr}.steps li{padding-right:0}.terms{grid-template-columns:1fr}}
-@media (min-width:561px) and (max-width:860px){.terms{grid-template-columns:1fr 1fr}}
+@media (min-width:561px) and (max-width:1060px){.terms{grid-template-columns:1fr 1fr}}
 
 /* quality */
 .q .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
@@ -169,11 +169,19 @@ header .btn{min-height:44px;padding:0 18px}
 
 /* trade desk */
 .desk{background:var(--night);color:#fff}
-.desk .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
+.desk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 .desk .lede{color:#C9CCD4}
-.desk .panel{background:#1E222D;border:1px solid #2E3340;border-radius:14px;padding:24px}
-.desk .panel p{color:#C9CCD4;font-size:15px}
-.desk .url{font:600 14px/1.4 Inter,sans-serif;color:#9EC2FF;overflow-wrap:anywhere}
+.dpoints{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
+.dpoints li{color:#C9CCD4;font-size:15px;padding-left:22px;position:relative}
+.dpoints li::before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;background:var(--red);clip-path:polygon(0 100%,38% 0,62% 0,100% 100%)}
+.dpoints b{display:block;color:#fff;font:700 16px Montserrat,sans-serif}
+.track{background:#1E222D;border:1px solid #2E3340;border-radius:14px;padding:clamp(18px,2.5vw,28px)}
+.ph{margin-bottom:16px}.ph:last-child{margin-bottom:0}
+.ph h3{font-size:14px;color:#FF6A55;margin:0 0 8px}
+.ph ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid #3A3F4B;display:grid;gap:6px}
+.ph li{position:relative;font-size:14px;color:#E2E4EA;line-height:1.4}
+.ph li::before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:#14171F;border:2px solid #9EC2FF}
+.ph li span{color:#8A90A0;margin-right:6px;font-variant-numeric:tabular-nums}
 @media (max-width:860px){.desk .wrap{grid-template-columns:1fr}}
 
 /* contact */
@@ -244,7 +252,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   <div class="wrap">
     <div class="copy">
       <h1>Indian spices and coconut, from the farm gate to your port.</h1>
-      <p class="lede">Alcanza Global Exim LLP sources black pepper, dried red chilli and coconut direct from India's growing regions and ships them to importers abroad. We also supply wholesalers, retailers and kitchens closer to home.</p>
+      <p class="lede">Alcanza Global Exim LLP sources black pepper, dried red chilli and coconut direct from India's growing regions and ships them to importers abroad. We also supply wholesalers, retailers and kitchens closer to home, and you can follow every order from day 1 until it reaches your hands.</p>
       <div class="ctas">
         <a class="btn red" href="#contact" data-type="export">Get an export quote</a>
         <a class="btn ghost" href="#distribution">Buy locally</a>
@@ -253,6 +261,7 @@ footer a:hover{color:#fff;text-decoration:underline}
         <li><b>FOB · CFR · CIF</b>Your choice of terms</li>
         <li><b>20ft and 40ft</b>Full container loads</li>
         <li><b>1 working day</b>Reply to every enquiry</li>
+        <li><b>19-step tracking</b>Photos at every stage, <a href="#desk" style="color:#fff">see how</a></li>
       </ul>
     </div>
     
@@ -333,6 +342,7 @@ footer a:hover{color:#fff;text-decoration:underline}
     <div class="terms">
       <div class="term"><b>30% advance</b>70% balance against a scanned bill of lading. Letters of credit considered for repeat buyers.</div>
       <div class="term"><b>Sample first</b>Pre-shipment samples and lab results before you commit to a container.</div>
+      <div class="term"><b>Tracked in our app</b>Every step logged with photos and videos in Alcanza Trade, from order to delivery.</div>
       <div class="term"><b>Inspection</b>Third-party inspection at stuffing on request, at the buyer's choice of agency.</div>
     </div>
   </div>
@@ -371,14 +381,16 @@ footer a:hover{color:#fff;text-decoration:underline}
 <section class="band desk" id="desk">
   <div class="wrap">
     <div>
-      <h2 style="color:#fff">Alcanza Trade Desk</h2>
-      <p class="lede">Our partners, agents and team track enquiries, samples, shipments and documents in one place. If you have been invited, sign in here.</p>
+      <h2 style="color:#fff">Every order tracked, from day 1 until it reaches your hands</h2>
+      <p class="lede">We run every shipment through Alcanza Trade, our own tracking app. Each of its 19 steps is logged with dates, photos and videos, from the signed order to the goods arriving at your door. You get full visibility at every stage, and nothing happens out of sight.</p>
+      <ul class="dpoints">
+        <li><b>Photos and videos</b>of quality checks, packing, loading and sealing</li>
+        <li><b>Documents on record</b>bill of lading, invoice, packing list, phytosanitary certificate and certificate of origin</li>
+        <li><b>One timeline</b>kept by our team and partners, with updates sent to you at each step</li>
+      </ul>
       <a class="btn red" href="https://shafeqmohammed.github.io/Alcanza-trade-desk/" target="_blank" rel="noopener">Partner &amp; team login ↗</a>
     </div>
-    <div class="panel">
-      <p>Access is by invitation only. Sign in with the email address your invitation was sent to and we'll email you a one-time code.</p>
-      <div class="url">shafeqmohammed.github.io/Alcanza-trade-desk</div>
-    </div>
+    <div class="track" aria-label="The 19 tracking steps"><div id="tsteps"></div></div>
   </div>
 </section>
 
@@ -446,6 +458,7 @@ const P=[
 const MORE=['Cardamom','Turmeric','Desiccated coconut','Coconut oil','Cashew kernels','Coir products','Fresh fruit and vegetables'];
 const LF=[['Dubai, Sharjah, Ajman','Delivery areas'],['Weekly runs','Next working day for urgent orders'],['AED 500','Minimum order value'],['Cash or bank transfer','30-day credit for approved accounts']];
 const LR=[['Dried red chilli, whole','Teja S17, stemless','1 kg, 5 kg, 25 kg','5 kg'],['Red chilli powder','Teja S17','200 g, 500 g, 1 kg, 10 kg','10 kg'],['Black pepper, whole','550 g/l','100 g, 500 g, 1 kg, 25 kg','5 kg'],['Black pepper powder','Coarse or fine','200 g, 500 g, 1 kg','5 kg'],['Turmeric powder','Curcumin 3% or more','200 g, 500 g, 1 kg, 10 kg','10 kg'],['Fresh coconut','Semi-husked, mature','Mesh bag of 25 nuts','4 bags'],['Desiccated coconut','Fine, high fat','500 g, 1 kg, 25 kg','10 kg']];
+const TS=[['Order and payment',['Order confirmed (PO signed)','Payment terms accepted','Advance received or LC opened']],['Procurement and packing',['Goods bought from supplier','Quality check and lab report','Packed and labelled']],['Origin and export',['Container booked','Goods loaded into container and sealed','Container reached the port','Export customs cleared','Loaded on vessel, sailed']],['Documents and payment',['Documents sent','Balance payment received','Bill of lading released to you']],['Destination and delivery',['Arrived at destination port','Import customs cleared','Out for delivery','Delivered to you','You accept the goods']]];
 const MK=[['UAE','First shipments, Jebel Ali and northern emirates'],['Oman','Next market after the UAE'],['Qatar','Next market after the UAE'],['Malaysia','Dried red chilli buyers']];
 const ST=[['Enquiry','You share product, grade, quantity and port.'],['Sample','We send specs and a pre-shipment sample.'],['Quote','Price on FOB, CFR or CIF with lead time.'],['Contract','Proforma, purchase order and advance.'],['Shipment','Inspection, stuffing and booking.'],['Documents','Bill of lading and full document set.']];
 const RG=[['Importer Exporter Code (IEC)'],['GST registration'],['Spices Board registration (CRES)'],['Coconut Development Board (RCMC)'],['FSSAI licence']];
@@ -458,6 +471,7 @@ $('#more').outerHTML=MORE.map(m=>`<span class="chip">${m}</span>`).join('');
 $('#plist').innerHTML=[...P.map(p=>p.n+' ('+p.s+')'),...MORE].map(m=>`<option value="${m}">`).join('');
 $('#lfacts').innerHTML=LF.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
 $('#lrows').innerHTML=LR.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Product','Grade','Pack sizes','Minimum order'][i]}">${c}</td>`).join('')}</tr>`).join('');
+{let n=0;$('#tsteps').innerHTML=TS.map(([h,s])=>`<div class="ph"><h3>${h}</h3><ol>${s.map(x=>`<li><span>${++n}</span>${x}</li>`).join('')}</ol></div>`).join('')}
 $('#mlist').innerHTML=MK.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
 $('#steps').innerHTML=ST.map(([a,b])=>`<li><h3>${a}</h3><p>${b}</p></li>`).join('');
 $('#regs').innerHTML=RG.map(([a])=>`<li><span>${a}</span><span class="proc">In process</span></li>`).join('');
