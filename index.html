@@ -80,13 +80,27 @@ header .btn{min-height:44px;padding:0 18px}
 /* hero */
 .hero{position:relative;isolation:isolate;background:#14171F;color:#fff;padding:clamp(56px,9vw,140px) max(5vw,16px);overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:center}
 .hero>.wrap{width:100%}
-.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1s ease,transform 8s ease;transform:scale(1.04)}
+.hbg.on{opacity:1;transform:scale(1)}
+.slides{display:grid;max-width:680px}
+.hs{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s ease}
+.hs.on{opacity:1;visibility:visible}
+.hk{display:inline-block;font:700 14px Montserrat,sans-serif;color:#fff;background:var(--red);border-radius:999px;padding:6px 14px;margin-bottom:18px}
+.h1{font-size:clamp(34px,5vw,56px);font-weight:800;color:#fff}
+.hctl{display:flex;align-items:center;gap:10px;margin-top:32px}
+#hdots{display:flex;gap:6px;margin-right:auto}
+#hdots button{width:36px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+#hdots button::after{content:"";width:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.4)}
+#hdots button[aria-current=true]::after{background:var(--red)}
+.harr{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(0,0,0,.15);color:#fff;font-size:20px;cursor:pointer}
+.harr:hover{background:rgba(255,255,255,.12)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,16,22,.92) 0%,rgba(14,16,22,.75) 45%,rgba(14,16,22,.2) 100%)}
-.hero .copy{max-width:640px}
+
 
 .hero h1{color:#fff}
 .hero .lede{color:#D5D7DE}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 32px}
+.hero .facts{margin-top:8px}
 .hero .ghost{color:#fff}
 .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0;list-style:none;color:#C9CCD4;font-size:15px}
 .facts b{display:block;color:#fff;font:700 18px/1.3 Montserrat,sans-serif}
@@ -247,24 +261,38 @@ footer a:hover{color:#fff;text-decoration:underline}
 </div></header>
 
 <main id="top">
-<section class="hero">
-  <img class="hbg" src="images/hero.jpg" alt="Container ship and cranes at a busy shipping port" fetchpriority="high" decoding="async">
+<section class="hero" aria-roledescription="carousel" aria-label="Highlights">
+  <img class="hbg on" data-s="0" src="images/hero.jpg" alt="" fetchpriority="high" decoding="async">
+  <img class="hbg" data-s="1" src="images/chilli-drying.jpg" alt="" loading="lazy" decoding="async">
+  <img class="hbg" data-s="2" src="images/forklift-warehouse.jpg" alt="" loading="lazy" decoding="async">
   <div class="wrap">
-    <div class="copy">
-      <h1>Indian spices and coconut, from the farm gate to your port.</h1>
-      <p class="lede">Alcanza Global Exim LLP sources black pepper, dried red chilli and coconut direct from India's growing regions and ships them to importers abroad. We also supply wholesalers, retailers and kitchens closer to home, and you can follow every order from day 1 until it reaches your hands.</p>
-      <div class="ctas">
-        <a class="btn red" href="#contact" data-type="export">Get an export quote</a>
-        <a class="btn ghost" href="#distribution">Buy locally</a>
+    <div class="slides">
+      <div class="hs on" data-s="0" aria-roledescription="slide" aria-label="1 of 3">
+        <span class="hk">Export from India</span>
+        <h1>Indian spices and coconut, from the farm gate to your port.</h1>
+        <p class="lede">Black pepper, dried red chilli and coconut, sourced direct from India's growing regions, checked against your specification and shipped on FOB, CFR or CIF terms.</p>
+        <div class="ctas"><a class="btn red" href="#contact" data-type="export">Get an export quote</a><a class="btn ghost" href="#products">Our products</a></div>
       </div>
-      <ul class="facts">
-        <li><b>FOB · CFR · CIF</b>Your choice of terms</li>
-        <li><b>20ft and 40ft</b>Full container loads</li>
-        <li><b>1 working day</b>Reply to every enquiry</li>
-        <li><b>19-step tracking</b>Photos at every stage, <a href="#desk" style="color:#fff">see how</a></li>
-      </ul>
+      <div class="hs" data-s="1" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+        <span class="hk">Quality at origin</span>
+        <h2 class="h1">Bought by grade, checked before it ships.</h2>
+        <p class="lede">From the chilli yards of Guntur to the pepper and coconut farms of Kerala: pre-shipment samples, lab reports and inspection at stuffing when you ask for it.</p>
+        <div class="ctas"><a class="btn red" href="#contact">Request a sample</a><a class="btn ghost" href="about.html">About us</a></div>
+      </div>
+      <div class="hs" data-s="2" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+        <span class="hk">New: local distribution</span>
+        <h2 class="h1">The same graded product, delivered in the UAE.</h2>
+        <p class="lede">Retail packs and trade sacks for shops, restaurants and caterers in Dubai, Sharjah and Ajman, with every order tracked from day 1 until it reaches your hands.</p>
+        <div class="ctas"><a class="btn red" href="#contact" data-type="local">Ask about local supply</a><a class="btn ghost" href="#local-range">See the range</a></div>
+      </div>
     </div>
-    
+    <ul class="facts">
+      <li><b>FOB · CFR · CIF</b>Your choice of terms</li>
+      <li><b>20ft and 40ft</b>Full container loads</li>
+      <li><b>1 working day</b>Reply to every enquiry</li>
+      <li><b>19-step tracking</b>Photos at every stage, <a href="#desk" style="color:#fff">see how</a></li>
+    </ul>
+    <div class="hctl"><span id="hdots"></span><button class="harr" id="hprev" aria-label="Previous banner">←</button><button class="harr" id="hnext" aria-label="Next banner">→</button></div>
   </div>
 </section>
 
@@ -481,6 +509,14 @@ $('#yr').textContent=new Date().getFullYear();
 
 
 
+/* hero banners */
+{const sl=[...document.querySelectorAll('.hs')],bg=[...document.querySelectorAll('.hbg')],hd=$('#hdots');let hc=0,ht=0;
+hd.innerHTML=sl.map((_,i)=>`<button aria-label="Banner ${i+1}"></button>`).join('');const hb=[...hd.children];
+const hgo=i=>{hc=(i+sl.length)%sl.length;sl.forEach((s,k)=>{s.classList.toggle('on',k===hc);s.setAttribute('aria-hidden',k!==hc)});bg.forEach((b,k)=>b.classList.toggle('on',k===hc));hb.forEach((b,k)=>b.setAttribute('aria-current',k===hc))};
+const hstop=()=>{clearInterval(ht);ht=0};
+hb.forEach((b,i)=>b.addEventListener('click',()=>{hgo(i);hstop()}));$('#hprev').addEventListener('click',()=>{hgo(hc-1);hstop()});$('#hnext').addEventListener('click',()=>{hgo(hc+1);hstop()});
+hgo(0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)ht=setInterval(()=>hgo(hc+1),7000);
+document.querySelector('.hero').addEventListener('focusin',hstop);}
 /* form */
 const f=$('#quote'),msg=$('#msg');
 const syncType=()=>{const exp=$('#t-export').checked;f.querySelectorAll('.exp-only').forEach(e=>e.style.display=exp?'':'none')};
