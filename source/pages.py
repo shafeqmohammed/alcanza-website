@@ -115,7 +115,7 @@ about = page(
 
 G = [
  ('hero','Container ship and cranes at the port','export'),('export','Container vessel at the terminal','export'),('port','Loading under the gantry cranes','export'),
- ('containers','Shipping containers ready for export','export'),('forklift-containers','Container handling at the yard','export'),('ship-sea','Cargo ship at sea','export'),('container-yard','Container terminal and gantry cranes','export'),
+ ('containers','Shipping containers ready for export','export'),('ship-sea','Cargo ship at sea','export'),('container-yard','Container terminal and gantry cranes','export'),
  ('dubai-creek','Dubai Creek, where trade has run for generations','import'),('dubai-dhow','Traditional dhow at a Dubai pier','import'),('truck-road','Trucking from port to warehouse','import'),
  ('warehouse','Warehouse racking and pallets','local'),('forklift-warehouse','Pallets moving through the warehouse','local'),('van-loading','Loading cartons for local delivery','local'),
  ('chilli','Dried red chillies','origin'),('chilli-drying','Chillies drying in the sun','origin'),('chilli-plant','Red chillies on the plant','origin'),('pepper','Whole black peppercorns','origin'),
