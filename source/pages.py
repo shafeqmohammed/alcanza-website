@@ -12,8 +12,9 @@ def page(title, desc, search, css, body, js=''):
     h = re.sub(r'<meta name="claude:search" content="[^"]*">', f'<meta name="claude:search" content="{search}">', h)
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', h)
     h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{title}">', h)
-    return (h + css + '\n</style>\n</head>\n<body>\n' + chrome_top + '\n<main>\n' + body + '\n</main>\n' + foot +
+    return (h + css + '\n</style>\n<script>try{const m=localStorage.getItem("alc-site-theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>\n</head>\n<body>\n' + chrome_top + '\n<main>\n' + body + '\n</main>\n' + foot +
             '<script>\n{\nconst $=s=>document.querySelector(s);\n$("#yr").textContent=new Date().getFullYear();\n'
+            'document.querySelectorAll(".tgl").forEach(b=>b.addEventListener("click",()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("alc-site-theme",n)}catch(e){}}));\n'
             'document.querySelectorAll(".drop a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".menu").open=false}));\n'
             + js + '\n}\n</script>\n</body>\n</html>\n')
 
