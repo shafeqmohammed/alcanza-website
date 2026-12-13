@@ -560,3 +560,35 @@ h1,h2,h3{overflow-wrap:break-word}
 @media (max-width:640px){.sz{grid-template-columns:repeat(2,minmax(0,1fr))}.sizes{padding:18px}}
 
 .reel{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}.reel::-webkit-scrollbar{display:none}.reel .tr{padding-inline:max(5vw,16px)}.reel a{scroll-snap-align:start}
+
+/* ---- phone: drop secondary blocks to cut scrolling (all still on desktop) ---- */
+@media (max-width:640px){
+  .has-hero .counters,.has-hero #registrations,.has-hero #reel,.has-hero .cta,
+  .terms,.mkimg,.ab .ticks,.dpoints,.kd .krange,.kd .krange+.mmore,.kd .note,.kd .lede,
+  .qt .info .lede,.qt .cinfo,footer.site .cols>div:nth-child(2),footer.site .cols>div:nth-child(3),
+  .sh .lede,.more,.why .lede{display:none!important}
+  .has-hero .band{padding-block:40px}
+  .sh{margin-bottom:18px}
+  h2{font-size:26px}
+  .ab .lede{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .desk .lede{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .stackimg .i1{aspect-ratio:16/8}
+  .ab .ctas .btn.line{display:none}
+  .kgrid{display:flex;flex-direction:column}
+  .kgrid .route{display:none}
+  .who{margin-bottom:16px}
+  .pc .im{aspect-ratio:16/9}
+  .pc dl{grid-template-columns:auto 1fr;gap:4px 10px}
+  .sz{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * max(5vw,16px))}
+  .sz a{flex:0 0 104px}
+  .sizes{padding:16px}
+  .sizes .note{display:none}
+  .track[data-clip]{max-height:220px}
+  .desk .ctas .btn.line{display:none}
+  .why{gap:0}
+  footer.site{padding-top:44px}
+  footer.site .cols{padding-bottom:20px}
+  .qt .info h2{margin-bottom:16px}
+}
+
+@media (max-width:640px){.kgrid>div{width:100%;min-width:0}.kd h2{overflow-wrap:anywhere}}

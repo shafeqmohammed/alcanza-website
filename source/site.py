@@ -265,7 +265,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
   <div class="regs" data-clip data-more="Show all registrations and documents"><ul class="doclist">{''.join(f'<li><span>{r}</span><span class="pill">In process</span></li>' for r in REGS)}</ul><ul class="doclist">{''.join(f'<li><span>{x}</span></li>' for x in DOCS)}</ul></div>
 </div></section>
 
-<section class="band" style="padding-bottom:clamp(40px,5vw,70px)"><div class="wrap"><div class="sh"><span class="kick">Gallery</span><h2>From the farm to the port</h2></div></div>
+<section class="band" id="reel" style="padding-bottom:clamp(40px,5vw,70px)"><div class="wrap"><div class="sh"><span class="kick">Gallery</span><h2>From the farm to the port</h2></div></div>
   <div class="reel"><div class="tr">{(lambda s: s)(''.join(f'<a href="gallery.html"><img loading="lazy" decoding="async" src="images/{f}.jpg" alt=""><span>{c}</span></a>' for f, c in [('chilli-drying', 'Origin'), ('export', 'Export'), ('b-note-coconut', 'Kerala'), ('warehouse', 'Warehouse'), ('b-spices', 'Market'), ('container-yard', 'Port'), ('b-note-chilli', 'Origin'), ('truck-road', 'Delivery'), ('pepper', 'Products'), ('dubai-creek', 'Dubai')]))}</div></div>
 </section>
 
