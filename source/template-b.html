@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alcanza Global Exim</title>
+<meta name="claude:search" content="Corporate export company website for an Indian spice and coconut exporter that also distributes locally. Hero slider, who we are, export product categories, services with icons, key figures, why choose us band, field notes cards, contact band and footer with a partner login link. White and navy with signal red accents, Montserrat headings, like a classic import-export trading company homepage.">
+<meta name="description" content="Alcanza Global Exim LLP exports black pepper, dried red chilli and coconut from India on FOB, CFR and CIF terms, and supplies local wholesale, retail and food-service buyers.">
+<link rel="icon" href="data:image/svg+xml,{{ICONURI}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#FFFFFF,#0D1226);--soft:light-dark(#F4F2EE,#141A33);--card:light-dark(#FFFFFF,#18203D);--ink:light-dark(#14171F,#ECEEF5);--mute:light-dark(#596070,#A7AEC4);
+--line:light-dark(#E2DFD8,#27304F);--red:#E63323;--redt:light-dark(#C42A1C,#FF6A55);--navy:#13265C;--royal:#0A55D6;--bright:#3D8BFF;--night:#0B1638}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:700}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,100px);padding-inline:max(5vw,16px)}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:62ch}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 15px Montserrat,sans-serif;color:var(--redt);margin-bottom:12px}
+.kick::before{content:"";width:12px;height:12px;background:var(--red);clip-path:polygon(0 100%,38% 0,62% 0,100% 100%)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
+.head .lede{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px/1 Montserrat,Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#cc2a1b}
+.btn.ghost{border-color:currentColor}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.white{background:#fff;color:#14171F}
+.link{font:700 15px Montserrat,sans-serif;text-decoration:none;color:var(--redt)}
+.link:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
+.tbc{background:light-dark(#FFF1C2,#4A3D10);color:light-dark(#6A4E00,#FFE08A);border-radius:4px;padding:1px 6px;font-size:.88em;font-weight:600;white-space:nowrap}
+
+.top{background:var(--red);color:#fff;font-size:14px;padding:8px max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}
+.top a{color:#fff;text-decoration:none;font-weight:600}
+.top .login{margin-left:auto}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:24px;height:76px}
+.logo{display:block;color:var(--ink);flex:none}
+.logo svg{height:42px;width:auto;display:block}
+nav.main{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+nav.main a{text-decoration:none;padding:8px 0}
+nav.main a:hover{color:var(--redt)}
+.menu{display:none;margin-left:auto}
+.menu summary{list-style:none;cursor:pointer;min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;font-weight:600;padding:0 16px}
+.menu summary::-webkit-details-marker{display:none}
+.menu[open] .drop{display:grid}
+.drop{display:none;position:absolute;left:0;right:0;top:76px;background:var(--card);border-bottom:1px solid var(--line);padding:12px max(5vw,16px) 20px}
+.drop a{text-decoration:none;padding:12px 0;font-weight:600;border-bottom:1px solid var(--line)}
+.drop .btn{margin-top:12px}
+@media (max-width:1020px){nav.main,header .wrap>.btn{display:none}.menu{display:block}}
+
+/* slider */
+.slider{position:relative;background:var(--night);color:#fff}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:clamp(40px,6vw,80px) max(5vw,16px) clamp(84px,8vw,110px);min-height:min(78vh,640px);display:flex;align-items:center}
+.slide .wrap{width:100%}
+.slide .wrap>div{max-width:640px}
+.slide h1,.slide h2{color:#fff;font-size:clamp(34px,4.8vw,58px);font-weight:800}
+.slide p{color:#D3D9EC;font-size:clamp(17px,1.5vw,19px);max-width:52ch}
+.slide .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.slide .ghost{color:#fff}
+.s1{background:linear-gradient(180deg,#14171F,#2A1E24 60%,#5A2E24)}
+.s2{background:linear-gradient(160deg,#0B1638,#13265C)}
+.s3{background:linear-gradient(160deg,#3A0E0A,#7A1C12)}
+.slide svg.pic{width:100%;height:auto;display:block}
+.ctrl{position:absolute;left:0;right:0;bottom:24px;padding:0 max(5vw,16px)}
+.ctrl .wrap{display:flex;align-items:center;gap:12px}
+.dots{display:flex;gap:8px;margin-right:auto}
+.dots button{width:36px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+.dots button[aria-current=true]::after{background:var(--red)}
+.arr{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.arr:hover{background:rgba(255,255,255,.1)}
+@media (max-width:860px){.slide .wrap{grid-template-columns:1fr}.slide{min-height:0}}
+
+/* who */
+.who .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.who figure{margin:0;position:relative}
+.who figure svg{width:100%;height:auto;display:block;border-radius:18px}
+.badge{position:absolute;left:-12px;bottom:-18px;background:var(--red);color:#fff;border-radius:14px;padding:18px 22px;max-width:240px;font:600 15px/1.35 Inter,sans-serif}
+.badge b{display:block;font:800 26px/1.1 Montserrat,sans-serif}
+.ticks{list-style:none;padding:0;margin:20px 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-weight:600}
+.ticks li{display:flex;gap:10px;align-items:baseline}
+.ticks li::before{content:"✓";color:var(--redt);font-weight:800}
+@media (max-width:860px){.who .wrap{grid-template-columns:1fr}.badge{left:12px}}
+@media (max-width:480px){.ticks{grid-template-columns:1fr}}
+
+/* exports */
+.exp{background:var(--soft)}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.cat{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:end;padding:18px;isolation:isolate}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .4s}.cat:hover img{transform:scale(1.05)}
+.cat{background:#2A2E39}
+.cat::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(5,8,20,.85))}
+.cat h3{margin:0 0 4px;color:#fff}
+.cat span{font-size:14px;color:#D3D9EC}
+.cat:hover h3{text-decoration:underline}
+@media (max-width:1060px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{aspect-ratio:4/5}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.sv{border:1px solid var(--line);border-radius:16px;padding:28px 24px;background:var(--card);transition:border-color .2s}
+.sv:hover{border-color:var(--red)}
+.sv .ic{width:56px;height:56px;border-radius:14px;background:light-dark(#FDECEA,#3A1A1A);display:grid;place-items:center;margin-bottom:18px}
+.sv .ic svg{width:28px;height:28px}
+.sv p{color:var(--mute);font-size:15px;margin:0}
+@media (max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.svc{grid-template-columns:1fr}}
+
+/* stats */
+.stats{background:var(--navy);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.st{border-left:3px solid var(--red);padding-left:20px}
+.st b{display:block;font:800 clamp(34px,4vw,52px)/1 Montserrat,sans-serif;margin-bottom:8px}
+.st span{color:#C7D0EA}
+@media (max-width:860px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}}
+
+/* why */
+.why .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.why ol{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.why li{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.why li svg{width:26px;height:26px;margin-top:2px}
+.why li b{display:block;font:700 17px Montserrat,sans-serif;margin-bottom:2px}
+.why li span{color:var(--mute);font-size:15px}
+.cta{background:var(--red);color:#fff;border-radius:20px;padding:clamp(28px,4vw,44px)}
+.cta h2{color:#fff}
+.cta p{color:#FFE3DE}
+@media (max-width:860px){.why .wrap{grid-template-columns:1fr}}
+
+/* field notes */
+.notes{background:var(--soft)}
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.nc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.nc svg{width:100%;aspect-ratio:16/9;height:auto;display:block}
+.nc .b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.nc small{color:var(--redt);font-weight:700}
+.nc p{color:var(--mute);font-size:15px;margin:0}
+.nc .soon{margin-top:auto;font-size:14px;color:var(--mute)}
+@media (max-width:900px){.ngrid{grid-template-columns:1fr}}
+
+/* desk strip */
+.desk{background:var(--night);color:#fff;padding-block:28px}
+.desk .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.desk p{margin:0;color:#C7D0EA;flex:1 1 360px}
+.desk b{color:#fff;font:700 18px Montserrat,sans-serif;display:block}
+
+/* contact */
+.ct .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px)}
+.cinfo{display:grid;gap:14px;margin-top:24px}
+.cinfo div{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;background:var(--soft);border-radius:14px;padding:14px}
+.cinfo .ic{width:48px;height:48px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+.cinfo .ic svg{width:22px;height:22px}
+.cinfo small{display:block;color:var(--mute);font-size:14px}
+.cinfo a{font:600 17px/1.4 Montserrat,sans-serif;text-decoration:none;overflow-wrap:anywhere}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;box-shadow:0 20px 50px -30px rgba(19,38,92,.35)}
+.seg{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:0}
+.seg legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.seg label{flex:1 1 160px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:48px;cursor:pointer;font-weight:600}
+.seg label:has(input:checked){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.seg input{accent-color:var(--red);width:18px;height:18px}
+.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
+.f input,.f select,.f textarea{font:400 16px/1.4 Inter,sans-serif;padding:11px 12px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.f textarea{min-height:120px;resize:vertical}
+.full{grid-column:1/-1}
+.hp{position:absolute;left:-9999px}
+#msg{grid-column:1/-1;margin:0;font-size:15px}
+form .btn{justify-self:start}
+@media (max-width:860px){.ct .wrap{grid-template-columns:1fr}}
+@media (max-width:600px){form{grid-template-columns:1fr}}
+
+footer{background:#070D22;color:#AEB6CC;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer .logo{color:#fff;margin-bottom:16px}
+footer h4{color:#fff;font:700 15px Montserrat,sans-serif;margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none;color:#E2E6F0}
+footer a:hover{color:#fff;text-decoration:underline}
+.legal{border-top:1px solid #1C2645;margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px}
+@media (max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){footer .wrap{grid-template-columns:1fr}}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:8px;background:#1E7F4F;color:#fff;text-decoration:none;font:700 15px Montserrat,sans-serif;min-height:52px;padding:0 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa svg{width:22px;height:22px}
+@media (max-width:520px){.wa span{display:none}.wa{padding:0 15px}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <span>Questions about an order? <a href="https://wa.me/917675991956">+91 76759 91956</a></span>
+  <a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a>
+  <a class="login" href="https://shafeqmohammed.github.io/Alcanza-trade-desk/" target="_blank" rel="noopener">Partner &amp; team login ↗</a>
+</div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Alcanza Global Exim, home">{{LOGO}}</a>
+  <nav class="main" aria-label="Main"><a href="#top">Home</a><a href="#about">About</a><a href="#exports">Our exports</a><a href="#services">What we do</a><a href="#notes">Field notes</a><a href="#contact">Contact</a></nav>
+  <a class="btn red" href="#contact">Get a quote</a>
+  <details class="menu"><summary aria-label="Menu">Menu</summary>
+    <div class="drop"><a href="#top">Home</a><a href="#about">About</a><a href="#exports">Our exports</a><a href="#services">What we do</a><a href="#notes">Field notes</a><a href="#contact">Contact</a><a href="https://shafeqmohammed.github.io/Alcanza-trade-desk/" target="_blank" rel="noopener">Partner &amp; team login ↗</a><a class="btn red" href="#contact">Get a quote</a></div>
+  </details>
+</div></header>
+
+<main id="top">
+<section class="slider" aria-roledescription="carousel" aria-label="Highlights">
+  <div class="track" id="track" tabindex="0">
+    <div class="slide s1" style="background:linear-gradient(90deg,rgba(8,14,36,.92) 0%,rgba(8,14,36,.7) 50%,rgba(8,14,36,.25) 100%),url(images/b-hero-ship.jpg) center/cover" aria-roledescription="slide" aria-label="1 of 3"><div class="wrap">
+      <div><span class="kick" style="color:#FF8A70">Export from India</span>
+        <h1>Spices and coconut, shipped from origin to your port.</h1>
+        <p>Black pepper, dried red chilli and coconut, sourced at origin, checked against your specification and shipped on FOB, CFR or CIF terms.</p>
+        <div class="ctas"><a class="btn red" href="#contact" data-type="export">Get an export quote</a><a class="btn ghost" href="#exports">Our exports</a></div></div>
+    </div></div>
+    <div class="slide s2" style="background:linear-gradient(90deg,rgba(8,14,36,.92) 0%,rgba(8,14,36,.7) 50%,rgba(8,14,36,.25) 100%),url(images/b-hero-warehouse.jpg) center/cover" aria-roledescription="slide" aria-label="2 of 3"><div class="wrap">
+      <div><span class="kick" style="color:#8FB6FF">New: local distribution</span>
+        <h2>The same graded product, delivered to your store or kitchen.</h2>
+        <p>We are starting local supply for wholesalers, retailers, restaurants and caterers, so you can buy without importing it yourself.</p>
+        <div class="ctas"><a class="btn red" href="#contact" data-type="local">Ask about local supply</a><a class="btn ghost" href="#services">How it works</a></div></div>
+      
+    </div></div>
+    <div class="slide s3" style="background:linear-gradient(90deg,rgba(8,14,36,.92) 0%,rgba(8,14,36,.7) 50%,rgba(8,14,36,.25) 100%),url(images/b-hero-chilli.jpg) center/cover" aria-roledescription="slide" aria-label="3 of 3"><div class="wrap">
+      <div><span class="kick" style="color:#FFB4A6">From the field</span>
+        <h2>We buy by grade, not by name, and check before we ship.</h2>
+        <p>Pre-shipment samples, lab results for moisture and aflatoxin, and third-party inspection at stuffing when you ask for it.</p>
+        <div class="ctas"><a class="btn white" href="#about">About Alcanza</a><a class="btn ghost" href="#contact">Request a sample</a></div></div>
+      
+    </div></div>
+  </div>
+  <div class="ctrl"><div class="wrap"><div class="dots" id="dots"></div><button class="arr" id="prev" aria-label="Previous slide">←</button><button class="arr" id="next" aria-label="Next slide">→</button></div></div>
+</section>
+
+<section class="band who" id="about">
+  <div class="wrap">
+    <figure>
+      <img src="images/b-who-ship.jpg" alt="Container ship at sea under a cloudy sky" style="width:100%;aspect-ratio:560/440;object-fit:cover;border-radius:18px;display:block;background:#13265C">
+      <div class="badge"><b>Jan 2027</b>First container to the UAE, now being planned</div>
+    </figure>
+    <div>
+      <span class="kick">Who we are</span>
+      <h2>A focused trading house with roots at origin</h2>
+      <p class="lede">Alcanza Global Exim LLP is an India-registered export and import company with offices in Dubai and Thiruvananthapuram, Kerala. Alcanza means "reach" in Spanish and Portuguese, and that is what we do: connect India's growers with buyers who need consistent, well-documented product.</p>
+      <ul class="ticks"><li>Sourcing at origin</li><li>Sample before shipment</li><li>Clear FOB, CFR, CIF pricing</li><li>Full export documents</li><li>One named contact</li><li>Local supply, too</li></ul>
+      <a class="btn navy" href="#contact">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<section class="band exp" id="exports">
+  <div class="wrap">
+    <div class="head"><div><span class="kick">Our exports</span><h2>What we ship</h2></div><p class="lede">Grades, packing and specifications are agreed per order and confirmed against a sample.</p></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head"><div><span class="kick">What we do</span><h2>From the farm gate to your door</h2></div><p class="lede">Four things we take care of, so you only deal with one team.</p></div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band stats" style="padding-block:clamp(40px,5vw,64px)">
+  <div class="wrap" id="stats"></div>
+</section>
+
+<section class="band why">
+  <div class="wrap">
+    <div>
+      <span class="kick">Why choose us</span>
+      <h2>Clear terms, checked product, documents on time</h2>
+      <ol id="why"></ol>
+    </div>
+    <div class="cta">
+      <h2>Ready to source from India?</h2>
+      <p>Send us the product, grade, quantity and port. We reply within one working day with a price and lead time.</p>
+      <a class="btn white" href="#contact">Request a quote</a>
+    </div>
+  </div>
+</section>
+
+<section class="band notes" id="notes">
+  <div class="wrap">
+    <div class="head"><div><span class="kick">Field notes</span><h2>Guides for buyers</h2></div><p class="lede">Short, practical notes from the trade. The first ones are being written now.</p></div>
+    <div class="ngrid" id="ngrid"></div>
+  </div>
+</section>
+
+<section class="desk band"><div class="wrap">
+  <p><b>Alcanza Trade Desk</b>Partners, agents and team: track enquiries, samples, shipments and documents. Access is by invitation.</p>
+  <a class="btn red" href="https://shafeqmohammed.github.io/Alcanza-trade-desk/" target="_blank" rel="noopener">Partner &amp; team login ↗</a>
+</div></section>
+
+<section class="band ct" id="contact">
+  <div class="wrap">
+    <div>
+      <span class="kick">Contact</span>
+      <h2>Start trading with us</h2>
+      <p class="lede">For export quotes, local supply or samples, write to us or message us on WhatsApp.</p>
+      <div class="cinfo">
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a></span></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>WhatsApp and phone</small><a href="https://wa.me/917675991956">+91 76759 91956</a></span></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span><small>Offices</small>Dubai, UAE · Thiruvananthapuram (Trivandrum), Kerala, India</span></div>
+      </div>
+    </div>
+    {{FORMHTML}}
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div><a class="logo" href="#top" aria-label="Alcanza Global Exim, home">{{LOGO}}</a><p>Export of Indian spices and coconut, and local supply to trade and food-service buyers.</p></div>
+    <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#services">What we do</a></li><li><a href="#notes">Field notes</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h4>Exports</h4><ul><li><a href="#exports">Dried red chilli</a></li><li><a href="#exports">Black pepper</a></li><li><a href="#exports">Coconut</a></li><li><a href="#exports">Other spices</a></li></ul></div>
+    <div><h4>Get in touch</h4><ul><li><a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a></li><li><a href="https://wa.me/917675991956">WhatsApp +91 76759 91956</a></li><li><a href="https://shafeqmohammed.github.io/Alcanza-trade-desk/" target="_blank" rel="noopener">Trade Desk login ↗</a></li><li><span class="tbc">Instagram and LinkedIn to confirm</span></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© <span id="yr">2026</span> Alcanza Global Exim LLP · LLPIN <span class="tbc">to confirm</span></span><span>Photos: Unsplash (representative) · Terms of use · Privacy policy</span></div>
+</footer>
+
+{{WA}}
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const CAT=[['Dried red chilli','Teja S17, 334, Byadgi','b-chilli'],['Black pepper','Whole, graded by density','b-pepper'],['Coconut','Semi-husked, mature','b-coconut'],['Other spices','Cardamom, turmeric and more','b-spices'],['Coconut products','Desiccated, oil, coir','b-coconut-shells']];
+$('#cats').innerHTML=CAT.map(([n,s,a])=>`<a class="cat" href="#contact" data-product="${n}"><img src="images/${a}.jpg" alt="" loading="lazy"><h3>${n}</h3><span>${s}</span></a>`).join('');
+const I={src:'<path d="M12 21c0-6 2-10 8-12-1 6-4 9-8 12Zm0 0c0-5-2-8-7-9 1 5 3 7 7 9Z"/>',chk:'<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>',ship:'<path d="M3 17l2 4h14l2-4H3Zm2-1V9h14v7M9 9V5h6v4"/>',van:'<path d="M2 7h11v9H2zM13 10h4l4 3v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="#E63323" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const SV=[['src','Sourcing at origin','We buy from growers, aggregators and processors in India\'s chilli, pepper and coconut belts.'],['chk','Quality checks','Specs agreed up front, pre-shipment samples, lab reports and inspection on request.'],['ship','Logistics and documents','Booking, stuffing, customs clearance and a full document set for your side.'],['van','Local distribution','Wholesale and retail supply with regular delivery for trade and food-service buyers.']];
+$('#svc').innerHTML=SV.map(([k,h,p])=>`<div class="sv"><div class="ic">${ico(k)}</div><h3>${h}</h3><p>${p}</p></div>`).join('');
+const ST=[['3','core export products'],['4','first markets: UAE, Oman, Qatar, Malaysia'],['20 / 40 ft','full container loads'],['1 day','reply to every enquiry']];
+$('#stats').innerHTML=ST.map(([a,b])=>`<div class="st"><b>${a}</b><span>${b}</span></div>`).join('');
+const WH=[['Sample first','You see and test the product before you pay for a container.'],['Clear payment terms','30% advance and 70% against a scanned bill of lading, or a letter of credit for repeat buyers.'],['Documents that clear','Phytosanitary certificate, certificate of origin and lab reports prepared for your customs.'],['One contact','A named person on WhatsApp and email from enquiry to delivery.']];
+$('#why').innerHTML=WH.map(([a,b])=>`<li>${ico('chk')}<div><b>${a}</b><span>${b}</span></div></li>`).join('');
+const NT=[['Chilli','Teja S17, 334 or Byadgi: which red chilli fits your market?','Heat, colour and price compared for importers.','b-note-chilli'],['Documents','The export document set, explained','What each document is for and who issues it.','b-note-ship'],['Coconut','Shipping semi-husked coconut by container','Packing, ventilation and transit times.','b-note-coconut']];
+$('#ngrid').innerHTML=NT.map(([c,h,p,a])=>`<article class="nc"><img src="images/${a}.jpg" alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#2A2E39"><div class="b"><small>${c}</small><h3>${h}</h3><p>${p}</p><span class="soon">Coming soon</span></div></article>`).join('');
+$('#yr').textContent=new Date().getFullYear();
+
+
+
+/* slider */
+const tr=$('#track'),sl=[...tr.children],dots=$('#dots');
+dots.innerHTML=sl.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join('');
+const db=[...dots.children];let cur=0;
+const go=i=>{cur=(i+sl.length)%sl.length;tr.scrollTo({left:sl[cur].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const mark=()=>{cur=Math.round(tr.scrollLeft/tr.clientWidth);db.forEach((b,i)=>b.setAttribute('aria-current',i===cur))};
+tr.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
+db.forEach((b,i)=>b.addEventListener('click',()=>{go(i);stop()}));
+$('#prev').addEventListener('click',()=>{go(cur-1);stop()});$('#next').addEventListener('click',()=>{go(cur+1);stop()});
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);stop()}if(e.key==='ArrowLeft'){go(cur-1);stop()}});
+let timer=matchMedia('(prefers-reduced-motion:reduce)').matches?0:setInterval(()=>go(cur+1),7000);
+const stop=()=>{clearInterval(timer);timer=0};
+tr.addEventListener('pointerdown',stop);
+
+{{FORMJS}}
+syncType();
+}
+</script>
+</body>
+</html>
