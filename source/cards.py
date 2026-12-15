@@ -18,7 +18,7 @@ COMPANY = "Alcanza Global Exim LLP"
 ADDRESS = ["Jesus Tower, TC 2/3990, First Floor", "Pullannivila, Thundathil P.O., Kariavattom",
            "Trivandrum, Kerala 695581, India"]
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + "Jesus+Tower+Kariavattom+Trivandrum+Kerala+695581"
-CO_PHONE = "+91 76759 91956"
+CO_PHONE = "+91 85908 48025"  # company phone & WhatsApp (from Shafeq's live card, 2026-12-15)
 CO_EMAIL = "sales@alcanzaglobalexim.com"
 
 # Fill in title / phone / email for each person. Empty fields fall back to company contacts.
@@ -29,7 +29,7 @@ TEAM = [
     dict(slug="joel", name="Joel Rajesh K", title="CFO & Co-Founder", phone="", email="joel.rk@alcanzaglobalexim.com"),
     dict(slug="praveen", name="Praveen S", title="CTO & Co-Founder", phone="", email="praveen.s@alcanzaglobalexim.com"),
     dict(slug="ciril", name="Ciril John", title="CCO & Co-Founder", phone="", email="ciril.j@alcanzaglobalexim.com"),
-    dict(slug="paul", name="Paul P Joy", title="CLO & Co-Founder", phone="", email="paul.pj@alcanzaglobalexim.com"),
+    dict(slug="paul", name="Paul P Joy", title="CLO & Co-Founder", phone="+91 94978 77604", email="paul.pj@alcanzaglobalexim.com"),
 ]
 
 LOGO = open(os.path.join(ROOT, "source", "logo.svg")).read()
@@ -56,7 +56,10 @@ def vcf(p, phone, email):
     lines = ["BEGIN:VCARD", "VERSION:3.0", f"N:{last};{first};;;", f"FN:{p['name']}", f"ORG:{COMPANY}"]
     if p["title"]:
         lines.append(f"TITLE:{p['title']}")
-    lines += [f"TEL;TYPE=CELL,VOICE:{phone}", f"EMAIL;TYPE=WORK:{email}",
+    if p["phone"]:
+        lines.append(f"TEL;TYPE=CELL,VOICE:{p['phone']}")
+    lines += [f"TEL;TYPE=WORK,VOICE:{CO_PHONE}", f"EMAIL;TYPE=WORK:{email}",
+              f"EMAIL;TYPE=INTERNET:{ALIAS[p['slug']]}@alcanzaglobalexim.com",
               f"URL:{SITE}", f"URL;TYPE=Card:{BASE}/{p['slug']}",
               "ADR;TYPE=WORK:;;" + ", ".join(ADDRESS[:2]).replace(",", "\\,") + ";Trivandrum;Kerala;695581;India",
               "END:VCARD", ""]
@@ -146,10 +149,14 @@ HEAD = """<!DOCTYPE html>
 """
 
 
+ALIAS = dict(shafeq="ceo", abhimanyu="coo", joel="cfo", praveen="cto", ciril="cco", paul="clo")
+
+
 def page(p):
     e = html.escape
     phone = p["phone"] or CO_PHONE
     email = p["email"] or CO_EMAIL
+    office = ALIAS[p["slug"]] + "@alcanzaglobalexim.com"
     url = f"{BASE}/{p['slug']}"
     role = p["title"]
     desc = f"{p['name']}{', ' + role if role else ''} at {COMPANY}. Call, WhatsApp, email or save the contact."
@@ -175,8 +182,10 @@ def page(p):
   </nav>
   <a class="save" href="{url}/{p['slug']}.vcf" download="{p['slug']}-alcanza.vcf">{ic('save')}Save contact</a>
   <section class="list">
-    <a class="row" href="tel:+{digits(phone)}">{ic('call')}<div><small>Mobile</small>{e(phone)}</div></a>
+    {f'<a class="row" href="tel:+{digits(phone)}">' + ic('call') + f'<div><small>Mobile</small>{e(phone)}</div></a>' if p["phone"] else ''}
     <a class="row" href="mailto:{email}">{ic('mail')}<div><small>Email</small>{e(email)}</div></a>
+    <a class="row" href="mailto:{office}">{ic('mail')}<div><small>Office email</small>{office}</div></a>
+    <a class="row" href="tel:+{digits(CO_PHONE)}">{ic('wa')}<div><small>Company phone &amp; WhatsApp</small>{CO_PHONE}</div></a>
     <a class="row" href="{SITE}">{ic('web')}<div><small>Website</small>alcanzaglobalexim.com</div></a>
     <a class="row" href="{MAPS}">{ic('pin')}<div><small>Office</small>{'<br>'.join(e(a) for a in ADDRESS)}</div></a>
   </section>
