@@ -952,3 +952,38 @@ html[data-theme=dark] .strip .wrap{--gl:rgba(23,26,34,.72)}
 .dsteps .phases .ph li{font-size:13px;color:#AEB3C0}
 @media (max-width:640px){.dsteps .phases{display:grid!important;grid-template-columns:1fr;margin-right:0;padding-right:0}.dbar .ctas .btn{flex:0 0 auto}}
 @media (max-width:640px){.dbar .lk.lt{display:none}}
+
+/* ===== Why Alcanza v2 (2026-12-15): promise bar + markets roadmap banner ===== */
+.wy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glb);box-shadow:var(--gls);border-radius:var(--r);overflow:hidden}
+.wy-i{position:relative;padding:22px 22px 20px;border-right:1px solid var(--line);transition:background .3s}
+.wy-i:last-child{border-right:0}
+.wy-i:hover{background:var(--glh)}
+.wy-i::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red);transition:width .4s}
+.wy-i:hover::after{width:100%}
+.wy-n{position:absolute;right:16px;top:14px;font:800 13px Montserrat,sans-serif;color:var(--mute);opacity:.6}
+.wy-i i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--red) 11%,transparent);margin-bottom:12px}
+.wy-i svg{width:22px;height:22px;stroke:var(--red)}
+.wy-i h3{font-size:16px;margin-bottom:4px}
+.wy-i p{font-size:13.5px;color:var(--mute);margin:0;line-height:1.5}
+.mkband{position:relative;margin-top:14px;border-radius:var(--r);overflow:hidden;min-height:190px;display:flex;align-items:flex-end;isolation:isolate;background:#2A2E39}
+.mkband img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;z-index:-2}
+.mkband::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,12,18,.82),rgba(10,12,18,.35))}
+.mk-in{width:100%;padding:22px 26px;color:#fff;display:grid;grid-template-columns:auto 1fr;gap:12px 36px;align-items:center}
+.mk-in h3{color:#fff;font-size:17px;margin:0;max-width:12ch}
+.mk-road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.mk-road li{background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 14px;position:relative}
+.mk-road li.on{background:rgba(230,51,35,.78);border-color:rgba(255,255,255,.4)}
+.mk-road li:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);font-size:13px;color:rgba(255,255,255,.7);z-index:1}
+.mk-road b{display:block;font:700 15px Montserrat,sans-serif}
+.mk-road span{font-size:12.5px;color:#E3E5EA;line-height:1.35;display:block}
+@media (max-width:1000px){.wy{grid-template-columns:repeat(2,minmax(0,1fr))}.wy-i:nth-child(2){border-right:0}.wy-i:nth-child(-n+2){border-bottom:1px solid var(--line)}.mk-in{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .wy{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;gap:10px;margin-right:calc(-1 * max(5vw,16px));padding-right:max(5vw,16px);border-radius:0}
+  .wy::-webkit-scrollbar{display:none}
+  .wy-i{flex:0 0 70%;scroll-snap-align:start;border:1px solid var(--glb)!important;border-radius:14px;background:var(--gl);padding:16px}
+  .mkband{min-height:0}
+  .mk-in{padding:16px}
+  .mk-road{grid-template-columns:1fr 1fr}
+  .mk-road li:not(:last-child)::after{display:none}
+}
+@media (max-width:560px){#quote{grid-template-columns:1fr 1fr;gap:10px}#quote .f input,#quote .f select{font-size:14px;padding:0 10px}#quote .f{font-size:12.5px}}

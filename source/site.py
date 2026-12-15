@@ -244,9 +244,9 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
   <ol class="proc"><span class="ln" aria-hidden="true"></span>{''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in STEPS)}</ol>
   <div class="terms">
     <div class="term"><b>30% advance</b>70% balance against a scanned bill of lading. Letters of credit for repeat buyers.</div>
-    <div class="term"><b>Sample first</b>Pre-shipment samples and lab results before you commit to a container.</div>
+    <div class="term"><b>FOB, CFR or CIF</b>Priced on the delivery terms you choose, with the lead time stated.</div>
     <div class="term"><b>Inspection</b>Third-party inspection at stuffing on request, by the agency you choose.</div>
-    <div class="term"><b>Tracked in our app</b>Every step logged with photos and videos in Alcanza Trade.</div>
+    <div class="term"><b>Reply in one day</b>A price, terms and lead time within one working day of your enquiry.</div>
   </div>
 </div></section>
 
@@ -258,14 +258,10 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
   <details class="dsteps"><summary>See all 19 steps</summary><div id="tsteps" class="phases">{''.join(f'<div class="ph"><span class="pn">{i + 1:02d}</span><h3>{h}</h3><ol>' + ''.join(f'<li><span>{n}</span>{x}</li>' for n, x in s) + '</ol></div>' for i, (h, s) in enumerate([(h, list(zip(range(sum(len(t[1]) for t in TS[:i]) + 1, 99), s))) for i, (h, s) in enumerate(TS)]))}</div></details>
 </div></section>
 
-<section class="band"><div class="wrap why">
-  <div>
-    <span class="kick">Why Alcanza</span>
-    <h2>Clear terms, checked product, documents on time</h2>
-    <p class="lede">We start where we can serve buyers in person: the UAE first, then other Gulf and Asian markets.</p>
-    <div class="feat">{''.join(f'<div>{ico(k)}<h3>{a}</h3><p>{b}</p></div>' for k, a, b in WHY)}</div>
-  </div>
-  <div class="mkimg"><img data-px="50" loading="lazy" decoding="async" src="images/b-hero-ship.jpg" alt="Container ship guided by tugs out of port"><div class="mkt"><h3>Where we're focused first</h3><ul>{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in MK)}</ul></div></div>
+<section class="band" id="why"><div class="wrap">
+  <div class="sh row"><div><span class="kick">Why Alcanza</span><h2>Clear terms, checked product, documents on time</h2></div><p class="lede">Four promises we keep on every order, starting with buyers we can serve in person: the UAE first, then other Gulf and Asian markets.</p></div>
+  <div class="wy">{''.join(f'<div class="wy-i"><span class="wy-n">0{i + 1}</span><i>{ico(k)}</i><h3>{a}</h3><p>{b}</p></div>' for i, (k, a, b) in enumerate(WHY))}</div>
+  <div class="mkband"><img data-px="40" loading="lazy" decoding="async" src="images/b-hero-ship.jpg" alt="Container ship guided by tugs out of port"><div class="mk-in"><h3>Where we're focused first</h3><ol class="mk-road">{''.join(f'<li class="{"on" if i == 0 else ""}"><b>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(MK))}</ol></div></div>
 </div></section>
 
 <section class="band alt" id="registrations"><div class="wrap">
@@ -322,7 +318,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 </div></section>
 
 <section class="cta"><div class="wrap">
-  <h2>Clear terms, checked product and every order tracked</h2>
+  <h2>Ready to source your next container or Kerala order?</h2>
   <div class="ctas"><a class="btn white" href="#contact">Request a quote <span class="ar">→</span></a><a class="btn line" style="color:#fff" href="{WA}">WhatsApp us</a></div>
 </div></section>
 <dialog class="vm" aria-label="Video"><button class="x" type="button" aria-label="Close">×</button><div class="vbox"></div></dialog>'''
@@ -392,14 +388,14 @@ about = f'''<section class="ptitle">
 </div></section>
 
 <section class="cta"><div class="wrap">
-  <h2>Clear terms, checked product and every order tracked</h2>
+  <h2>Ready to source your next container or Kerala order?</h2>
   <a class="btn white" href="./#contact">Request a quote <span class="ar">→</span></a>
 </div></section>'''
 
 # ---------------- gallery ----------------
 G = [
  ('hero', 'Container terminal at night', 'export'), ('b-hero-ship', 'Container ship guided out of port by tugs', 'export'), ('export', 'Container vessel at the terminal', 'export'),
- ('port', 'Loading under the gantry cranes', 'export'), ('containers', 'Shipping containers ready for export', 'export'), ('ship-sea', 'Cargo ship at sea', 'export'),
+ ('port', 'Loading under the gantry cranes', 'export'), ('ship-sea', 'Cargo ship at sea', 'export'),
  ('container-yard', 'Container terminal and gantry cranes', 'export'), ('b-who-ship', 'Container ship at sea at dusk', 'export'), ('b-note-ship', 'Bulk carrier at sea', 'export'),
  ('dubai-creek', 'Dubai Creek, where trade has run for generations', 'import'), ('dubai-dhow', 'Traditional dhow at a Dubai pier', 'import'), ('truck-road', 'Trucking from port to warehouse', 'import'),
  ('warehouse', 'Warehouse racking and pallets', 'local'), ('forklift-warehouse', 'Pallets moving through the warehouse', 'local'), ('b-hero-warehouse', 'Warehouse aisle with wrapped pallets', 'local'), ('van-loading', 'Loading cartons for delivery', 'local'),
@@ -411,7 +407,7 @@ G = [
 CAT = {'export': 'Export shipments', 'import': 'Import and UAE', 'local': 'Warehouse and distribution', 'origin': 'Origin and products'}
 items = ''.join(f'<figure class="gi" data-c="{c}"><button type="button" aria-label="Open photo: {cap}"><img loading="lazy" decoding="async" src="images/{f}.jpg" alt="{cap}"><figcaption><small>{CAT[c]}</small>{cap}</figcaption></button></figure>' for f, cap, c in G)
 gallery = f'''<section class="ptitle">
-  <img src="images/containers.jpg" alt="" fetchpriority="high">
+  <img src="images/container-yard.jpg" alt="" fetchpriority="high">
   <div class="wrap"><p class="crumb"><a href="./">Home</a> / Gallery</p><h1>Export and import shipments</h1><p class="lede">From the farms of Kerala and Andhra Pradesh to the port, and from the port to our buyers' warehouses.</p></div>
 </section>
 <section class="band"><div class="wrap">
