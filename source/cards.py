@@ -23,13 +23,13 @@ CO_EMAIL = "sales@alcanzaglobalexim.com"
 
 # Fill in title / phone / email for each person. Empty fields fall back to company contacts.
 TEAM = [
-    dict(slug="shafeq", name="Shafeq Mohammed", title="Chief Executive Officer",
+    dict(slug="shafeq", name="Shafeq Mohammed", title="CEO & Co-Founder",
          phone="+91 89515 43410", email="shafeq.m@alcanzaglobalexim.com"),
-    dict(slug="abhimanyu", name="Abhimanyu Ani", title="", phone="", email=""),
+    dict(slug="abhimanyu", name="Abhimanyu Ani", title="Co-Founder", phone="", email=""),
     dict(slug="joel", name="Joel Rajesh K", title="CFO & Co-Founder", phone="", email=""),
-    dict(slug="praveen", name="Praveen S", title="", phone="", email=""),
-    dict(slug="ciril", name="Ciril John", title="", phone="", email=""),
-    dict(slug="paul", name="Paul P Joy", title="", phone="", email=""),
+    dict(slug="praveen", name="Praveen S", title="CTO & Co-Founder", phone="", email=""),
+    dict(slug="ciril", name="Ciril John", title="Co-Founder", phone="", email=""),
+    dict(slug="paul", name="Paul P Joy", title="Co-Founder", phone="", email=""),
 ]
 
 LOGO = open(os.path.join(ROOT, "source", "logo.svg")).read()
