@@ -25,11 +25,11 @@ CO_EMAIL = "sales@alcanzaglobalexim.com"
 TEAM = [
     dict(slug="shafeq", name="Shafeq Mohammed", title="CEO & Co-Founder",
          phone="+91 89515 43410", email="shafeq.m@alcanzaglobalexim.com"),
-    dict(slug="abhimanyu", name="Abhimanyu Ani", title="COO & Co-Founder", phone="", email=""),
-    dict(slug="joel", name="Joel Rajesh K", title="CFO & Co-Founder", phone="", email=""),
-    dict(slug="praveen", name="Praveen S", title="CTO & Co-Founder", phone="", email=""),
-    dict(slug="ciril", name="Ciril John", title="CCO & Co-Founder", phone="", email=""),
-    dict(slug="paul", name="Paul P Joy", title="CLO & Co-Founder", phone="", email=""),
+    dict(slug="abhimanyu", name="Abhimanyu Ani", title="COO & Co-Founder", phone="", email="abhimanyu.a@alcanzaglobalexim.com"),
+    dict(slug="joel", name="Joel Rajesh K", title="CFO & Co-Founder", phone="", email="joel.rk@alcanzaglobalexim.com"),
+    dict(slug="praveen", name="Praveen S", title="CTO & Co-Founder", phone="", email="praveen.s@alcanzaglobalexim.com"),
+    dict(slug="ciril", name="Ciril John", title="CCO & Co-Founder", phone="", email="ciril.j@alcanzaglobalexim.com"),
+    dict(slug="paul", name="Paul P Joy", title="CLO & Co-Founder", phone="", email="paul.pj@alcanzaglobalexim.com"),
 ]
 
 LOGO = open(os.path.join(ROOT, "source", "logo.svg")).read()
