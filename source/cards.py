@@ -6,6 +6,7 @@ The card/ folder is self-contained (relative links only), so it can be served as
 root of card.alcanzaglobalexim.com or as /card/ under the main site.
 """
 import html, os, re, sys
+from urllib.parse import quote
 
 import segno  # pip install segno
 
@@ -155,6 +156,7 @@ def page(p):
     photo = f'<img src="photo.jpg" alt="{e(p["name"])}">' if os.path.exists(os.path.join(OUT, p["slug"], "photo.jpg")) else e(initials(p["name"]))
     wa_text = f"Hello {p['name'].split()[0]}, I got your card from Alcanza Global Exim."
     wa = f"https://wa.me/{digits(phone)}?text=" + re.sub(r" ", "%20", wa_text).replace(",", "%2C")
+    share_wa = "https://wa.me/?text=" + quote(f"{p['name']}, {COMPANY}: {url}")
     out = HEAD.format(title=e(f"{p['name']} | {COMPANY}"), desc=e(desc), url=url, rel="../")
     out += f"""<body>
 <main class="card">
@@ -171,7 +173,7 @@ def page(p):
     <a class="act" href="mailto:{email}"><span class="b">{ic('mail')}</span>Email</a>
     <a class="act" href="{SITE}"><span class="b">{ic('web')}</span>Website</a>
   </nav>
-  <a class="save" href="{p['slug']}.vcf" download="{p['slug']}-alcanza.vcf">{ic('save')}Save contact</a>
+  <a class="save" href="{url}/{p['slug']}.vcf" download="{p['slug']}-alcanza.vcf">{ic('save')}Save contact</a>
   <section class="list">
     <a class="row" href="tel:+{digits(phone)}">{ic('call')}<div><small>Mobile</small>{e(phone)}</div></a>
     <a class="row" href="mailto:{email}">{ic('mail')}<div><small>Email</small>{e(email)}</div></a>
@@ -180,18 +182,19 @@ def page(p):
   </section>
   <section class="qr">
     <img src="qr.svg" alt="QR code for this card">
-    <div><b>Share this card</b><p>Scan the code, or send the link.</p>
-    <button class="sh" type="button" data-url="{url}" data-name="{e(p['name'])}">{ic('share')}Share</button></div>
+    <div><b>Share this card</b><p>Scan the code, or send the link on WhatsApp.</p>
+    <a class="sh" href="{share_wa}" data-url="{url}" data-name="{e(p['name'])}">{ic('share')}Share</a></div>
   </section>
   <footer class="foot">Export &middot; Import &middot; Distribution<br><a href="{SITE}">alcanzaglobalexim.com</a></footer>
 </main>
 <div class="toast" role="status"></div>
 <script>
 document.querySelector('.sh').addEventListener('click',async e=>{{
-  const b=e.currentTarget,u=b.dataset.url,t=b.dataset.name+' | Alcanza Global Exim',toast=document.querySelector('.toast');
-  if(navigator.share){{try{{await navigator.share({{title:t,url:u}});}}catch(_){{}}return;}}
-  try{{await navigator.clipboard.writeText(u);toast.textContent='Link copied';}}catch(_){{toast.textContent=u;}}
-  toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2200);
+  // Phone share sheet where supported; otherwise the link opens WhatsApp with the card link.
+  if(!navigator.share)return;
+  e.preventDefault();
+  const b=e.currentTarget,u=b.dataset.url,t=b.dataset.name+' | Alcanza Global Exim';
+  try{{await navigator.share({{title:t,text:t,url:u}});}}catch(err){{if(err&&err.name!=='AbortError')location.href=b.href;}}
 }});
 </script>
 </body>
