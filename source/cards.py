@@ -28,7 +28,7 @@ TEAM = [
     dict(slug="abhimanyu", name="Abhimanyu Ani", title="COO & Co-Founder", phone="", email=""),
     dict(slug="joel", name="Joel Rajesh K", title="CFO & Co-Founder", phone="", email=""),
     dict(slug="praveen", name="Praveen S", title="CTO & Co-Founder", phone="", email=""),
-    dict(slug="ciril", name="Ciril John", title="Co-Founder", phone="", email=""),
+    dict(slug="ciril", name="Ciril John", title="CCO & Co-Founder", phone="", email=""),
     dict(slug="paul", name="Paul P Joy", title="Co-Founder", phone="", email=""),
 ]
 
