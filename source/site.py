@@ -190,27 +190,19 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
     <h2>Rooted in Kerala, trading from Dubai</h2>
     <p class="lede">Alcanza Global Exim LLP connects India's spice and coconut growers with buyers in the Gulf and beyond, and now supplies shops and kitchens across Kerala. Alcanza means "reach" in Spanish and Portuguese, and that is what we help buyers and growers do.</p>
     <ul class="ticks"><li>Bought by grade and specification, checked against a sample before shipping</li><li>Clear prices, clear terms and documents on time, with no surprises at the port</li><li>One named contact for every buyer, on WhatsApp, email or in person</li></ul>
+    <div class="stats" aria-label="Alcanza in numbers"><div class="ct"><b>5</b><span>Export products</span></div><div class="ct"><b>4</b><span>First markets</span></div><div class="ct"><b>19</b><span>Tracking steps</span></div><div class="ct"><b>2</b><span>Offices</span></div></div>
     <div class="ctas"><a class="btn ink" href="about.html">More about us <span class="ar">→</span></a><a class="btn line" href="gallery.html">See the gallery</a></div>
   </div>
 </div></section>
 
-<section class="band counters" aria-label="Alcanza in numbers"><div class="wrap">
-  <div class="ct"><b>5</b><span>Core export products: chilli, pepper, coconut, cashew and onion</span></div>
-  <div class="ct"><b>4</b><span>First export markets: UAE, Oman, Qatar, Malaysia</span></div>
-  <div class="ct"><b>19</b><span>Tracking steps logged on every order</span></div>
-  <div class="ct"><b>2</b><span>Offices: Dubai and Thiruvananthapuram</span></div>
-</div></section>
 
 <section class="band" id="products"><div class="wrap">
-  <div class="sh center"><span class="kick">Our products</span><h2>Spices, nuts, onion and food packaging</h2><p class="lede">Grades, packing and specifications are agreed per order and confirmed against a sample before shipment. Food packaging comes in plastic, aluminium and paper.</p></div>
-  <div class="pgrid">{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">HS {hs}</span></div><div class="body"><h3>{n}</h3><dl><dt>Grades</dt><dd>{g}</dd><dt>Origin</dt><dd>{o}</dd><dt>Packing</dt><dd>{pk}</dd></dl><a class="btn ink" href="#contact" data-product="{n}" data-type="export">Quote for {n.lower()} <span class="ar">→</span></a></div></article>""" for n, g, hs, o, pk, img, alt in P)}{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">Packaging</span></div><div class="body"><h3>{n}</h3><p class="muted" style="font-size:15px">{t}</p><a class="btn ink" href="#packaging">See sizes <span class="ar">→</span></a></div></article>""" for n, t, img, alt in PACK)}</div>
+  <div class="sh row"><div><span class="kick">Our products</span><h2>Spices, nuts, onion and food packaging</h2></div><p class="lede">Grades, packing and specifications are agreed per order and confirmed against a sample before shipment. Food packaging comes in plastic, aluminium and paper.</p></div>
+  <div class="pgrid">{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">HS {hs}</span></div><div class="body"><h3>{n}</h3><dl><dt>Grades</dt><dd>{g}</dd><dt>Origin</dt><dd>{o}</dd><dt>Packing</dt><dd>{pk}</dd></dl><a class="lk" href="#contact" data-product="{n}" data-type="export">Get a quote <span class="ar">→</span></a></div></article>""" for n, g, hs, o, pk, img, alt in P)}{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">Packaging</span></div><div class="body"><h3>{n}</h3><p class="muted" style="font-size:15px">{t}</p><a class="lk" href="#packaging">See sizes <span class="ar">→</span></a></div></article>""" for n, t, img, alt in PACK)}</div>
   <div class="more"><span class="muted">Also on request:</span>{''.join(f'<span class="chip">{m}</span>' for m in MORE)}</div>
+  <div class="sizes" id="packaging"><div class="szh"><span class="kick">Food packaging</span><h3>Container sizes for kitchens, caterers and stores</h3><p class="note">Plastic, aluminium and paper. Tell us the size, material and quantity, and we quote by the carton.</p></div><div class="sz">{''.join(f'<a href="#contact" data-product="Food container {c}" data-type="local"><b>{c}</b><span>{sh}</span><small>{oz} · {ml.replace('about ', '~')}</small></a>' for c, sh, oz, ml in SIZES)}</div></div>
 </div></section>
 
-<section class="band alt" id="packaging"><div class="wrap">
-  <div class="sh"><span class="kick">Food packaging</span><h2>Food containers in every size kitchens use</h2><p class="lede">Alongside our spices, we supply food packaging to restaurants, cloud kitchens, caterers, bakeries and stores. Available in plastic, aluminium and paper, in the sizes kitchens use every day.</p></div>
-  <div class="sizes"><h3>Container sizes: RO (round) and RE (rectangular)</h3><div class="sz">{''.join(f'<a href="#contact" data-product="Food container {c}" data-type="local"><b>{c}</b><span>{sh}</span><small>{oz} · {ml.replace('about ', '~')}</small></a>' for c, sh, oz, ml in SIZES)}</div><p class="note">Available in plastic, aluminium and paper. Tell us the size, material and quantity, and we will quote by the carton.</p></div>
-</div></section>
 
 <section class="band kd" id="kerala"><div class="wrap">
   <div class="kgrid">
@@ -224,12 +216,12 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
     </div>
     <div class="route"><h3>Delivery route</h3><ol><span class="prog" aria-hidden="true"></span><span class="truck" aria-hidden="true">{ico('van')}</span>{''.join(f'<li class="{"hub" if len(r) > 2 else ""}"><b>{r[0]}</b><span>{r[1]}</span></li>' for r in KROUTE)}</ol></div>
   </div>
-  <div class="krange" data-clip data-more="Show the full range"><table><thead><tr><th>Product</th><th>Grade</th><th>Pack sizes</th><th>Minimum order</th></tr></thead><tbody>{''.join('<tr>' + ''.join(f'<td data-l="{l}">{c}</td>' for l, c in zip(['Product', 'Grade', 'Pack sizes', 'Minimum order'], r)) + '</tr>' for r in KR)}</tbody></table></div>
+  <details class="krange"><summary><span>See the Kerala range</span><small>{len(KR)} products with grades, pack sizes and minimum orders</small></summary><table><thead><tr><th>Product</th><th>Grade</th><th>Pack sizes</th><th>Minimum order</th></tr></thead><tbody>{''.join('<tr>' + ''.join(f'<td data-l="{l}">{c}</td>' for l, c in zip(['Product', 'Grade', 'Pack sizes', 'Minimum order'], r)) + '</tr>' for r in KR)}</tbody></table></details>
   <p class="note">Sample range, route and terms for review. Final products, pack sizes, prices and areas will be confirmed at launch.</p>
 </div></section>
 
 <section class="band" id="process"><div class="wrap">
-  <div class="sh center"><span class="kick">How it works</span><h2>From enquiry to delivery, in six steps</h2><p class="lede">The same clear process for every buyer, so you always know what happens next.</p></div>
+  <div class="sh row"><div><span class="kick">How it works</span><h2>From enquiry to delivery, in six steps</h2></div><p class="lede">The same clear process for every buyer, so you always know what happens next.</p></div>
   <ol class="proc"><span class="ln" aria-hidden="true"></span>{''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in STEPS)}</ol>
   <div class="terms">
     <div class="term"><b>30% advance</b>70% balance against a scanned bill of lading. Letters of credit for repeat buyers.</div>
@@ -261,11 +253,11 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 </div></section>
 
 <section class="band alt" id="registrations"><div class="wrap">
-  <div class="sh"><span class="kick">Registrations and documents</span><h2>Know who you are dealing with</h2><p class="lede">Our registrations are being completed ahead of the first shipment. Numbers will be listed here as each one is issued.</p></div>
+  <div class="sh row"><div><span class="kick">Registrations and documents</span><h2>Know who you are dealing with</h2></div><p class="lede">Our registrations are being completed ahead of the first shipment. Numbers will be listed here as each one is issued.</p></div>
   <div class="regs" data-clip data-more="Show all registrations and documents"><ul class="doclist">{''.join(f'<li><span>{r}</span><span class="pill">In process</span></li>' for r in REGS)}</ul><ul class="doclist">{''.join(f'<li><span>{x}</span></li>' for x in DOCS)}</ul></div>
 </div></section>
 
-<section class="band" id="reel" style="padding-bottom:clamp(40px,5vw,70px)"><div class="wrap"><div class="sh"><span class="kick">Gallery</span><h2>From the farm to the port</h2></div></div>
+<section class="band" id="reel"><div class="wrap"><div class="sh row"><div><span class="kick">Gallery</span><h2>From the farm to the port</h2></div><a class="lk" href="gallery.html">Open the gallery <span class="ar">→</span></a></div></div>
   <div class="reel"><div class="tr">{(lambda s: s + s.replace('<img ', '<img aria-hidden="true" '))(''.join(f'<a href="gallery.html"><img loading="lazy" decoding="async" src="images/{f}.jpg" alt=""><span>{c}</span></a>' for f, c in [('chilli-drying', 'Origin'), ('export', 'Export'), ('b-note-coconut', 'Kerala'), ('warehouse', 'Warehouse'), ('b-spices', 'Market'), ('container-yard', 'Port'), ('b-note-chilli', 'Origin'), ('truck-road', 'Delivery'), ('pepper', 'Products'), ('dubai-creek', 'Dubai')]))}</div></div>
 </section>
 
