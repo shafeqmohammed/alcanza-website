@@ -150,16 +150,14 @@ REEL = ','.join(f'video/{v}.mp4' for v in ('hero-port', 'hero-spice', 'hero-truc
 
 def journey():
     st = [('leaf', 'Farm and supplier', 'Steps 1–4'), ('check', 'Quality check', 'Step 5'), ('box', 'Packed and sealed', 'Steps 6–8'), ('ship', 'Port and vessel', 'Steps 9–11'), ('doc', 'Documents and customs', 'Steps 12–16'), ('van', 'At your door', 'Steps 17–19')]
-    path = 'M100 104 C 200 40, 200 40, 300 104 S 400 168, 500 104 S 600 40, 700 104 S 800 168, 900 104 S 1000 40, 1100 104'
-    g = [f'<svg class="jsvg" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMid meet">',
+    path = 'M100 80 H1100'
+    g = [f'<svg class="jsvg" viewBox="0 30 1200 160" preserveAspectRatio="xMidYMid meet">',
          '<defs><linearGradient id="jg" x1="0" x2="1"><stop offset="0" stop-color="#2FBF71"/><stop offset=".5" stop-color="#FF6A55"/><stop offset="1" stop-color="#E63323"/></linearGradient></defs>',
-         '<path class="hills" d="M0 230 L0 196 Q120 160 240 190 T480 186 T720 192 T960 182 T1200 194 L1200 230Z"/>',
-         '<g class="waves"><path d="M640 214 q15 -8 30 0 t30 0 t30 0 t30 0"/><path d="M660 224 q15 -8 30 0 t30 0 t30 0"/></g>',
-         f'<path class="jbase" d="{path}"/><path class="jline" d="{path}" pathLength="1"/>']
-    for i, (k, t, n) in enumerate(st):
-        x, y = 100 + i * 200, 104
-        g.append(f'<g class="stn" style="--i:{i}"><circle class="halo" cx="{x}" cy="{y}" r="44"/><circle class="disc" cx="{x}" cy="{y}" r="34"/><svg x="{x - 16}" y="{y - 16}" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{I[k]}</svg><text x="{x}" y="{y + 62}" class="t1">{t}</text><text x="{x}" y="{y + 80}" class="t2">{n}</text></g>')
+                           f'<path class="jbase" d="{path}"/><path class="jline" d="{path}" pathLength="1"/>']
     g.append(f'<g class="pkg"><rect x="-9" y="-9" width="18" height="18" rx="4"/><path d="M-9 -2 H9 M0 -9 V9"/><animateMotion dur="9s" repeatCount="indefinite" rotate="0" path="{path}"/></g>')
+    for i, (k, t, n) in enumerate(st):
+        x, y = 100 + i * 200, 80
+        g.append(f'<g class="stn" style="--i:{i}"><circle class="disc" cx="{x}" cy="{y}" r="26"/><svg x="{x - 12}" y="{y - 12}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{I[k]}</svg><text x="{x}" y="{y + 52}" class="t1">{t}</text><text x="{x}" y="{y + 70}" class="t2">{n}</text></g>')
     g.append('</svg>')
     return ''.join(g)
 JOURNEY = journey()
@@ -253,14 +251,11 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 </div></section>
 
 
-<section class="band desk" id="tracking"><span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span><div class="wrap">
+<section class="band desk dmin" id="tracking"><div class="wrap">
   <div class="sh row"><div><h2>Every order tracked, from day 1 until it reaches your hands</h2></div><p class="lede">Every shipment and every Kerala delivery runs through Alcanza Trade, our own tracking app. Each of its 19 steps is logged with dates, photos and videos, so nothing happens out of sight.</p></div>
   <div class="journey" aria-hidden="true">{JOURNEY}</div>
-  <div id="tsteps" class="phases">{''.join(f'<div class="ph"><span class="pn">{i + 1:02d}</span><h3>{h}</h3><ol>' + ''.join(f'<li><span>{n}</span>{x}</li>' for n, x in s) + '</ol></div>' for i, (h, s) in enumerate([(h, list(zip(range(sum(len(t[1]) for t in TS[:i]) + 1, 99), s))) for i, (h, s) in enumerate(TS)]))}</div>
-  <div class="dfoot">
-    <ul class="dchips"><li>{ico('check')}<span><b>Photos and videos</b>of checks, packing, loading and sealing</span></li><li>{ico('doc')}<span><b>Documents on record</b>invoice, packing list, bill of lading, certificates</span></li><li>{ico('track')}<span><b>One timeline</b>updates sent to you at every step</span></li></ul>
-    <div class="ctas"><a class="btn red" href="#contact" data-tab="tab-t">Track an order <span class="ar">→</span></a><a class="btn glass" href="{TRADE}" target="_blank" rel="noopener">Partner &amp; team login ↗</a></div>
-  </div>
+  <div class="dbar"><div class="ctas"><a class="btn red" href="#contact" data-tab="tab-t">Track an order <span class="ar">→</span></a><a class="lk lt" href="{TRADE}" target="_blank" rel="noopener">Partner &amp; team login ↗</a></div></div>
+  <details class="dsteps"><summary>See all 19 steps</summary><div id="tsteps" class="phases">{''.join(f'<div class="ph"><span class="pn">{i + 1:02d}</span><h3>{h}</h3><ol>' + ''.join(f'<li><span>{n}</span>{x}</li>' for n, x in s) + '</ol></div>' for i, (h, s) in enumerate([(h, list(zip(range(sum(len(t[1]) for t in TS[:i]) + 1, 99), s))) for i, (h, s) in enumerate(TS)]))}</div></details>
 </div></section>
 
 <section class="band"><div class="wrap why">

@@ -921,3 +921,34 @@ header.site:not(.over){background:color-mix(in srgb,var(--bg) 62%,transparent);-
 }
 .strip .wrap{--gl:rgba(255,255,255,.72)}
 html[data-theme=dark] .strip .wrap{--gl:rgba(23,26,34,.72)}
+
+/* ===== Tracking: compact + minimal (2026-12-15) ===== */
+.dmin{background:var(--ink);padding-block:clamp(44px,5vw,72px)}
+.dmin .sh{margin-bottom:18px}
+.dmin .sh h2{font-size:clamp(24px,2.5vw,34px)}
+.dmin .journey{background:none;border:0;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dmin .jsvg{min-width:640px;max-height:170px}
+.dmin .jbase{stroke:rgba(255,255,255,.16);stroke-dasharray:none;stroke-width:2}
+.dmin .jline{stroke:#E63323;stroke-width:2}
+.dmin .disc{fill:#14171F;stroke:rgba(255,255,255,.25);stroke-width:1.5}
+.dmin .journey.go .disc{fill:#14171F;stroke:#E63323}
+.dmin .stn>svg{color:#fff}
+.dmin .jsvg .t1{font-size:14px;font-weight:600}
+.dmin .jsvg .t2{font-size:12px;fill:#7D8394}
+.dmin .jsvg .pkg rect{fill:#E63323;stroke:none}.dmin .jsvg .pkg path{stroke:rgba(255,255,255,.7)}
+.dbar{display:flex;justify-content:flex-start;margin-top:14px}
+.dbar .ctas{gap:22px}
+.lk.lt{color:#C9CCD4}
+.dsteps{margin-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+.dsteps summary{list-style:none;cursor:pointer;padding:14px 0 0;font:600 14px Montserrat,sans-serif;color:#C9CCD4;display:inline-flex;gap:8px;align-items:center}
+.dsteps summary::-webkit-details-marker{display:none}
+.dsteps summary::after{content:"+";font:400 18px/1 Inter,sans-serif;color:#E63323;transition:transform .3s}
+.dsteps[open] summary::after{transform:rotate(45deg)}
+.dsteps .phases{margin-top:16px;gap:24px}
+.dsteps .phases .ph{background:none;border:0;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
+.dsteps .phases .ph:hover{transform:none;background:none}
+.dsteps .phases .ph::before,.dsteps .pn{display:none}
+.dsteps .phases .ph h3{color:#fff;font-size:12px;padding:0}
+.dsteps .phases .ph li{font-size:13px;color:#AEB3C0}
+@media (max-width:640px){.dsteps .phases{display:grid!important;grid-template-columns:1fr;margin-right:0;padding-right:0}.dbar .ctas .btn{flex:0 0 auto}}
+@media (max-width:640px){.dbar .lk.lt{display:none}}
