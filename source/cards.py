@@ -25,10 +25,10 @@ CO_EMAIL = "sales@alcanzaglobalexim.com"
 TEAM = [
     dict(slug="shafeq", name="Shafeq Mohammed", title="CEO & Co-Founder",
          phone="+91 89515 43410", email="shafeq.m@alcanzaglobalexim.com"),
-    dict(slug="abhimanyu", name="Abhimanyu Ani", title="COO & Co-Founder", phone="", email="abhimanyu.a@alcanzaglobalexim.com"),
-    dict(slug="joel", name="Joel Rajesh K", title="CFO & Co-Founder", phone="", email="joel.rk@alcanzaglobalexim.com"),
-    dict(slug="praveen", name="Praveen S", title="CTO & Co-Founder", phone="", email="praveen.s@alcanzaglobalexim.com"),
-    dict(slug="ciril", name="Ciril John", title="CCO & Co-Founder", phone="", email="ciril.j@alcanzaglobalexim.com"),
+    dict(slug="abhimanyu", name="Abhimanyu Ani", title="COO & Co-Founder", phone="+91 99465 60701", email="abhimanyu.a@alcanzaglobalexim.com"),
+    dict(slug="joel", name="Joel Rajesh K", title="CFO & Co-Founder", phone="+91 76759 91956", email="joel.rk@alcanzaglobalexim.com"),
+    dict(slug="praveen", name="Praveen S", title="CTO & Co-Founder", phone="+91 81138 62772", email="praveen.s@alcanzaglobalexim.com"),
+    dict(slug="ciril", name="Ciril John", title="CCO & Co-Founder", phone="+973 3660 4950", email="ciril.j@alcanzaglobalexim.com"),
     dict(slug="paul", name="Paul P Joy", title="CLO & Co-Founder", phone="+91 94978 77604", email="paul.pj@alcanzaglobalexim.com"),
 ]
 
