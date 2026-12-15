@@ -147,6 +147,23 @@ def hero_media():
 
 REEL = ','.join(f'video/{v}.mp4' for v in ('hero-port', 'hero-spice', 'hero-truck') if VID(v))
 
+
+def journey():
+    st = [('leaf', 'Farm and supplier', 'Steps 1–4'), ('check', 'Quality check', 'Step 5'), ('box', 'Packed and sealed', 'Steps 6–8'), ('ship', 'Port and vessel', 'Steps 9–11'), ('doc', 'Documents and customs', 'Steps 12–16'), ('van', 'At your door', 'Steps 17–19')]
+    path = 'M100 104 C 200 40, 200 40, 300 104 S 400 168, 500 104 S 600 40, 700 104 S 800 168, 900 104 S 1000 40, 1100 104'
+    g = [f'<svg class="jsvg" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMid meet">',
+         '<defs><linearGradient id="jg" x1="0" x2="1"><stop offset="0" stop-color="#2FBF71"/><stop offset=".5" stop-color="#FF6A55"/><stop offset="1" stop-color="#E63323"/></linearGradient></defs>',
+         '<path class="hills" d="M0 230 L0 196 Q120 160 240 190 T480 186 T720 192 T960 182 T1200 194 L1200 230Z"/>',
+         '<g class="waves"><path d="M640 214 q15 -8 30 0 t30 0 t30 0 t30 0"/><path d="M660 224 q15 -8 30 0 t30 0 t30 0"/></g>',
+         f'<path class="jbase" d="{path}"/><path class="jline" d="{path}" pathLength="1"/>']
+    for i, (k, t, n) in enumerate(st):
+        x, y = 100 + i * 200, 104
+        g.append(f'<g class="stn" style="--i:{i}"><circle class="halo" cx="{x}" cy="{y}" r="44"/><circle class="disc" cx="{x}" cy="{y}" r="34"/><svg x="{x - 16}" y="{y - 16}" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{I[k]}</svg><text x="{x}" y="{y + 62}" class="t1">{t}</text><text x="{x}" y="{y + 80}" class="t2">{n}</text></g>')
+    g.append(f'<g class="pkg"><rect x="-9" y="-9" width="18" height="18" rx="4"/><path d="M-9 -2 H9 M0 -9 V9"/><animateMotion dur="9s" repeatCount="indefinite" rotate="0" path="{path}"/></g>')
+    g.append('</svg>')
+    return ''.join(g)
+JOURNEY = journey()
+
 home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Highlights">
   <div class="media">{hero_media()}</div>
   <div class="wrap">
@@ -204,19 +221,23 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 </div></section>
 
 
-<section class="band kd" id="kerala"><div class="wrap">
-  <div class="kgrid">
-    <div>
+<section class="band kx" id="kerala"><div class="wrap">
+  <div class="kx-top">
+    <div class="kx-media" data-rv="l"><img class="m1" loading="lazy" decoding="async" src="images/van-loading.jpg" alt="Cartons being loaded into a delivery van"><img class="m2" loading="lazy" decoding="async" src="images/spices.jpg" alt="Sacks of spices at a market"><div class="kx-live"><i></i>Now taking stockists</div><div class="kx-badge">{ico('van')}<span><b>Next-day</b>in Thiruvananthapuram</span></div></div>
+    <div class="kx-copy">
       <span class="kick">Kerala distribution</span>
-      <h2>From our Thiruvananthapuram hub to shelves across Kerala</h2>
-      <p class="lede">The same graded spices and coconut products we export, packed for retail and trade and delivered on regular runs. Order on WhatsApp or through the form, and track every delivery in our app.</p>
-      <div class="who">{''.join(f'<span>{w}</span>' for w in KWHO)}</div>
-      <div class="kfacts">{''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in KFACTS)}</div>
-      <a class="btn red" href="#contact" data-type="local">Become a stockist <span class="ar">→</span></a>
+      <h2>Graded spices and kitchen supplies, delivered across Kerala</h2>
+      <p class="lede">The same graded spices, nuts and coconut products we export, plus food packaging, packed for retail and trade. Order on WhatsApp or the form, and track every delivery in our app.</p>
+      <div class="kx-who">{''.join(f'<span>{w}</span>' for w in KWHO)}</div>
+      <div class="kterms">{''.join(f'<div>{ico(k)}<b>{a}</b><span>{b}</span></div>' for k, (a, b) in zip(['pin', 'van', 'box', 'check'], KFACTS))}</div>
+      <div class="ctas"><a class="btn red" href="#contact" data-type="local">Become a stockist <span class="ar">→</span></a><a class="btn line" href="{WA}">Order on WhatsApp</a></div>
     </div>
-    <div class="route"><h3>Delivery route</h3><ol><span class="prog" aria-hidden="true"></span><span class="truck" aria-hidden="true">{ico('van')}</span>{''.join(f'<li class="{"hub" if len(r) > 2 else ""}"><b>{r[0]}</b><span>{r[1]}</span></li>' for r in KROUTE)}</ol></div>
   </div>
-  <details class="krange"><summary><span>See the Kerala range</span><small>{len(KR)} products with grades, pack sizes and minimum orders</small></summary><table><thead><tr><th>Product</th><th>Grade</th><th>Pack sizes</th><th>Minimum order</th></tr></thead><tbody>{''.join('<tr>' + ''.join(f'<td data-l="{l}">{c}</td>' for l, c in zip(['Product', 'Grade', 'Pack sizes', 'Minimum order'], r)) + '</tr>' for r in KR)}</tbody></table></details>
+  <div class="kx-panel">
+    <div class="kx-head"><h3>Delivery route, south to north</h3><div class="kx-leg"><span class="hub">Hub</span><span class="wk">Weekly</span><span class="fn">Fortnightly</span><span class="pl">Planned</span></div></div>
+    <div class="kxr-wrap"><ol class="kxr"><span class="prog" aria-hidden="true"></span><span class="truck" aria-hidden="true">{ico('van')}</span>{''.join(f'<li class="{"hub" if len(r) > 2 else "pl" if "Planned" in r[1] else "fn" if "Fortnight" in r[1] else "wk"}"><i></i><b>{r[0]}</b><span>{r[1]}</span></li>' for r in KROUTE)}</ol></div>
+    <details class="krange"><summary><span>See the Kerala range</span><small>{len(KR)} products with grades, pack sizes and minimum orders</small></summary><table><thead><tr><th>Product</th><th>Grade</th><th>Pack sizes</th><th>Minimum order</th></tr></thead><tbody>{''.join('<tr>' + ''.join(f'<td data-l="{l}">{c}</td>' for l, c in zip(['Product', 'Grade', 'Pack sizes', 'Minimum order'], r)) + '</tr>' for r in KR)}</tbody></table></details>
+  </div>
   <p class="note">Sample range, route and terms for review. Final products, pack sizes, prices and areas will be confirmed at launch.</p>
 </div></section>
 
@@ -232,14 +253,14 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 </div></section>
 
 
-<section class="band desk" id="tracking"><div class="wrap">
-  <div>
-    <h2>Every order tracked, from day 1 until it reaches your hands</h2>
-    <p class="lede">We run every shipment and every Kerala delivery through Alcanza Trade, our own tracking app. Each of its 19 steps is logged with dates, photos and videos, so you see your order at every stage and nothing happens out of sight.</p>
-    <ul class="dpoints"><li><b>Photos and videos</b>of quality checks, packing, loading and sealing</li><li><b>Documents on record</b>bill of lading, invoice, packing list, phytosanitary certificate and certificate of origin</li><li><b>One timeline</b>kept by our team and partners, with updates sent to you at each step</li></ul>
-    <div class="ctas"><a class="btn red" href="#contact" data-tab="tab-t">Track an order <span class="ar">→</span></a><a class="btn line" style="color:#fff" href="{TRADE}" target="_blank" rel="noopener">Partner &amp; team login ↗</a></div>
+<section class="band desk" id="tracking"><span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span><div class="wrap">
+  <div class="sh row"><div><h2>Every order tracked, from day 1 until it reaches your hands</h2></div><p class="lede">Every shipment and every Kerala delivery runs through Alcanza Trade, our own tracking app. Each of its 19 steps is logged with dates, photos and videos, so nothing happens out of sight.</p></div>
+  <div class="journey" aria-hidden="true">{JOURNEY}</div>
+  <div id="tsteps" class="phases">{''.join(f'<div class="ph"><span class="pn">{i + 1:02d}</span><h3>{h}</h3><ol>' + ''.join(f'<li><span>{n}</span>{x}</li>' for n, x in s) + '</ol></div>' for i, (h, s) in enumerate([(h, list(zip(range(sum(len(t[1]) for t in TS[:i]) + 1, 99), s))) for i, (h, s) in enumerate(TS)]))}</div>
+  <div class="dfoot">
+    <ul class="dchips"><li>{ico('check')}<span><b>Photos and videos</b>of checks, packing, loading and sealing</span></li><li>{ico('doc')}<span><b>Documents on record</b>invoice, packing list, bill of lading, certificates</span></li><li>{ico('track')}<span><b>One timeline</b>updates sent to you at every step</span></li></ul>
+    <div class="ctas"><a class="btn red" href="#contact" data-tab="tab-t">Track an order <span class="ar">→</span></a><a class="btn glass" href="{TRADE}" target="_blank" rel="noopener">Partner &amp; team login ↗</a></div>
   </div>
-  <div class="track" data-clip data-more="Show all 19 steps" aria-label="The 19 tracking steps"><div id="tsteps">{''.join(f'<div class="ph"><h3>{h}</h3><ol>' + ''.join(f'<li><span>{n}</span>{x}</li>' for n, x in s) + '</ol></div>' for h, s in [(h, list(zip(range(sum(len(t[1]) for t in TS[:i]) + 1, 99), s))) for i, (h, s) in enumerate(TS)])}</div></div>
 </div></section>
 
 <section class="band"><div class="wrap why">

@@ -64,8 +64,8 @@ $$('[data-clip]').forEach(el=>{const b=d.createElement('button');b.type='button'
   b.addEventListener('click',()=>{const o=el.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':(el.dataset.more||'Show all')});el.after(b)});
 
 /* route + process line animate when seen */
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.35});$$('.route,.proc').forEach(x=>io.observe(x))}
-else $$('.route,.proc').forEach(x=>x.classList.add('go'));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.35});$$('.route,.proc,.kxr,.journey').forEach(x=>io.observe(x))}
+else $$('.route,.proc,.kxr,.journey').forEach(x=>x.classList.add('go'));
 
 /* gentle parallax on marked images */
 if(!RM){const px=$$('[data-px]');if(px.length){let tk=0;const run=()=>{tk=0;px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform=`translate3d(0,${(-p*(+el.dataset.px||40)).toFixed(1)}px,0)`})};addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(run)}},{passive:true});run()}}
