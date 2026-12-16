@@ -218,7 +218,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 
 <section class="band kx" id="kerala"><div class="wrap">
   <div class="kx-top">
-    <div class="kx-media" data-rv="l"><img class="m1" loading="lazy" decoding="async" src="images/van-loading.jpg" alt="Cartons being loaded into a delivery van"><img class="m2" loading="lazy" decoding="async" src="images/spices.jpg" alt="Sacks of spices at a market"><div class="kx-live"><i></i>Now taking stockists</div><div class="kx-badge">{ico('pin')}<span><b>Trivandrum</b>Kerala office</span></div></div>
+    <div class="kx-media" data-rv="l"><img class="m1" loading="lazy" decoding="async" src="images/forklift-warehouse.jpg" alt="Packaged goods on warehouse racks with a forklift"><img class="m2" loading="lazy" decoding="async" src="images/b-spices.jpg" alt="Graded spice powders in labelled trays"><div class="kx-live"><i></i>Now taking stockists</div><div class="kx-badge">{ico('pin')}<span><b>Trivandrum</b>Kerala office</span></div></div>
     <div class="kx-copy">
       <span class="kick">Kerala distribution</span>
       <h2>Wholesale food products and FMCG for Kerala</h2>
