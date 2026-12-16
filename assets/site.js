@@ -78,7 +78,7 @@ if(f){
   f.addEventListener('change',e=>{if(e.target.name==='type')syncType()});
   d.addEventListener('click',e=>{const a=e.target.closest('a[data-product],a[data-type]');if(!a)return;if(a.dataset.product)$('#q-product').value=a.dataset.product;if(a.dataset.type){$(a.dataset.type==='local'?'#t-local':'#t-export').checked=true;syncType()}const qt=d.getElementById('tab-q');if(qt)qt.click()});
   const CFG={url:'https://tithqmtsyfbqjdqffzvi.supabase.co',key:'sb_publishable_xwAdXCqP2Vgznplox9yEQw_qysN7zcW'};
-  const MAIL={to:'sales@alcanzaglobalexim.com',cc:['info','shafeq.m','abhimanyu.a','joel.rk','praveen.s','ciril.j','paul.pj'].map(x=>x+'@alcanzaglobalexim.com').join(',')};
+  const MAIL={cc:['info','shafeq.m','abhimanyu.a','joel.rk','praveen.s','ciril.j','paul.pj'].map(x=>x+'@alcanzaglobalexim.com').join(',')};
   const WAN='918590848025';
   const say=(t,c)=>{msg.style.color=c;msg.textContent=t};
   const RULES={
@@ -133,7 +133,7 @@ Dubai, UAE · Thiruvananthapuram, Kerala, India
 sales@alcanzaglobalexim.com · https://alcanzaglobalexim.com`}
     const tmo=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
     const save=tmo(fetch(CFG.url+'/rest/v1/web_enquiries',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).then(r=>{if(!r.ok)throw new Error(r.status)}),8000);
-    const send=fetch('https://formsubmit.co/ajax/'+MAIL.to,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail)}).then(r=>{if(!r.ok)throw new Error(r.status)});
+    const send=fetch('https://formsubmit.co/ajax/0b531e25b4a49088e78e60b6a3c19e7a',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail)}).then(r=>{if(!r.ok)throw new Error(r.status)});
     send.catch(()=>{});
     let ok=false;
     try{await save;ok=true}catch(e){try{await tmo(send,10000);ok=true}catch(e2){}}
