@@ -21,7 +21,18 @@ const cors = (origin: string | null) => ({
   "Vary": "Origin",
 });
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
-const clip = (s: unknown, n: number) => String(s ?? "").trim().slice(0, n);
+// strip control characters (blocks email header injection); keep newlines only where allowed
+const clip = (s: unknown, n: number, multi = false) =>
+  String(s ?? "").replace(multi ? /[\u0000-\u0009\u000B\u000C\u000E-\u001F\u007F]/g : /[\u0000-\u001F\u007F]/g, " ").trim().slice(0, n);
+// simple per-IP limit inside this function instance: 5 requests per 10 minutes
+const hits = new Map<string, number[]>();
+const limited = (ip: string) => {
+  const now = Date.now(), list = (hits.get(ip) || []).filter((t) => now - t < 600_000);
+  list.push(now); hits.set(ip, list);
+  if (hits.size > 5000) hits.clear();
+  return list.length > 5;
+};
+const json = (body: unknown, status: number, h: Record<string, string>) => new Response(JSON.stringify(body), { status, headers: h });
 
 function shell(title: string, body: string, pre: string) {
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>
@@ -65,18 +76,33 @@ Deno.serve(async (req) => {
 
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return new Response(JSON.stringify({ error: "bad json" }), { status: 400, headers: h }); }
-  if (b.website) return new Response(JSON.stringify({ saved: true, emailed: true }), { headers: h }); // honeypot
+  if (b.website) return json({ saved: true, emailed: true }, 200, h); // honeypot: pretend success
+  const elapsed = Number(b.elapsed || 0);
+  if (elapsed && elapsed < 3000) return json({ saved: true, emailed: true }, 200, h); // filled in under 3 s: a bot
+  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  if (limited(ip)) return json({ error: "rate" }, 429, h);
+
+  // optional Cloudflare Turnstile check (active once TURNSTILE_SECRET is set)
+  const ts = Deno.env.get("TURNSTILE_SECRET");
+  if (ts) {
+    const fd = new FormData(); fd.append("secret", ts); fd.append("response", String(b.turnstile || "")); fd.append("remoteip", ip);
+    const ok = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: fd }).then((r) => r.json()).then((j) => !!j.success).catch(() => false);
+    if (!ok) return json({ error: "captcha" }, 403, h);
+  }
 
   const v = {
     type: clip(b.type, 20) === "Kerala supply" ? "Kerala supply" : "Export",
     name: clip(b.name, 120), company: clip(b.company, 160), country: clip(b.country, 80),
     email: clip(b.email, 160), phone: clip(b.phone, 40), product: clip(b.product, 160),
-    quantity: clip(b.quantity, 80), incoterm: clip(b.incoterm, 10), port: clip(b.port, 120), message: clip(b.message, 3900),
+    quantity: clip(b.quantity, 80), incoterm: clip(b.incoterm, 10), port: clip(b.port, 120), message: clip(b.message, 3900, true),
   };
   const emailOk = !v.email || /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.email);
   if (v.name.length < 2 || v.country.length < 2 || v.product.length < 2 || (!v.email && !v.phone) || !emailOk) {
-    return new Response(JSON.stringify({ error: "invalid" }), { status: 422, headers: h });
+    return json({ error: "invalid" }, 422, h);
   }
+  if (v.phone && !/^\+?[0-9\s\-().]{7,25}$/.test(v.phone)) return json({ error: "invalid" }, 422, h);
+  if (/https?:\/\/|www\./i.test(v.name + v.company + v.country + v.product)) return json({ error: "invalid" }, 422, h);
+  if ((v.message.match(/https?:\/\//gi) || []).length > 2) return json({ error: "invalid" }, 422, h);
   const local = v.type !== "Export";
 
   // 1. save
@@ -94,7 +120,11 @@ Deno.serve(async (req) => {
       }),
     });
     saved = r.ok;
-    if (!r.ok) console.error("save", r.status, await r.text());
+    if (!r.ok) {
+      const t = await r.text(); console.error("save", r.status, t);
+      if (/too many requests/.test(t)) return json({ error: "rate" }, 429, h);
+      if (/invalid|required/.test(t)) return json({ error: "invalid" }, 422, h);
+    }
   } catch (e) { console.error("save", e); }
 
   // 2. emails
@@ -132,7 +162,7 @@ ${rows([["Product", v.product], ["Quantity", v.quantity], ["Type", local ? "Supp
 ${[["1", "Today", "We review your product, grade and quantity."], ["2", "Within one working day", "You get a price, terms and lead time."], ["3", "After you confirm", "Your order is tracked step by step in our Alcanza Trade app, with photos and documents."]]
   .map(([n, t, d]) => `<tr><td width="34" valign="top" style="padding:6px 0"><div style="width:24px;height:24px;border-radius:12px;background:#E63323;color:#fff;font-size:12px;font-weight:700;line-height:24px;text-align:center">${n}</div></td><td style="padding:6px 0;font-size:14px;line-height:1.5"><b>${t}</b><br><span style="color:#5B6070">${d}</span></td></tr>`).join("")}
 </table>
-<div>${button(`https://wa.me/${WA}?text=${encodeURIComponent(`Hello Alcanza, I sent a quote request for ${v.product}. My name is ${v.name}.`)}`, "Chat with us on WhatsApp")}${button(SITE, "Visit our website", "#14171F")}</div>
+<div>${button(`https://wa.me/${WA}?text=${encodeURIComponent(`Hello Alcanza Global Exim, I sent an enquiry through your website. My name is ${v.name}.`)}`, "Chat with us on WhatsApp")}${button(SITE, "Visit our website", "#14171F")}</div>
 <p style="margin:14px 0 0;font-size:14px;color:#3A3F4B">Warm regards,<br><b>The Alcanza Global Exim team</b></p>`,
         "We received your request. A representative will contact you shortly.");
       try {

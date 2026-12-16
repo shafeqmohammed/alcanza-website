@@ -9,7 +9,8 @@ R = lambda p: open(os.path.join(ROOT, p)).read()
 LOGO = R('source/logo.svg').replace('fill="#14171f"', 'fill="currentColor"').replace('width="456" height="124"', 'width="456" height="124" aria-hidden="true"')
 ICON = urllib.parse.quote(R('source/icon.svg'))
 TRADE = 'https://shafeqmohammed.github.io/Alcanza-trade-desk/'
-WA = 'https://wa.me/918590848025'
+import urllib.parse
+WA = 'https://wa.me/918590848025?text=' + urllib.parse.quote("Hello Alcanza Global Exim, I'd like to know more about your products and services.")
 ADDR = 'Jesus Tower, TC 2/3990, First Floor, Pullannivila, Thundathil P.O., Kariavattom, Trivandrum, Kerala 695581'
 VID = lambda n: os.path.exists(os.path.join(ROOT, f'video/{n}.mp4'))
 HAS_VIDEO = VID('hero-port')
@@ -88,7 +89,7 @@ def page(slug, title, desc, body):
   <div class="wrap legal"><span>Copyright © <span class="yr">2026</span> Alcanza Global Exim LLP. All rights reserved.</span><span>alcanzaglobalexim.com</span></div>
 </footer>
 <button class="totop" type="button" aria-label="Back to top">↑</button>
-<a class="wa" href="{WA}?text=Hello%20Alcanza%2C%20I%27d%20like%20a%20quote%20for%20" aria-label="Chat on WhatsApp">{WA_SVG}<span>WhatsApp us</span></a>
+<a class="wa" href="{WA}" aria-label="Chat on WhatsApp">{WA_SVG}<span>WhatsApp us</span></a>
 </body>
 </html>
 '''
@@ -290,13 +291,13 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
         <label class="f">Country or city *<input name="country" required maxlength="80" placeholder="e.g. UAE, or Kochi"></label>
         <label class="f">Phone or WhatsApp<input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+971 … or +91 …"></label>
         <label class="f full">Email<input name="email" type="email" maxlength="160" autocomplete="email"></label>
-        <label class="f">Product *<input id="q-product" name="product" required maxlength="160" list="plist" placeholder="e.g. Teja S17 dried red chilli"></label>
+        <label class="f">Product *<select id="q-product" name="product" required><option value="">Choose a product</option><optgroup label="Spices, nuts and produce">{''.join(f'<option>{html.escape(p[0])}</option>' for p in P)}</optgroup><optgroup label="Food packaging">{''.join(f'<option>{html.escape(x)}</option>' for x in ['Plastic food containers', 'Aluminium foil containers', 'Paper food packaging'] + ['Food container ' + z[0] for z in SIZES])}</optgroup><optgroup label="Also on request">{''.join(f'<option>{html.escape(m)}</option>' for m in MORE)}</optgroup><option value="__other">Something else</option></select></label>
+        <label class="f full other-only" hidden>Which product? *<input name="product_other" maxlength="160" placeholder="e.g. Teja S17 dried red chilli, 5 kg packs"></label>
         <label class="f">Quantity<input name="quantity" maxlength="80" placeholder="e.g. 1 × 40ft, or 50 kg a week"></label>
         <label class="f exp-only">Delivery terms<select name="incoterm"><option value="">Not sure yet</option><option>FOB</option><option>CFR</option><option>CIF</option></select></label>
         <label class="f exp-only">Destination port<input name="port" maxlength="120" placeholder="e.g. Jebel Ali"></label>
         <label class="f full">Requirements<textarea name="message" maxlength="3900" placeholder="Grade, packing, specifications, target price, delivery date"></textarea></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <datalist id="plist">{''.join(f'<option value="{html.escape(x)}">' for x in [p[0] for p in P] + [x[0] for x in PACK] + ['Food container ' + z[0] for z in SIZES] + MORE)}</datalist>
         <button class="btn red" type="submit">Send request <span class="ar">→</span></button>
         <p id="msg" role="status"></p>
       </form>
