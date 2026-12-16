@@ -78,7 +78,7 @@ if(f){
   f.addEventListener('change',e=>{if(e.target.name==='type')syncType()});
   d.addEventListener('click',e=>{const a=e.target.closest('a[data-product],a[data-type]');if(!a)return;if(a.dataset.product)$('#q-product').value=a.dataset.product;if(a.dataset.type){$(a.dataset.type==='local'?'#t-local':'#t-export').checked=true;syncType()}const qt=d.getElementById('tab-q');if(qt)qt.click()});
   const CFG={url:'https://tithqmtsyfbqjdqffzvi.supabase.co',key:'sb_publishable_xwAdXCqP2Vgznplox9yEQw_qysN7zcW'};
-  const MAIL={cc:['info','shafeq.m','abhimanyu.a','joel.rk','praveen.s','ciril.j','paul.pj'].map(x=>x+'@alcanzaglobalexim.com').join(',')};
+  
   const WAN='918590848025';
   const say=(t,c)=>{msg.style.color=c;msg.textContent=t};
   const RULES={
@@ -114,7 +114,7 @@ if(f){
     const local=v.type!=='Export';
     const row={name:v.name,company:v.company||null,country:v.country,email:v.email||null,phone:v.phone||null,product:v.product,quantity:v.quantity||null,incoterm:local?null:(v.incoterm||null),port:local?null:(v.port||null),message:('['+v.type+'] '+(v.message||'')).trim(),page:location.pathname+'#contact'};
     const b=f.querySelector('button[type=submit]');b.disabled=true;b.classList.add('busy');say('Sending your request…','');
-    const mail={_subject:`New ${local?'Kerala supply':'export'} enquiry: ${v.product} from ${v.name}`,_cc:MAIL.cc,_template:'table',_captcha:'false',Type:v.type,Name:v.name,Company:v.company||'',Country_or_city:v.country,Phone:v.phone||'',Email:v.email||'',Product:v.product,Quantity:v.quantity||'',Delivery_terms:local?'':(v.incoterm||''),Destination_port:local?'':(v.port||''),Requirements:v.message||''};
+    const mail={_subject:`New ${local?'Kerala supply':'export'} enquiry: ${v.product} from ${v.name}`,_template:'table',_captcha:'false',Type:v.type,Name:v.name,Company:v.company||'',Country_or_city:v.country,Phone:v.phone||'',Email:v.email||'',Product:v.product,Quantity:v.quantity||'',Delivery_terms:local?'':(v.incoterm||''),Destination_port:local?'':(v.port||''),Requirements:v.message||''};
     if(v.email){mail._replyto=v.email;mail.email=v.email;mail._autoresponse=`Dear ${v.name},
 
 Thank you for contacting Alcanza Global Exim. We have received your request and one of our representatives will contact you shortly, within one working day, with a price, terms and lead time.
@@ -132,11 +132,20 @@ Alcanza Global Exim LLP
 Dubai, UAE · Thiruvananthapuram, Kerala, India
 sales@alcanzaglobalexim.com · https://alcanzaglobalexim.com`}
     const tmo=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
-    const save=tmo(fetch(CFG.url+'/rest/v1/web_enquiries',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).then(r=>{if(!r.ok)throw new Error(r.status)}),8000);
-    const send=fetch('https://formsubmit.co/ajax/0b531e25b4a49088e78e60b6a3c19e7a',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail)}).then(r=>{if(!r.ok)throw new Error(r.status)});
-    send.catch(()=>{});
+    mail._cc=['shafeq.m','abhimanyu.a','joel.rk','praveen.s','ciril.j','paul.pj'].map(x=>x+'@alcanzaglobalexim.com').join(',');
+    const viaForm=()=>fetch('https://formsubmit.co/ajax/0b531e25b4a49088e78e60b6a3c19e7a',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail)}).then(r=>{if(!r.ok)throw new Error(r.status)});
+    const direct=()=>fetch(CFG.url+'/rest/v1/web_enquiries',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).then(r=>{if(!r.ok)throw new Error(r.status)});
     let ok=false;
-    try{await save;ok=true}catch(e){try{await tmo(send,10000);ok=true}catch(e2){}}
+    try{
+      const r=await tmo(fetch(CFG.url+'/functions/v1/website-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...v,page:location.pathname+'#contact'})}),9000);
+      const j=await r.json().catch(()=>({}));
+      ok=!!(j.saved||j.emailed);
+      if(ok&&!j.emailed)viaForm().catch(()=>{}); /* branded sender not connected yet: fall back */
+      if(!ok)throw new Error('fn');
+    }catch(e){
+      const sent=viaForm();sent.catch(()=>{});
+      try{await tmo(direct(),8000);ok=true}catch(e2){try{await tmo(sent,10000);ok=true}catch(e3){}}
+    }
     b.disabled=false;b.classList.remove('busy');
     if(ok){say('','');f.reset();syncType();f.querySelectorAll('.f').forEach(l=>l.classList.remove('ok','bad'));showDone(v)}
     else say('Sorry, that did not go through. Please WhatsApp us on +91 85908 48025 or email sales@alcanzaglobalexim.com.','var(--redt)');
