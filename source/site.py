@@ -9,7 +9,8 @@ R = lambda p: open(os.path.join(ROOT, p)).read()
 LOGO = R('source/logo.svg').replace('fill="#14171f"', 'fill="currentColor"').replace('width="456" height="124"', 'width="456" height="124" aria-hidden="true"')
 ICON = urllib.parse.quote(R('source/icon.svg'))
 TRADE = 'https://shafeqmohammed.github.io/Alcanza-trade-desk/'
-WA = 'https://wa.me/917675991956'
+WA = 'https://wa.me/918590848025'
+ADDR = 'Jesus Tower, TC 2/3990, First Floor, Pullannivila, Thundathil P.O., Kariavattom, Trivandrum, Kerala 695581'
 VID = lambda n: os.path.exists(os.path.join(ROOT, f'video/{n}.mp4'))
 HAS_VIDEO = VID('hero-port')
 
@@ -59,14 +60,14 @@ def page(slug, title, desc, body):
 <body{" class=has-hero" if slug == "home" else ""}>
 <div class="top"><div class="wrap">
   <a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a>
-  <a class="hide-s" href="{WA}">WhatsApp +91 76759 91956</a>
+  <a class="hide-s" href="{WA}">WhatsApp +91 85908 48025</a>
   <span class="hide-s">Dubai, UAE · Thiruvananthapuram, Kerala</span>
   <a class="login sp" href="{TRADE}" target="_blank" rel="noopener">Partner &amp; team login <span>↗</span></a>
 </div></div>
 <header class="site{" over" if slug == "home" else ""}"><div class="wrap">
   <a class="logo" href="./" aria-label="Alcanza Global Exim, home">{LOGO}</a>
   <nav class="main" aria-label="Main">{nav}</nav>
-  <a class="call" href="{WA}"><i>{ico('phone')}</i><span><small>Call or WhatsApp</small><b>+91 76759 91956</b></span></a>
+  <a class="call" href="{WA}"><i>{ico('phone')}</i><span><small>Call or WhatsApp</small><b>+91 85908 48025</b></span></a>
   <button class="tgl" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   <a class="btn red hq" href="./#contact">Get a quote <span class="ar">→</span></a>
   <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></summary>
@@ -82,9 +83,9 @@ def page(slug, title, desc, body):
       <p>Export of Indian spices and coconut to the Gulf and Asia, imports into the UAE, and wholesale distribution across Kerala. Every order tracked in our Alcanza Trade app.</p></div>
     <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="gallery.html">Shipment gallery</a></li><li><a href="./#process">How we work</a></li><li><a href="./#registrations">Registrations</a></li></ul></div>
     <div><h4>Services</h4><ul><li><a href="./#services">Export from India</a></li><li><a href="./#services">Import into the UAE</a></li><li><a href="./#kerala">Kerala distribution</a></li><li><a href="./#packaging">Food packaging</a></li><li><a href="./#tracking">Order tracking</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a></li><li><a href="{WA}">WhatsApp +91 76759 91956</a></li><li>Dubai, United Arab Emirates</li><li>Thiruvananthapuram, Kerala, India</li><li><a href="{TRADE}" target="_blank" rel="noopener">Trade Desk login ↗</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a></li><li><a href="{WA}">WhatsApp +91 85908 48025</a></li><li>Dubai, United Arab Emirates</li><li>Thiruvananthapuram, Kerala, India</li><li><a href="{TRADE}" target="_blank" rel="noopener">Trade Desk login ↗</a></li></ul></div>
   </div>
-  <div class="wrap legal"><span>© <span class="yr">2026</span> Alcanza Global Exim LLP</span><span>Photos: Unsplash and Pexels · Video: Pexels (representative)</span></div>
+  <div class="wrap legal"><span>Copyright © <span class="yr">2026</span> Alcanza Global Exim LLP. All rights reserved.</span><span>alcanzaglobalexim.com</span></div>
 </footer>
 <button class="totop" type="button" aria-label="Back to top">↑</button>
 <a class="wa" href="{WA}?text=Hello%20Alcanza%2C%20I%27d%20like%20a%20quote%20for%20" aria-label="Chat on WhatsApp">{WA_SVG}<span>WhatsApp us</span></a>
@@ -116,11 +117,7 @@ STEPS = [('Enquiry', 'You share product, grade, quantity and port.'), ('Sample',
 REGS = ['Importer Exporter Code (IEC)', 'GST registration', 'Spices Board registration (CRES)', 'Coconut Development Board (RCMC)', 'FSSAI licence']
 DOCS = ['Commercial invoice and packing list', 'Bill of lading', 'Certificate of origin', 'Phytosanitary certificate', 'Lab report: moisture, aflatoxin, pesticide residues', 'Fumigation certificate where required']
 MK = [('UAE', 'First shipments, January 2027'), ('Oman', 'Next after the UAE'), ('Qatar', 'Next after the UAE'), ('Malaysia', 'Dried red chilli buyers')]
-# Kerala distribution: SAMPLE data, to be confirmed
-KROUTE = [('Thiruvananthapuram', 'Hub and warehouse · twice a week', True), ('Kollam', 'Weekly run'), ('Alappuzha', 'Weekly run'), ('Kochi (Ernakulam)', 'Weekly run'), ('Thrissur', 'Fortnightly, from launch'), ('Kozhikode', 'Planned next')]
-KFACTS = [('South and central Kerala', 'Delivery areas at launch'), ('Weekly runs', 'Next-day delivery in Thiruvananthapuram'), ('₹5,000', 'Minimum order value'), ('UPI or bank transfer', '15-day credit for approved accounts')]
 KWHO = ['Supermarkets', 'Kirana and provision stores', 'Hotels and restaurants', 'Cloud kitchens', 'Bakeries', 'Caterers', 'Food manufacturers']
-KR = [('Dried red chilli, whole', 'Teja S17, stemless', '1 kg, 5 kg, 25 kg', '5 kg'), ('Kashmiri chilli powder', 'Colour grade', '100 g, 250 g, 1 kg', '5 kg'), ('Black pepper, whole', '550 g/l', '100 g, 500 g, 1 kg, 25 kg', '5 kg'), ('Turmeric powder', 'Curcumin 3% or more', '100 g, 250 g, 1 kg, 10 kg', '10 kg'), ('Coriander powder', 'Machine cleaned', '250 g, 1 kg, 10 kg', '10 kg'), ('Desiccated coconut', 'Fine, high fat', '500 g, 1 kg, 25 kg', '10 kg'), ('Cashew kernels', 'W320 and W240', '250 g, 500 g, 1 kg, 10 kg tin', '5 kg'), ('Onion', 'Red, medium', '5 kg, 10 kg, 25 kg bags', '50 kg'), ('Coconut oil', 'Cold-pressed', '500 ml, 1 l, 5 l, 15 kg tin', '20 l'), ('Food containers', 'RO16 to RE38, plastic, aluminium or paper', 'Cartons', '1 carton')]
 WHY = [('check', 'Sample first', 'You see and test the product before you commit to a container.'), ('doc', 'Documents that clear', 'Phytosanitary certificate, certificate of origin and lab reports prepared for your customs.'), ('user', 'One named contact', 'A real person on WhatsApp and email from enquiry to delivery.'), ('track', 'Tracked in 19 steps', 'Dates, photos and videos at every stage in our Alcanza Trade app.')]
 
 
@@ -170,7 +167,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
         <span class="kick">Export from India</span>
         <h1>Spices and coconut, from the farm gate <em>to your port.</em></h1>
         <p>Black pepper, dried red chilli, coconut, cashew kernels and onion, sourced at origin, checked against your specification and shipped on FOB, CFR or CIF terms.</p>
-        <div class="ctas"><a class="btn red" href="#contact" data-type="export">Get an export quote <span class="ar">→</span></a><button class="play" type="button" data-reel="{REEL}"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i>Watch how we ship</button></div>
+        <div class="ctas"><a class="btn red" href="#contact" data-type="export">Get an export quote <span class="ar">→</span></a><a class="btn line" href="#products">Our products</a></div>
       </div>
       <div class="hs" data-d="9" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
         <span class="kick">Quality at origin</span>
@@ -181,8 +178,8 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
       <div class="hs" data-d="9" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
         <span class="kick">Now distributing in Kerala</span>
         <h2 class="h1">Graded spices, delivered <em>across Kerala.</em></h2>
-        <p>Wholesale supply from our Thiruvananthapuram hub to supermarkets, stores, hotels and caterers, with every order tracked until it reaches your hands.</p>
-        <div class="ctas"><a class="btn red" href="#contact" data-type="local">Become a stockist <span class="ar">→</span></a><a class="btn line" href="#kerala">See the route</a></div>
+        <p>Wholesale food products and FMCG from our Thiruvananthapuram office to supermarkets, stores, hotels and caterers, with every order tracked until it reaches your hands.</p>
+        <div class="ctas"><a class="btn red" href="#contact" data-type="local">Become a stockist <span class="ar">→</span></a><a class="btn line" href="#kerala">Kerala supply</a></div>
       </div>
     </div>
   </div>
@@ -193,7 +190,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 <section class="strip" id="services" aria-label="Services"><div class="wrap">
   <a class="svc" href="#products"><span class="n">01</span><div class="ic">{ico('ship')}</div><h3>Export from India</h3><p>Container loads of chilli, pepper and coconut to the Gulf and Asia.</p></a>
   <a class="svc" href="#contact" data-type="export"><span class="n">02</span><div class="ic">{ico('import')}</div><h3>Import into the UAE</h3><p>Graded Indian produce cleared through UAE customs for trade buyers.</p></a>
-  <a class="svc" href="#kerala"><span class="n">03</span><div class="ic">{ico('van')}</div><h3>Kerala distribution</h3><p>Weekly wholesale runs from our Thiruvananthapuram hub.</p></a>
+  <a class="svc" href="#kerala"><span class="n">03</span><div class="ic">{ico('van')}</div><h3>Kerala distribution</h3><p>Wholesale food products and FMCG across Kerala.</p></a>
   <a class="svc" href="#tracking"><span class="n">04</span><div class="ic">{ico('track')}</div><h3>Order tracking</h3><p>19 steps logged with photos and videos, day 1 to delivery.</p></a>
 </div></section>
 
@@ -221,22 +218,17 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 
 <section class="band kx" id="kerala"><div class="wrap">
   <div class="kx-top">
-    <div class="kx-media" data-rv="l"><img class="m1" loading="lazy" decoding="async" src="images/van-loading.jpg" alt="Cartons being loaded into a delivery van"><img class="m2" loading="lazy" decoding="async" src="images/spices.jpg" alt="Sacks of spices at a market"><div class="kx-live"><i></i>Now taking stockists</div><div class="kx-badge">{ico('van')}<span><b>Next-day</b>in Thiruvananthapuram</span></div></div>
+    <div class="kx-media" data-rv="l"><img class="m1" loading="lazy" decoding="async" src="images/van-loading.jpg" alt="Cartons being loaded into a delivery van"><img class="m2" loading="lazy" decoding="async" src="images/spices.jpg" alt="Sacks of spices at a market"><div class="kx-live"><i></i>Now taking stockists</div><div class="kx-badge">{ico('pin')}<span><b>Trivandrum</b>Kerala office</span></div></div>
     <div class="kx-copy">
       <span class="kick">Kerala distribution</span>
-      <h2>Graded spices and kitchen supplies, delivered across Kerala</h2>
-      <p class="lede">The same graded spices, nuts and coconut products we export, plus food packaging, packed for retail and trade. Order on WhatsApp or the form, and track every delivery in our app.</p>
+      <h2>Wholesale food products and FMCG for Kerala</h2>
+      <p class="lede">Wholesale food products and FMCG for Kerala businesses, including the spices, nuts and coconut products we export and food packaging. Tell us what you need on WhatsApp or through the form, and track every delivery in our app.</p>
       <div class="kx-who">{''.join(f'<span>{w}</span>' for w in KWHO)}</div>
-      <div class="kterms">{''.join(f'<div>{ico(k)}<b>{a}</b><span>{b}</span></div>' for k, (a, b) in zip(['pin', 'van', 'box', 'check'], KFACTS))}</div>
+      <div class="kterms">{''.join(f'<div>{ico(k)}<b>{a}</b><span>{b}</span></div>' for k, a, b in [('box', 'Food products and FMCG', 'Spices, nuts, coconut products and packaging'), ('user', 'Regional distribution', 'Led by Paul P Joy, Co-Founder'), ('phone', 'Order on WhatsApp', '+91 85908 48025'), ('track', 'Tracked deliveries', 'Every order logged in Alcanza Trade')])}</div>
       <div class="ctas"><a class="btn red" href="#contact" data-type="local">Become a stockist <span class="ar">→</span></a><a class="btn line" href="{WA}">Order on WhatsApp</a></div>
     </div>
   </div>
-  <div class="kx-panel">
-    <div class="kx-head"><h3>Delivery route, south to north</h3><div class="kx-leg"><span class="hub">Hub</span><span class="wk">Weekly</span><span class="fn">Fortnightly</span><span class="pl">Planned</span></div></div>
-    <div class="kxr-wrap"><ol class="kxr"><span class="prog" aria-hidden="true"></span><span class="truck" aria-hidden="true">{ico('van')}</span>{''.join(f'<li class="{"hub" if len(r) > 2 else "pl" if "Planned" in r[1] else "fn" if "Fortnight" in r[1] else "wk"}"><i></i><b>{r[0]}</b><span>{r[1]}</span></li>' for r in KROUTE)}</ol></div>
-    <details class="krange"><summary><span>See the Kerala range</span><small>{len(KR)} products with grades, pack sizes and minimum orders</small></summary><table><thead><tr><th>Product</th><th>Grade</th><th>Pack sizes</th><th>Minimum order</th></tr></thead><tbody>{''.join('<tr>' + ''.join(f'<td data-l="{l}">{c}</td>' for l, c in zip(['Product', 'Grade', 'Pack sizes', 'Minimum order'], r)) + '</tr>' for r in KR)}</tbody></table></details>
-  </div>
-  <p class="note">Sample range, route and terms for review. Final products, pack sizes, prices and areas will be confirmed at launch.</p>
+  <div class="kx-panel kx-addr">{ico('pin')}<div><h3>Kerala office</h3><p>{ADDR}</p></div><a class="btn glass" href="https://www.google.com/maps/search/?api=1&amp;query=Jesus+Tower+Pullannivila+Kariavattom+Trivandrum+695581" target="_blank" rel="noopener">Open in Maps ↗</a></div>
 </div></section>
 
 <section class="band" id="process"><div class="wrap">
@@ -280,8 +272,8 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
     <p class="lede">Tell us the product, grade and quantity. We reply within one working day with a price, terms and lead time.</p>
     <div class="cinfo">
       <div><i>{ico('mail')}</i><span><small>Email</small><a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a></span></div>
-      <div><i>{ico('phone')}</i><span><small>WhatsApp and phone</small><a href="{WA}">+91 76759 91956</a></span></div>
-      <div><i>{ico('pin')}</i><span><small>Offices</small><span>Dubai, UAE · Thiruvananthapuram, Kerala</span></span></div>
+      <div><i>{ico('phone')}</i><span><small>WhatsApp and phone</small><a href="{WA}">+91 85908 48025</a></span></div>
+      <div><i>{ico('pin')}</i><span><small>Offices</small><span>Dubai, UAE<br>{ADDR}</span></span></div>
     </div>
   </div>
   <div class="panel">
@@ -303,7 +295,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
         <label class="f exp-only">Destination port<input name="port" maxlength="120" placeholder="e.g. Jebel Ali"></label>
         <label class="f full">Requirements<textarea name="message" maxlength="3900" placeholder="Grade, packing, specifications, target price, delivery date"></textarea></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <datalist id="plist">{''.join(f'<option value="{html.escape(x)}">' for x in [p[0] for p in P] + [k[0] for k in KR] + [x[0] for x in PACK] + ['Food container ' + z[0] for z in SIZES] + MORE)}</datalist>
+        <datalist id="plist">{''.join(f'<option value="{html.escape(x)}">' for x in [p[0] for p in P] + [x[0] for x in PACK] + ['Food container ' + z[0] for z in SIZES] + MORE)}</datalist>
         <button class="btn red" type="submit">Send request <span class="ar">→</span></button>
         <p id="msg" role="status"></p>
       </form>
@@ -321,7 +313,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
   <h2>Ready to source your next container or Kerala order?</h2>
   <div class="ctas"><a class="btn white" href="#contact">Request a quote <span class="ar">→</span></a><a class="btn line" style="color:#fff" href="{WA}">WhatsApp us</a></div>
 </div></section>
-<dialog class="vm" aria-label="Video"><button class="x" type="button" aria-label="Close">×</button><div class="vbox"></div></dialog>'''
+'''
 
 # ---------------- about ----------------
 about = f'''<section class="ptitle">
@@ -363,7 +355,7 @@ about = f'''<section class="ptitle">
   <div class="cards">
     <div class="cd"><div class="ic">{ico('ship')}</div><h3>Export from India</h3><p>Container loads of chilli, pepper and coconut on FOB, CFR or CIF terms, with full export documents.</p></div>
     <div class="cd"><div class="ic">{ico('import')}</div><h3>Import into the UAE</h3><p>Graded Indian produce brought into the UAE and cleared through customs for trade buyers.</p></div>
-    <div class="cd"><div class="ic">{ico('van')}</div><h3>Kerala distribution</h3><p>Retail packs and trade sacks for supermarkets, stores, hotels and caterers, delivered on weekly runs.</p></div>
+    <div class="cd"><div class="ic">{ico('van')}</div><h3>Kerala distribution</h3><p>Wholesale food products and FMCG for supermarkets, stores, hotels and caterers across Kerala.</p></div>
     <div class="cd"><div class="ic">{ico('track')}</div><h3>Order tracking</h3><p>Every order tracked in 19 steps in our Alcanza Trade app, with photos and videos. <a href="./#tracking">See how</a></p></div>
   </div>
 </div></section>
@@ -373,18 +365,23 @@ about = f'''<section class="ptitle">
   <ol class="tl">
     <li><b>2026</b><p>Alcanza Global Exim LLP set up, with offices in Dubai and Thiruvananthapuram.</p></li>
     <li><b>Now</b><p>Export registrations in process. Alcanza Trade tracking app built and in use.</p></li>
-    <li><b>Kerala</b><p>Wholesale distribution starting from our Thiruvananthapuram hub.</p></li>
+    <li><b>Kerala</b><p>Wholesale distribution of food products and FMCG starting from our Thiruvananthapuram office.</p></li>
     <li><b>Jan 2027</b><p>First export container planned for the UAE, then Oman, Qatar and Malaysia.</p></li>
   </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sh"><span class="kick">Our team</span><h2>Six co-founders</h2><p class="lede">The people behind Alcanza, in Dubai and Kerala.</p></div>
+  <div class="team">{''.join(f'<div class="tm"><span class="av">{"".join(w[0] for w in n.split()[:2])}</span><b>{n}</b><span>{t}</span></div>' for n, t in [('Shafeq Mohammed', 'CEO & Co-Founder'), ('Joel Rajesh K', 'CFO & Co-Founder'), ('Praveen S', 'CTO & Co-Founder'), ('Abhimanyu Ani', 'COO & Co-Founder'), ('Ciril John', 'CCO & Co-Founder'), ('Paul P Joy', 'CLO & Co-Founder · Regional distribution, food products & FMCG')])}</div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
   <div class="sh"><span class="kick">Our offices</span><h2>Two offices, one team</h2></div>
   <div class="offices">
     <div class="off"><div class="oi"><img loading="lazy" decoding="async" src="images/dubai-creek.jpg" alt="Dhows moored on Dubai Creek"></div><div class="t"><small>United Arab Emirates</small><h3>Dubai</h3><p>Buyer relations across the Gulf and imports into the UAE.</p></div></div>
-    <div class="off"><div class="oi"><img loading="lazy" decoding="async" src="images/b-note-coconut.jpg" alt="Green coconuts on a palm"></div><div class="t"><small>India</small><h3>Thiruvananthapuram (Trivandrum), Kerala</h3><p>Sourcing, quality checks, export documents and our Kerala distribution hub.</p></div></div>
+    <div class="off"><div class="oi"><img loading="lazy" decoding="async" src="images/b-note-coconut.jpg" alt="Green coconuts on a palm"></div><div class="t"><small>India</small><h3>Thiruvananthapuram (Trivandrum), Kerala</h3><p>{ADDR}. Sourcing, quality checks, export documents and Kerala distribution.</p></div></div>
   </div>
-  <p class="lede" style="margin-top:26px">Email <a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a> or WhatsApp <a href="{WA}">+91 76759 91956</a>.</p>
+  <p class="lede" style="margin-top:26px">Email <a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a> or WhatsApp <a href="{WA}">+91 85908 48025</a>.</p>
 </div></section>
 
 <section class="cta"><div class="wrap">
@@ -413,7 +410,7 @@ gallery = f'''<section class="ptitle">
 <section class="band"><div class="wrap">
   <div class="filters" role="group" aria-label="Filter photos"><button type="button" data-f="all" aria-pressed="true">All</button>{''.join(f'<button type="button" data-f="{k}" aria-pressed="false">{v}</button>' for k, v in CAT.items())}</div>
   <div class="grid" id="grid">{items}</div>
-  <p class="note" style="margin-top:20px">Representative photos from Unsplash. Photos of our own shipments will be added as each order ships, and every one is also logged in our Alcanza Trade tracking app.</p>
+  
 </div></section>
 <section class="cta"><div class="wrap">
   <h2>Want to see your order at every step?</h2>
