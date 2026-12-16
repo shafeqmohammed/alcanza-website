@@ -99,6 +99,7 @@ if(f){
   const done=$('#qdone');
   const showDone=v=>{const first=(v.name||'').split(' ')[0];
     done.querySelector('.qd-name').textContent=first?`Thank you, ${first}.`:'Thank you.';
+    done.querySelector('.qd-mail').textContent=v.email?`A confirmation email is on its way to ${v.email}.`:'';
     const sm=done.querySelector('.qd-sum');sm.innerHTML='';[['Product',v.product],['Quantity',v.quantity],['Reply to',v.email||v.phone]].forEach(([k,x])=>{if(!x)return;const r=d.createElement('div');const a=d.createElement('span');a.textContent=k;const b=d.createElement('b');b.textContent=x;r.append(a,b);sm.appendChild(r)});
     done.querySelector('.qd-wa').href=`https://wa.me/${WAN}?text=${encodeURIComponent(`Hello Alcanza, I just sent a quote request for ${v.product}${v.quantity?' ('+v.quantity+')':''}. My name is ${v.name}.`)}`;
     f.hidden=true;done.hidden=false;done.focus();done.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})};
@@ -114,12 +115,30 @@ if(f){
     const row={name:v.name,company:v.company||null,country:v.country,email:v.email||null,phone:v.phone||null,product:v.product,quantity:v.quantity||null,incoterm:local?null:(v.incoterm||null),port:local?null:(v.port||null),message:('['+v.type+'] '+(v.message||'')).trim(),page:location.pathname+'#contact'};
     const b=f.querySelector('button[type=submit]');b.disabled=true;b.classList.add('busy');say('Sending your request…','');
     const mail={_subject:`New ${local?'Kerala supply':'export'} enquiry: ${v.product} from ${v.name}`,_cc:MAIL.cc,_template:'table',_captcha:'false',Type:v.type,Name:v.name,Company:v.company||'',Country_or_city:v.country,Phone:v.phone||'',Email:v.email||'',Product:v.product,Quantity:v.quantity||'',Delivery_terms:local?'':(v.incoterm||''),Destination_port:local?'':(v.port||''),Requirements:v.message||''};
-    if(v.email)mail._replyto=v.email;
-    const save=fetch(CFG.url+'/rest/v1/web_enquiries',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).then(r=>{if(!r.ok)throw new Error(r.status)});
-    const send=fetch('https://formsubmit.co/ajax/'+MAIL.to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail)}).then(r=>{if(!r.ok)throw new Error(r.status)});
-    const res=await Promise.allSettled([save,send]);
+    if(v.email){mail._replyto=v.email;mail.email=v.email;mail._autoresponse=`Dear ${v.name},
+
+Thank you for contacting Alcanza Global Exim. We have received your request and one of our representatives will contact you shortly, within one working day, with a price, terms and lead time.
+
+Your request
+Product: ${v.product}${v.quantity?`
+Quantity: ${v.quantity}`:''}
+Type: ${local?'Supply in Kerala':'Export'}${v.country?`
+Country or city: ${v.country}`:''}
+
+If you need us sooner, message us on WhatsApp: +91 85908 48025 (https://wa.me/918590848025).
+
+Warm regards,
+Alcanza Global Exim LLP
+Dubai, UAE · Thiruvananthapuram, Kerala, India
+sales@alcanzaglobalexim.com · https://alcanzaglobalexim.com`}
+    const tmo=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
+    const save=tmo(fetch(CFG.url+'/rest/v1/web_enquiries',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).then(r=>{if(!r.ok)throw new Error(r.status)}),8000);
+    const send=fetch('https://formsubmit.co/ajax/'+MAIL.to,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail)}).then(r=>{if(!r.ok)throw new Error(r.status)});
+    send.catch(()=>{});
+    let ok=false;
+    try{await save;ok=true}catch(e){try{await tmo(send,10000);ok=true}catch(e2){}}
     b.disabled=false;b.classList.remove('busy');
-    if(res.some(r=>r.status==='fulfilled')){say('','');f.reset();syncType();f.querySelectorAll('.f').forEach(l=>l.classList.remove('ok','bad'));showDone(v)}
+    if(ok){say('','');f.reset();syncType();f.querySelectorAll('.f').forEach(l=>l.classList.remove('ok','bad'));showDone(v)}
     else say('Sorry, that did not go through. Please WhatsApp us on +91 85908 48025 or email sales@alcanzaglobalexim.com.','var(--redt)');
   });
   syncType();

@@ -1042,3 +1042,4 @@ p.kx-addr .lk{padding:0;font-size:13px}
 @media (max-width:1100px){header.site .menu{margin-left:auto}}
 :root{color-scheme:light}
 @media (max-width:640px){.strip .wrap{padding-top:4px;padding-bottom:18px!important}.strip .wrap>.svc{box-shadow:0 6px 16px rgba(14,18,30,.08)!important}}
+.qdone .qd-mail{font-size:13.5px;color:#1E7F4F;font-weight:600;margin:-8px auto 14px}.qdone .qd-mail:empty{display:none}
