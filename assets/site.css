@@ -1033,3 +1033,9 @@ html[data-theme=dark] .strip .wrap{--gl:rgba(23,26,34,.72)}
 .qdone .ctas{justify-content:center}
 @media (max-width:560px){.qd-next{grid-template-columns:1fr}.freq{font-size:12px}}
 form[hidden]{display:none!important}
+/* Kerala office: one small line */
+p.kx-addr{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:22px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute);line-height:1.45}
+p.kx-addr>svg{width:16px;height:16px;stroke:var(--kg);flex:none}
+p.kx-addr span{flex:1 1 300px}
+p.kx-addr b{color:var(--text);font-weight:600}
+p.kx-addr .lk{padding:0;font-size:13px}

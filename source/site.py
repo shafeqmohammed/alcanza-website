@@ -228,7 +228,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
       <div class="ctas"><a class="btn red" href="#contact" data-type="local">Become a stockist <span class="ar">→</span></a><a class="btn line" href="{WA}">Order on WhatsApp</a></div>
     </div>
   </div>
-  <div class="kx-panel kx-addr">{ico('pin')}<div><h3>Kerala office</h3><p>{ADDR}</p></div><a class="btn glass" href="https://www.google.com/maps/search/?api=1&amp;query=Jesus+Tower+Pullannivila+Kariavattom+Trivandrum+695581" target="_blank" rel="noopener">Open in Maps ↗</a></div>
+  <p class="kx-addr">{ico('pin')}<span><b>Kerala office:</b> {ADDR}</span><a class="lk" href="https://www.google.com/maps/search/?api=1&amp;query=Jesus+Tower+Pullannivila+Kariavattom+Trivandrum+695581" target="_blank" rel="noopener">Map ↗</a></p>
 </div></section>
 
 <section class="band" id="process"><div class="wrap">
