@@ -37,7 +37,7 @@ NAV = [('./', 'Home', 'home'), ('./#services', 'Services', ''), ('./#products', 
 def page(slug, title, desc, body):
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if k == slug else ""}>{t}</a>' for h, t, k in NAV)
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,7 +51,7 @@ def page(slug, title, desc, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-<script>try{{const m=localStorage.getItem("alc-site-theme");if(m)document.documentElement.dataset.theme=m;if(!sessionStorage.getItem('alc-ld'))document.documentElement.classList.add('ld')}}catch(e){{}}</script>
+<script>try{{document.documentElement.dataset.theme="light";localStorage.removeItem("alc-site-theme");if(!sessionStorage.getItem('alc-ld'))document.documentElement.classList.add('ld')}}catch(e){{}}</script>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/motion.css">
 <script src="assets/site.js" defer></script>
@@ -68,7 +68,7 @@ def page(slug, title, desc, body):
   <a class="logo" href="./" aria-label="Alcanza Global Exim, home">{LOGO}</a>
   <nav class="main" aria-label="Main">{nav}</nav>
   <a class="call" href="{WA}"><i>{ico('phone')}</i><span><small>Call or WhatsApp</small><b>+91 85908 48025</b></span></a>
-  <button class="tgl" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+
   <a class="btn red hq" href="./#contact">Get a quote <span class="ar">→</span></a>
   <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></summary>
     <div class="drop">{nav}<a href="{TRADE}" target="_blank" rel="noopener">Partner &amp; team login ↗</a><a class="btn red" href="./#contact">Get a quote</a></div>
