@@ -70,7 +70,7 @@ else $$('.route,.proc,.kxr,.journey').forEach(x=>x.classList.add('go'));
 /* gentle parallax on marked images */
 if(!RM){const px=$$('[data-px]');if(px.length){let tk=0;const run=()=>{tk=0;px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform=`translate3d(0,${(-p*(+el.dataset.px||40)).toFixed(1)}px,0)`})};addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(run)}},{passive:true});run()}}
 
-/* quote form */
+/* quote form: field checks, team email, clear confirmation */
 const f=$('#quote');
 if(f){
   const msg=$('#msg');
@@ -78,20 +78,49 @@ if(f){
   f.addEventListener('change',e=>{if(e.target.name==='type')syncType()});
   d.addEventListener('click',e=>{const a=e.target.closest('a[data-product],a[data-type]');if(!a)return;if(a.dataset.product)$('#q-product').value=a.dataset.product;if(a.dataset.type){$(a.dataset.type==='local'?'#t-local':'#t-export').checked=true;syncType()}const qt=d.getElementById('tab-q');if(qt)qt.click()});
   const CFG={url:'https://tithqmtsyfbqjdqffzvi.supabase.co',key:'sb_publishable_xwAdXCqP2Vgznplox9yEQw_qysN7zcW'};
+  const MAIL={to:'sales@alcanzaglobalexim.com',cc:['info','shafeq.m','abhimanyu.a','joel.rk','praveen.s','ciril.j','paul.pj'].map(x=>x+'@alcanzaglobalexim.com').join(',')};
+  const WAN='918590848025';
   const say=(t,c)=>{msg.style.color=c;msg.textContent=t};
+  const RULES={
+    name:v=>!v?'Please enter your name.':v.length<2?'Name looks too short.':/[0-9@<>]/.test(v)?'Please use letters only.':'',
+    country:v=>!v?'Please enter your country or city.':v.length<2?'Please enter a country or city.':'',
+    phone:v=>!v?'':(v.replace(/\D/g,'').length<7||v.replace(/\D/g,'').length>15||!/^\+?[0-9\s\-().]+$/.test(v))?'Enter a valid phone number with country code, e.g. +971 50 123 4567.':'',
+    email:v=>!v?'':/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)?'':'Enter a valid email address, e.g. name@company.com.',
+    product:v=>!v?'Please tell us which product you need.':v.length<2?'Please describe the product.':'',
+    quantity:v=>v&&v.length>80?'Please keep the quantity short.':'',
+    port:v=>v&&v.length>120?'Please keep the port name short.':'',
+    message:v=>v&&v.length>3900?'Please shorten your message.':''
+  };
+  const fieldOf=n=>f.elements[n];
+  const setErr=(n,t)=>{const el=fieldOf(n);if(!el)return;const lab=el.closest('.f');let e=lab.querySelector('.fe');if(!e){e=d.createElement('small');e.className='fe';e.id='fe-'+n;lab.appendChild(e)}e.textContent=t;lab.classList.toggle('bad',!!t);lab.classList.toggle('ok',!t&&!!el.value.trim());el.setAttribute('aria-invalid',t?'true':'false');if(t)el.setAttribute('aria-describedby',e.id);else el.removeAttribute('aria-describedby')};
+  const check=n=>{const el=fieldOf(n);if(!el||!RULES[n])return '';const t=RULES[n](el.value.trim());setErr(n,t);return t};
+  const contactCheck=()=>{const e=fieldOf('email').value.trim(),p=fieldOf('phone').value.trim();if(!e&&!p){setErr('phone','Give a phone number or an email so we can reply.');return false}return true};
+  Object.keys(RULES).forEach(n=>{const el=fieldOf(n);if(!el)return;el.addEventListener('blur',ev=>{if(ev.relatedTarget&&ev.relatedTarget.type==='submit')return;if(el.value.trim()||el.closest('.f').classList.contains('bad'))check(n)});el.addEventListener('input',()=>{if(el.closest('.f').classList.contains('bad'))check(n)})});
+  const done=$('#qdone');
+  const showDone=v=>{const first=(v.name||'').split(' ')[0];
+    done.querySelector('.qd-name').textContent=first?`Thank you, ${first}.`:'Thank you.';
+    const sm=done.querySelector('.qd-sum');sm.innerHTML='';[['Product',v.product],['Quantity',v.quantity],['Reply to',v.email||v.phone]].forEach(([k,x])=>{if(!x)return;const r=d.createElement('div');const a=d.createElement('span');a.textContent=k;const b=d.createElement('b');b.textContent=x;r.append(a,b);sm.appendChild(r)});
+    done.querySelector('.qd-wa').href=`https://wa.me/${WAN}?text=${encodeURIComponent(`Hello Alcanza, I just sent a quote request for ${v.product}${v.quantity?' ('+v.quantity+')':''}. My name is ${v.name}.`)}`;
+    f.hidden=true;done.hidden=false;done.focus();done.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})};
+  done&&done.querySelector('.qd-again').addEventListener('click',()=>{done.hidden=true;f.hidden=false;f.querySelectorAll('.f').forEach(l=>l.classList.remove('ok','bad'));fieldOf('name').focus()});
   f.addEventListener('submit',async ev=>{
-    ev.preventDefault();
-    const v=Object.fromEntries(new FormData(f).entries());
-    if(v.website){f.reset();say('Thank you. We will be in touch shortly.','');return}
-    if(!v.name||!v.country||!v.product){say('Please fill in your name, country or city, and product.','var(--redt)');return}
-    if(!v.email&&!v.phone){say('Please give an email or a phone number so we can reply.','var(--redt)');return}
+    ev.preventDefault();say('','');
+    const v=Object.fromEntries(new FormData(f).entries());Object.keys(v).forEach(k=>{if(typeof v[k]==='string')v[k]=v[k].trim()});
+    if(v.website){f.reset();return}
+    const bad=Object.keys(RULES).filter(n=>check(n));
+    if(!contactCheck()&&!bad.includes('phone'))bad.push('phone');
+    if(bad.length){say(bad.length===1?'Please fix the highlighted field.':`Please fix the ${bad.length} highlighted fields.`,'var(--redt)');fieldOf(bad[0]).focus();return}
     const local=v.type!=='Export';
     const row={name:v.name,company:v.company||null,country:v.country,email:v.email||null,phone:v.phone||null,product:v.product,quantity:v.quantity||null,incoterm:local?null:(v.incoterm||null),port:local?null:(v.port||null),message:('['+v.type+'] '+(v.message||'')).trim(),page:location.pathname+'#contact'};
-    const b=f.querySelector('button[type=submit]');b.disabled=true;say('Sending…','');
-    try{const r=await fetch(CFG.url+'/rest/v1/web_enquiries',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
-      if(!r.ok)throw new Error(r.status);f.reset();syncType();say('Thank you. Your request has reached our trade desk and we will reply within one working day.','#1E7F4F');
-    }catch(e){say('Sorry, that did not go through. Please WhatsApp us on +91 76759 91956 or email sales@alcanzaglobalexim.com.','var(--redt)')}
-    b.disabled=false;
+    const b=f.querySelector('button[type=submit]');b.disabled=true;b.classList.add('busy');say('Sending your request…','');
+    const mail={_subject:`New ${local?'Kerala supply':'export'} enquiry: ${v.product} from ${v.name}`,_cc:MAIL.cc,_template:'table',_captcha:'false',Type:v.type,Name:v.name,Company:v.company||'',Country_or_city:v.country,Phone:v.phone||'',Email:v.email||'',Product:v.product,Quantity:v.quantity||'',Delivery_terms:local?'':(v.incoterm||''),Destination_port:local?'':(v.port||''),Requirements:v.message||''};
+    if(v.email)mail._replyto=v.email;
+    const save=fetch(CFG.url+'/rest/v1/web_enquiries',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).then(r=>{if(!r.ok)throw new Error(r.status)});
+    const send=fetch('https://formsubmit.co/ajax/'+MAIL.to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail)}).then(r=>{if(!r.ok)throw new Error(r.status)});
+    const res=await Promise.allSettled([save,send]);
+    b.disabled=false;b.classList.remove('busy');
+    if(res.some(r=>r.status==='fulfilled')){say('','');f.reset();syncType();f.querySelectorAll('.f').forEach(l=>l.classList.remove('ok','bad'));showDone(v)}
+    else say('Sorry, that did not go through. Please WhatsApp us on +91 85908 48025 or email sales@alcanzaglobalexim.com.','var(--redt)');
   });
   syncType();
 }

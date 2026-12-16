@@ -284,6 +284,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
           <label><input type="radio" name="type" id="t-export" value="Export" checked> Export to my country</label>
           <label><input type="radio" name="type" id="t-local" value="Kerala supply"> Supply in Kerala</label>
         </fieldset>
+        <p class="freq">* Required. Give us a phone number or an email, or both, so we can reply.</p>
         <label class="f">Your name *<input name="name" required maxlength="120" autocomplete="name"></label>
         <label class="f">Company or shop<input name="company" maxlength="160" autocomplete="organization"></label>
         <label class="f">Country or city *<input name="country" required maxlength="80" placeholder="e.g. UAE, or Kochi"></label>
@@ -299,6 +300,14 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
         <button class="btn red" type="submit">Send request <span class="ar">→</span></button>
         <p id="msg" role="status"></p>
       </form>
+      <div class="qdone" id="qdone" tabindex="-1" hidden>
+        <div class="qd-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+        <h3 class="qd-name">Thank you.</h3>
+        <p>Your request has reached the Alcanza trade desk. Our team has been notified by email.</p>
+        <div class="qd-sum"></div>
+        <ol class="qd-next"><li><b>Today</b><span>We review your product, grade and quantity.</span></li><li><b>Within one working day</b><span>You get a price, terms and lead time.</span></li><li><b>After you confirm</b><span>Your order is tracked step by step in Alcanza Trade.</span></li></ol>
+        <div class="ctas"><a class="btn red qd-wa" href="{WA}" target="_blank" rel="noopener">Chat on WhatsApp now</a><button class="btn line qd-again" type="button">Send another request</button></div>
+      </div>
     </div>
     <div class="tpanel" id="pt" role="tabpanel" aria-labelledby="tab-t" hidden>
       <form id="trk" class="trk" novalidate>
