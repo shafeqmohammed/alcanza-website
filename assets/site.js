@@ -179,3 +179,10 @@ if(figs.length&&lb){let cur=0;const vis=()=>figs.filter(f=>!f.hidden);
   lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 }
 })();
+/* header: hides while scrolling down, returns on scroll up or when scrolling stops */
+(()=>{const hd=document.querySelector('header.site');if(!hd)return;let last=scrollY,idle=0,tick=false;
+  const show=()=>hd.classList.remove('hide');
+  const run=()=>{tick=false;const y=scrollY,dy=y-last;last=y;const busy=hd.contains(document.activeElement)||document.querySelector('.menu[open]');
+    if(y<120||busy||dy<-4)show();else if(dy>4)hd.classList.add('hide');
+    clearTimeout(idle);idle=setTimeout(show,250)};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true})})();
