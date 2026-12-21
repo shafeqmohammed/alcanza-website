@@ -128,6 +128,7 @@ PACK = [
  ('Aluminium', 'Aluminium foil containers with lids and foil rolls for kitchens, caterers and takeaway.', 'pack-foil', 'Aluminium foil food containers'),
  ('Paper', 'Paper cups, kraft boxes, bowls and bags, and food-wrapping paper.', 'pack-paper', 'Kraft paper food boxes and bags'),
 ]
+PKS = {'Plastic food containers': 'plastic-food-containers', 'Aluminium': 'aluminium-foil-containers', 'Paper': 'paper-food-packaging'}
 SIZES = [('RO16', 'Round', '16 oz', 'about 470 ml'), ('RO24', 'Round', '24 oz', 'about 710 ml'), ('RE12', 'Rectangular', '12 oz', 'about 350 ml'), ('RE16', 'Rectangular', '16 oz', 'about 470 ml'), ('RE24', 'Rectangular', '24 oz', 'about 710 ml'), ('RE28', 'Rectangular', '28 oz', 'about 830 ml'), ('RE32', 'Rectangular', '32 oz', 'about 950 ml'), ('RE38', 'Rectangular', '38 oz', 'about 1,120 ml')]
 
 # ---------------- home ----------------
@@ -211,7 +212,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 
 <section class="band" id="products"><div class="wrap">
   <div class="sh row"><div><span class="kick">Our products</span><h2>Spices, nuts, onion and food packaging</h2></div><p class="lede">Grades, packing and specifications are agreed per order and confirmed against a sample before shipment. Food packaging comes in plastic, aluminium and paper.</p></div>
-  <div class="pgrid">{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">HS {hs}</span></div><div class="body"><h3>{n}</h3><dl><dt>Grades</dt><dd>{g}</dd><dt>Origin</dt><dd>{o}</dd><dt>Packing</dt><dd>{pk}</dd></dl><a class="lk" href="#contact" data-product="{n}" data-type="export">Get a quote <span class="ar">→</span></a></div></article>""" for n, g, hs, o, pk, img, alt in P)}{''.join(f"""<article class="pc"><div class="im"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">Packaging</span></div><div class="body"><h3>{n}</h3><p class="muted" style="font-size:15px">{t}</p><a class="lk" href="#packaging">See sizes <span class="ar">→</span></a></div></article>""" for n, t, img, alt in PACK)}</div>
+  <div class="pgrid">{''.join(f"""<article class="pc"><a class="im" href="product-{n.lower().replace(' ', '-')}.html" aria-label="{n} details"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">HS {hs}</span></a><div class="body"><h3><a href="product-{n.lower().replace(' ', '-')}.html">{n}</a></h3><dl><dt>Grades</dt><dd>{g}</dd><dt>Origin</dt><dd>{o}</dd><dt>Packing</dt><dd>{pk}</dd></dl><div class="pc-l"><a class="lk" href="product-{n.lower().replace(' ', '-')}.html">View details <span class="ar">→</span></a><a class="lk q" href="#contact" data-product="{n}" data-type="export">Get a quote</a></div></div></article>""" for n, g, hs, o, pk, img, alt in P)}{''.join(f"""<article class="pc"><a class="im" href="product-{PKS[n]}.html" aria-label="{n} details"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">Packaging</span></a><div class="body"><h3><a href="product-{PKS[n]}.html">{n}</a></h3><p class="muted" style="font-size:15px">{t}</p><div class="pc-l"><a class="lk" href="product-{PKS[n]}.html">View details <span class="ar">→</span></a><a class="lk q" href="#packaging">See sizes</a></div></div></article>""" for n, t, img, alt in PACK)}</div>
   <div class="more"><span class="muted">Also on request:</span>{''.join(f'<span class="chip">{m}</span>' for m in MORE)}</div>
   <div class="sizes" id="packaging"><div class="szh"><span class="kick">Food packaging</span><h3>Container sizes for kitchens, caterers and stores</h3><p class="note">Plastic, aluminium and paper. Tell us the size, material and quantity, and we quote by the carton.</p></div><div class="sz">{''.join(f'<a href="#contact" data-product="Food container {c}" data-type="local"><b>{c}</b><span>{sh}</span><small>{oz} · {ml.replace('about ', '~')}</small></a>' for c, sh, oz, ml in SIZES)}</div></div>
 </div></section>
@@ -249,6 +250,20 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
   <div class="journey" aria-hidden="true">{JOURNEY}</div>
   <div class="dbar"><div class="ctas"><a class="btn red" href="#contact" data-tab="tab-t">Track an order <span class="ar">→</span></a><a class="lk lt" href="{TRADE}" target="_blank" rel="noopener">Partner &amp; team login ↗</a></div></div>
   <details class="dsteps"><summary>See all 19 steps</summary><div id="tsteps" class="phases">{''.join(f'<div class="ph"><span class="pn">{i + 1:02d}</span><h3>{h}</h3><ol>' + ''.join(f'<li><span>{n}</span>{x}</li>' for n, x in s) + '</ol></div>' for i, (h, s) in enumerate([(h, list(zip(range(sum(len(t[1]) for t in TS[:i]) + 1, 99), s))) for i, (h, s) in enumerate(TS)]))}</div></details>
+</div></section>
+
+<section class="band appx" id="app"><div class="wrap">
+  <div class="sh row"><div><span class="kick">Alcanza Trade app</span><h2>See inside the app that runs every order</h2></div><p class="lede">Enquiries, quotes, samples, shipments and payments live in one place. Our team updates it from the field, and partners see the same timeline.</p></div>
+  <div class="appx-grid">
+    <div class="appx-desk">
+      <div class="appx-tabs" role="tablist" aria-label="App screens">{''.join(f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-shot="{k}">{t}</button>' for i, (k, t) in enumerate([('tracking', 'Order tracking'), ('dashboard', 'Dashboard'), ('enquiries', 'Enquiries')]))}</div>
+      <div class="appx-frame"><div class="appx-bar"><i></i><i></i><i></i><span>Alcanza Trade</span></div>
+        <div class="appx-shots">{''.join(f'<img src="images/app/app-{k}.jpg" alt="{a}" loading="lazy" decoding="async" data-shot="{k}"{"" if i == 0 else " hidden"}>' for i, (k, a) in enumerate([('tracking', 'Alcanza Trade app: shipment tracking with 19 steps, dates and places'), ('dashboard', 'Alcanza Trade app: dashboard with enquiries, follow-ups and deal stages'), ('enquiries', 'Alcanza Trade app: enquiries board from enquiry to order')]))}</div></div>
+    </div>
+    <div class="appx-phone"><div class="appx-ph"><img src="images/app/app-phone-home.jpg" alt="Alcanza Trade app on a phone: home screen with enquiries and follow-ups" loading="lazy" decoding="async"></div></div>
+  </div>
+  <ul class="appx-pts">{''.join(f'<li>{ico(i)}<span><b>{h}</b>{t}</span></li>' for i, h, t in [('track', '19 tracked steps', 'From PO to delivery, each with date and place.'), ('doc', 'Photos and documents', 'Loading photos, lab reports and BL on each step.'), ('user', 'One shared view', 'Our team and partners see the same timeline.')])}</ul>
+  <p class="appx-note">Screens shown with sample records.</p>
 </div></section>
 
 <section class="band" id="why"><div class="wrap">
@@ -434,6 +449,121 @@ pages = {
  'about.html': page('about', 'About us · Alcanza Global Exim', 'About Alcanza Global Exim LLP: export, import and Kerala distribution of Indian spices and coconut, with offices in Dubai and Thiruvananthapuram.', about),
  'gallery.html': page('gallery', 'Gallery · Alcanza Global Exim', 'Photos of export and import shipments, warehouse and distribution, and the spices and coconut Alcanza Global Exim trades.', gallery),
 }
+# ---------------- product detail pages (Shafeq 2026-12-21) ----------------
+CHECKS_SPICE = ['Moisture', 'Aflatoxin and ochratoxin', 'Pesticide residues', 'Foreign matter and damaged pieces']
+PD = [
+ dict(slug='dried-red-chilli', name='Dried red chilli', hs='0904 21', img='b-chilli', alt='A pile of dried red chillies',
+      gal=[('chilli-drying', 'Red chillies drying in the sun'), ('chilli-plant', 'Red chillies on the plant'), ('chilli', 'Dried red chillies close up')],
+      lede='Whole dried red chilli from Guntur and Byadgi, the two best-known chilli belts of South India, sorted by variety and heat.',
+      about=['We buy dried red chilli straight from aggregators and cold stores in Guntur, Andhra Pradesh, and Byadgi, Karnataka. Each lot is matched to the variety, colour and heat your market asks for.',
+             'Chilli can ship with or without stems. Before a container is stuffed, a sample from the actual lot goes to an accredited lab, and the report travels with your documents.'],
+      grades=[('Teja S17', 'Very hot, bright red. Popular for chilli powder, sauces and oleoresin.'), ('334 (Sannam)', 'Medium heat, good colour. An all-purpose kitchen chilli.'), ('Byadgi', 'Deep red with low heat, bought mainly for colour.')],
+      facts=[('Origin', 'Guntur, Andhra Pradesh · Byadgi, Karnataka'), ('Forms', 'With stem or stemless'), ('Packing', 'Loose-packed, pressed bales or bags to your spec'), ('Terms', 'FOB, CFR or CIF')],
+      checks=CHECKS_SPICE + ['Colour and pungency'], uses=['Spice traders and wholesalers', 'Chilli powder and masala makers', 'Sauce and food manufacturers', 'Supermarkets']),
+ dict(slug='black-pepper', name='Black pepper', hs='0904 11', img='b-pepper', alt='Whole black peppercorns',
+      gal=[('pepper', 'Black peppercorns close up'), ('spices', 'Open sacks of spices in a market'), ('b-spices', 'Whole spices')],
+      lede='Whole black pepper from the Malabar coast of Kerala and from Karnataka, graded by bulk density.',
+      about=['Kerala is the original home of black pepper. We source whole black pepper from growers and traders in Kerala and Karnataka and grade it by bulk density, the main measure buyers use to compare lots.',
+             'Garbled grades such as Malabar MG1 and Tellicherry TGSEB are available on request. Every lot is cleaned, checked against your sample and tested before shipment.'],
+      grades=[('By bulk density', 'Lots offered by grams per litre, to match your spec.'), ('Malabar MG1', 'Malabar Garbled grade 1, on request.'), ('Tellicherry TGSEB', 'Extra bold berries, on request.')],
+      facts=[('Origin', 'Kerala and Karnataka'), ('Form', 'Whole, cleaned'), ('Packing', 'Bags to your spec, e.g. 25 kg or 50 kg'), ('Terms', 'FOB, CFR or CIF')],
+      checks=CHECKS_SPICE + ['Bulk density and light berries'], uses=['Spice importers and wholesalers', 'Grinders and blenders', 'Food manufacturers', 'Supermarkets']),
+ dict(slug='coconut', name='Coconut', hs='0801 19', img='b-coconut-shells', alt='Husked coconuts with coir',
+      gal=[('coconut-farm', 'Coconut palms on a farm in Kerala'), ('coconuts-brown', 'Brown mature coconuts'), ('coconut', 'Coconuts')],
+      lede='Semi-husked mature coconuts from Kerala, Karnataka and Tamil Nadu, packed in mesh bags and shipped by the container.',
+      about=['Semi-husked coconuts keep a tuft of husk on top, which protects the eyes and helps the nut keep longer in transit. They suit retail shelves, kitchens and food processors.',
+             'We buy mature nuts from farms and traders across South India, sort them by size and weight, and reject cracked or sprouting nuts before packing.'],
+      grades=[('By size and weight', 'Nuts sorted by weight bands to your spec.'), ('Mature, semi-husked', 'Brown nuts with the top tuft of husk.')],
+      facts=[('Origin', 'Kerala, Karnataka and Tamil Nadu'), ('Form', 'Semi-husked, mature'), ('Packing', 'Mesh bags, by the container'), ('Terms', 'FOB, CFR or CIF')],
+      checks=['Size and weight', 'Maturity and water content', 'No cracks, mould or sprouting', 'Count per bag'], uses=['Supermarkets and retail chains', 'Fruit and vegetable wholesalers', 'Restaurants and caterers', 'Food processors']),
+ dict(slug='cashew-kernels', name='Cashew kernels', hs='0801 32', img='cashew', alt='Whole white cashew kernels',
+      gal=[('b-spices', 'Whole spices and nuts'), ('warehouse', 'Warehouse with stacked goods'), ('container-yard', 'Containers at a port')],
+      lede='White whole cashew kernels and splits from Kollam, Kerala, the home of Indian cashew processing.',
+      about=['Whole cashew kernels are graded by size: the number in the grade is roughly how many kernels make up one pound, so W180 is the largest and W450 the smallest.',
+             'We work with processors in Kollam. Kernels are vacuum-packed to keep them fresh and are checked for moisture, breakage and pests before they ship.'],
+      grades=[('W180', 'King size, the largest whole kernels.'), ('W240', 'Large whole kernels.'), ('W320', 'The most traded whole grade.'), ('W450', 'Smaller whole kernels, good value.'), ('Splits and pieces', 'For bakery, sweets and cooking.')],
+      facts=[('Origin', 'Kollam, Kerala'), ('Form', 'White whole kernels, splits and pieces'), ('Packing', 'Vacuum-packed tins or pouches, 2 × 10 kg cartons'), ('Terms', 'FOB, CFR or CIF')],
+      checks=['Moisture', 'Grade count and breakage', 'Colour', 'Insects and foreign matter'], uses=['Dry fruit importers and wholesalers', 'Bakeries and sweet makers', 'Supermarkets', 'Food manufacturers']),
+ dict(slug='onion', name='Onion', hs='0703 10', img='onion', alt='A pile of red onions',
+      gal=[('truck-road', 'A truck on the road'), ('container-yard', 'Containers at a port'), ('forklift-warehouse', 'Forklift in a warehouse')],
+      lede='Fresh red onion from Nashik, Maharashtra and Karnataka, sized and packed in mesh bags for the container.',
+      about=['Nashik is India\'s largest onion market. We buy fresh red onion by size, cure it, and sort out soft, sprouted or damaged bulbs before packing.',
+             'Onion ships in ventilated or reefer containers so it arrives firm. Sizes and bag weights are set to your market.'],
+      grades=[('40–60 mm', 'Medium bulbs, the standard size for most markets.'), ('55 mm and above', 'Large bulbs, on request.')],
+      facts=[('Origin', 'Nashik, Maharashtra and Karnataka'), ('Form', 'Fresh red onion, cured'), ('Packing', 'Mesh bags of 10, 25 or 50 kg, by the container'), ('Terms', 'FOB, CFR or CIF')],
+      checks=['Size', 'Firmness and dry skin', 'No sprouting or rot', 'Bag weight'], uses=['Fruit and vegetable wholesalers', 'Supermarkets', 'Hotels and restaurants', 'Food processors']),
+ dict(slug='plastic-food-containers', name='Plastic food containers', hs='', kind='Packaging', img='pack-containers', alt='Clear plastic takeaway containers with lids',
+      gal=[('van-loading', 'Goods being loaded into a van'), ('warehouse', 'Warehouse with stacked goods')],
+      lede='Round and rectangular takeaway containers with lids, in the RO and RE size series, for kitchens, caterers and takeaway.',
+      about=['Clear plastic containers with lids, for takeaway, cloud kitchens, caterers and food retail. Each size comes with a matching lid.',
+             'We supply them across Kerala through our distribution and can quote larger quantities for export.'],
+      grades=None, sizes=True,
+      facts=[('Shapes', 'Round (RO) and rectangular (RE)'), ('Sizes', 'RO16, RO24, RE12, RE16, RE24, RE28, RE32, RE38'), ('Supply', 'Kerala distribution and export')],
+      checks=['Size and lid fit', 'Clarity and finish', 'Carton count'], uses=['Restaurants and takeaways', 'Cloud kitchens', 'Caterers', 'Bakeries and sweet shops']),
+ dict(slug='aluminium-foil-containers', name='Aluminium foil containers', hs='', kind='Packaging', img='pack-foil', alt='Aluminium foil food containers',
+      gal=[('van-loading', 'Goods being loaded into a van'), ('warehouse', 'Warehouse with stacked goods')],
+      lede='Aluminium foil containers with lids, and foil rolls, for kitchens, caterers and takeaway.',
+      about=['Foil containers hold heat, go into the oven and stack well, which is why caterers and takeaways use them for hot food.',
+             'We supply foil containers and rolls across Kerala through our distribution. Tell us the sizes you use and we will quote.'],
+      grades=None,
+      facts=[('Range', 'Foil containers with lids, foil rolls'), ('Supply', 'Kerala distribution and export')],
+      checks=['Size and lid fit', 'Foil gauge', 'Carton count'], uses=['Restaurants and takeaways', 'Caterers', 'Cloud kitchens', 'Bakeries']),
+ dict(slug='paper-food-packaging', name='Paper food packaging', hs='', kind='Packaging', img='pack-paper', alt='Kraft paper food boxes and bags',
+      gal=[('van-loading', 'Goods being loaded into a van'), ('warehouse', 'Warehouse with stacked goods')],
+      lede='Paper cups, kraft boxes, bowls and bags, and food-wrapping paper.',
+      about=['Paper packaging for food service and retail: cups, kraft boxes, bowls, bags and wrapping paper.',
+             'We supply it across Kerala through our distribution. Tell us the items and sizes you need and we will quote.'],
+      grades=None,
+      facts=[('Range', 'Cups, kraft boxes, bowls, bags, wrapping paper'), ('Supply', 'Kerala distribution and export')],
+      checks=['Size and print', 'Food-grade material', 'Carton count'], uses=['Cafés and bakeries', 'Restaurants and takeaways', 'Cloud kitchens', 'Shops and supermarkets']),
+]
+PD_BY = {d['name']: d for d in PD}
+PD_FILE = lambda d: f"product-{d['slug']}.html"
+PD_ALIAS = {'Plastic food containers': 'plastic-food-containers', 'Aluminium': 'aluminium-foil-containers', 'Paper': 'paper-food-packaging'}
+
+
+def pd_body(d):
+    q = urllib.parse.quote(d['name'])
+    pk = d.get('kind') == 'Packaging'
+    quote = f'./?product={q}{"&amp;type=local" if pk else ""}#contact'
+    facts = ([('HS code', d['hs'])] if d['hs'] else []) + d['facts']
+    gal = ''.join(f'<img loading="lazy" decoding="async" src="images/{i}.jpg" alt="{a}">' for i, a in d['gal'])
+    grades = ''
+    if d.get('grades'):
+        grades = f'''<section class="band pd-gr"><div class="wrap"><div class="sh"><span class="kick">Grades</span><h2>Grades we supply</h2></div>
+  <div class="pd-cards">{''.join(f'<div class="pd-card"><h3>{g}</h3><p>{t}</p></div>' for g, t in d['grades'])}</div></div></section>'''
+    if d.get('sizes'):
+        grades = f'''<section class="band pd-gr"><div class="wrap"><div class="sh"><span class="kick">Sizes</span><h2>Container sizes</h2></div>
+  <div class="pd-cards sz">{''.join(f'<div class="pd-card"><h3>{c}</h3><p>{sh}, {oz} ({ml})</p></div>' for c, sh, oz, ml in SIZES)}</div></div></section>'''
+    others = ''.join(f'<a class="pd-o" href="{PD_FILE(o)}"><img loading="lazy" decoding="async" src="images/{o["img"]}.jpg" alt=""><span>{o["name"]}</span></a>' for o in PD if o is not d)
+    return f'''<section class="ptitle pd-title">
+  <img src="images/{d['img']}.jpg" alt="" fetchpriority="high">
+  <div class="wrap"><p class="crumb"><a href="./">Home</a> / <a href="./#products">Products</a> / {d['name']}</p><span class="pd-tag">{'Food packaging' if pk else 'HS ' + d['hs']}</span><h1>{d['name']}</h1><p class="lede">{d['lede']}</p>
+  <div class="pd-cta"><a class="btn red" href="{quote}">Get a quote <span class="ar">→</span></a><a class="btn line" href="{WA}">WhatsApp us</a></div></div>
+</section>
+<section class="band"><div class="wrap pd-top">
+  <div class="pd-media"><img class="pd-main" loading="eager" src="images/{d['img']}.jpg" alt="{d['alt']}"><div class="pd-thumbs">{gal}</div></div>
+  <div class="pd-info"><span class="kick">About this product</span><h2>{d['name']} from Alcanza</h2>{''.join(f'<p>{x}</p>' for x in d['about'])}
+    <dl class="pd-facts">{''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts)}</dl></div>
+</div></section>
+{grades}
+<section class="band pd-qc"><div class="wrap pd-two">
+  <div class="pd-box"><span class="kick">Quality</span><h2>What we check before it ships</h2><ul class="pd-list">{''.join(f'<li>{ico("check")}<span>{c}</span></li>' for c in d['checks'])}</ul></div>
+  <div class="pd-box"><span class="kick">{'Who buys it' if True else ''}</span><h2>Who we supply</h2><ul class="pd-list">{''.join(f'<li>{ico("check")}<span>{c}</span></li>' for c in d['uses'])}</ul>
+  {'' if pk else '<p class="pd-note">Each export shipment comes with a commercial invoice, packing list, certificate of origin, phytosanitary certificate and lab report, and is tracked in 19 steps in our Alcanza Trade app.</p>'}</div>
+</div></section>
+<section class="cta"><div class="wrap">
+  <h2>Ready to order {d['name'].lower()}?</h2>
+  <a class="btn white" href="{quote}">Get a quote <span class="ar">→</span></a>
+</div></section>
+<section class="band pd-more"><div class="wrap"><div class="sh row"><div><span class="kick">More products</span><h2>Other products we supply</h2></div><a class="lk" href="./#products">All products <span class="ar">→</span></a></div>
+  <div class="pd-others">{others}</div></div></section>'''
+
+
+for d in PD:
+    pages[PD_FILE(d)] = page('product', f"{d['name']} · Alcanza Global Exim", f"{d['name']} from Alcanza Global Exim LLP: {d['lede']}", pd_body(d))
+
+
 for name, txt in pages.items():
     assert '{' + '{' not in txt
     open(os.path.join(ROOT, name), 'w').write(txt)

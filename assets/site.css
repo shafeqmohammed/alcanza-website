@@ -1053,3 +1053,57 @@ section[id],[id].band,#packaging,#contact,#quote{scroll-margin-top:96px}
 header.site .hq{flex-shrink:0;white-space:nowrap}
 /* mid-width desktops: phone collapses to its round icon so nothing gets squeezed */
 @media (max-width:1700px){header.site .call span{display:none}}
+/* ---- product detail pages (2026-12-21) ---- */
+.pc .im{display:block}.pc h3 a{color:inherit;text-decoration:none}.pc h3 a:hover{color:var(--red)}
+.pc-l{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:auto}.pc-l .lk.q{color:var(--mute);font-weight:600}
+.pd-tag{display:inline-block;margin:8px 0 10px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font:700 12px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.pd-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.pd-cta .btn.line{color:#fff;border-color:rgba(255,255,255,.5)}
+.pd-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.pd-media{display:grid;gap:12px}
+.pd-main{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(20,23,31,.14)}
+.pd-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pd-thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.pd-thumbs img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,23,31,.16)}
+.pd-info h2{margin:.25em 0 .5em}.pd-info p{color:var(--mute);line-height:1.65}
+.pd-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:24px 0 0;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pd-facts div:last-child:nth-child(odd){grid-column:1/-1}
+.pd-facts div{background:var(--card);padding:14px 16px}.pd-facts dt{font:700 11px/1.2 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}.pd-facts dd{margin:0;font-weight:600;font-size:15px}
+.pd-gr{background:var(--soft,#F4F5F8)}
+.pd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:22px}
+.pd-card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:14px;padding:18px}
+.pd-card h3{font-size:18px;margin:0 0 6px}.pd-card p{margin:0;color:var(--mute);font-size:15px}
+.pd-cards.sz{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.pd-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pd-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.pd-box h2{font-size:clamp(22px,2.4vw,30px);margin:.25em 0 .6em}
+.pd-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}.pd-list li{display:flex;gap:10px;align-items:flex-start}.pd-list svg{width:20px;height:20px;color:var(--red);flex:0 0 20px;margin-top:2px}
+.pd-note{margin:18px 0 0;color:var(--mute);font-size:14px;line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+.pd-others{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
+.pd-o{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:1;text-decoration:none;color:#fff}
+.pd-o img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.pd-o:hover img{transform:scale(1.06)}
+.pd-o::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,16,.8),transparent 60%)}
+.pd-o span{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;font:700 15px/1.25 Montserrat,sans-serif}
+@media (max-width:900px){.pd-top,.pd-two{grid-template-columns:1fr}}
+@media (max-width:640px){.pd-facts{grid-template-columns:1fr}.pd-others{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.pd-o{flex:0 0 42%;scroll-snap-align:start}.pd-thumbs{gap:8px}}
+/* ---- Trade app showcase (2026-12-21) ---- */
+.appx-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:28px;align-items:end;margin-top:26px}
+.appx-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.appx-tabs button{border:0;background:none;padding:9px 16px;border-radius:999px;font:600 14px Inter,sans-serif;color:var(--mute);cursor:pointer}
+.appx-tabs button[aria-selected=true]{background:var(--ink,#14171F);color:#fff}
+.appx-frame{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(20,23,31,.28)}
+.appx-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#ECEDF1;border-bottom:1px solid var(--line)}
+.appx-bar i{width:10px;height:10px;border-radius:50%;background:#D3D5DB}.appx-bar i:first-child{background:#E63323}
+.appx-bar span{margin-left:10px;font:600 12px Inter,sans-serif;color:var(--mute)}
+.appx-shots img{display:block;width:100%;height:auto}
+.appx-shots img:not([hidden]){animation:appxIn .45s ease}
+@keyframes appxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.appx-ph{border:8px solid #14171F;border-radius:34px;overflow:hidden;background:#14171F;box-shadow:0 30px 60px -20px rgba(20,23,31,.35);aspect-ratio:390/844}
+.appx-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px}
+.appx-pts{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.appx-pts li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.appx-pts svg{width:22px;height:22px;color:var(--red);flex:0 0 22px}.appx-pts b{display:block;font-family:Montserrat,sans-serif}.appx-pts span{color:var(--mute);font-size:14px}.appx-pts b{color:var(--text,inherit);font-size:15px}
+.appx-note{margin:12px 0 0;font-size:12px;color:var(--mute)}
+@media (max-width:900px){.appx-grid{grid-template-columns:1fr}.appx-phone{display:none}.appx-pts{grid-template-columns:1fr}}
+.appx-shots img[hidden]{display:none}
+.appx-shots{aspect-ratio:1440/680;overflow:hidden}.appx-shots img{height:100%;object-fit:cover;object-position:top}
