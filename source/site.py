@@ -27,6 +27,14 @@ I = {  # stroke icons, 24x24
  'phone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
  'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
  'pin': '<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/>',
+ 'nut': '<path d="M12 3c4 0 7 3 7 7 0 5-4 11-7 11s-7-6-7-11c0-4 3-7 7-7Z"/><path d="M12 7v10"/>',
+ 'apple': '<path d="M12 7c-3-2-8-1-8 5 0 5 3 9 5 9 1 0 2-.5 3-.5s2 .5 3 .5c2 0 5-4 5-9 0-6-5-7-8-5Z"/><path d="M12 7c0-2 1-4 3-4"/>',
+ 'drop': '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>',
+ 'grain': '<path d="M12 21V9"/><path d="M12 9c-2-1-3-3-3-5 2 0 3 1 3 3 0-2 1-3 3-3 0 2-1 4-3 5Z"/><path d="M12 15c-2-1-4-1-5-3 2-1 4 0 5 1 1-1 3-2 5-1-1 2-3 2-5 3Z"/>',
+ 'cart': '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 8H6.5"/>',
+ 'monitor': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+ 'tool': '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/>',
+ 'shirt': '<path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c0 2-2 3-4 3S8 5 8 3Z"/>',
  'box': '<path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
 }
 ico = lambda k, c='': f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"{" class=%s" % chr(34)+c+chr(34) if c else ""}>{I[k]}</svg>'
@@ -81,7 +89,7 @@ def page(slug, title, desc, body):
 <footer class="site">
   <div class="wrap cols">
     <div><a class="logo" href="./" aria-label="Alcanza Global Exim, home">{LOGO}</a>
-      <p>Export of Indian spices and coconut to the Gulf and Asia, imports into the UAE, and wholesale distribution across Kerala. Every order tracked in our Alcanza Trade app.</p></div>
+      <p>General exporter of Indian goods, from food and agri commodities to consumer, electronic and industrial products, to the Gulf and Asia. Imports into the UAE and wholesale distribution across Kerala. Every order tracked in our Alcanza Trade app.</p></div>
     <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="gallery.html">Shipment gallery</a></li><li><a href="./#process">How we work</a></li><li><a href="./#registrations">Registrations</a></li></ul></div>
     <div><h4>Services</h4><ul><li><a href="./#services">Export from India</a></li><li><a href="./#services">Import into the UAE</a></li><li><a href="./#kerala">Kerala distribution</a></li><li><a href="./#packaging">Food packaging</a></li><li><a href="./#tracking">Order tracking</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="mailto:sales@alcanzaglobalexim.com">sales@alcanzaglobalexim.com</a></li><li><a href="{WA}">WhatsApp +91 85908 48025</a></li><li>Dubai, United Arab Emirates</li><li>Thiruvananthapuram, Kerala, India</li><li><a href="{TRADE}" target="_blank" rel="noopener">Trade Desk login ↗</a></li></ul></div>
@@ -107,6 +115,18 @@ P = [
  ('Coconut', 'Semi-husked, mature', '0801 19', 'Kerala, Karnataka and Tamil Nadu', 'Mesh bags, by the container', 'b-coconut-shells', 'Husked coconuts with coir'),
  ('Cashew kernels', 'W180, W240, W320, W450 and splits', '0801 32', 'Kollam, Kerala, the home of Indian cashew processing', 'Vacuum-packed tins or pouches, 2 × 10 kg cartons', 'cashew', 'Whole white cashew kernels'),
  ('Onion', 'Red onion, 40–60 mm and above', '0703 10', 'Nashik, Maharashtra and Karnataka', 'Mesh bags of 10, 25 or 50 kg, by the container', 'onion', 'A pile of red onions'),
+]
+CATS = [
+ ('leaf', 'Spices and condiments', 'Dried red chilli, black pepper, cardamom, turmeric', ['dried-red-chilli', 'black-pepper']),
+ ('nut', 'Nuts and dry fruits', 'Cashew kernels and other nuts', ['cashew-kernels']),
+ ('apple', 'Fresh fruit and vegetables', 'Onion and seasonal produce', ['onion']),
+ ('drop', 'Coconut products', 'Coconut, desiccated coconut, coconut oil, coir', ['coconut']),
+ ('grain', 'Rice, grains and pulses', 'Basmati and non-basmati rice, pulses, flour', []),
+ ('cart', 'FMCG and packaged foods', 'Packaged foods, beverages, household goods', []),
+ ('box', 'Food packaging and disposables', 'Plastic, aluminium and paper food packaging', ['plastic-food-containers', 'aluminium-foil-containers', 'paper-food-packaging']),
+ ('monitor', 'Computer peripherals and electronics', 'Keyboards, mice, cables, accessories, small electronics', []),
+ ('tool', 'Industrial and engineering goods', 'Hardware, tools, machinery parts, building materials', []),
+ ('shirt', 'Textiles and home goods', 'Garments, home textiles, kitchenware, handicrafts', []),
 ]
 MORE = ['Cardamom', 'Turmeric', 'Desiccated coconut', 'Coconut oil', 'Coir products', 'Fresh fruit and vegetables']
 TS = [('Order and payment', ['Order confirmed (PO signed)', 'Payment terms accepted', 'Advance received or LC opened']),
@@ -167,19 +187,19 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
     <div class="slides">
       <div class="hs on" data-d="9" aria-roledescription="slide" aria-label="1 of 3">
         <span class="kick">Export from India</span>
-        <h1>Spices and coconut, from the farm gate <em>to your port.</em></h1>
-        <p>Black pepper, dried red chilli, coconut, cashew kernels and onion, sourced at origin, checked against your specification and shipped on FOB, CFR or CIF terms.</p>
+        <h1>Sourced in India, <em>delivered to your port.</em></h1>
+        <p>Food and agri commodities, FMCG, packaging, computer peripherals and industrial goods, sourced from trusted growers and makers, checked against your specification and shipped on FOB, CFR or CIF terms.</p>
         <div class="ctas"><a class="btn red" href="#contact" data-type="export">Get an export quote <span class="ar">→</span></a><a class="btn line" href="#products">Our products</a></div>
       </div>
       <div class="hs" data-d="9" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
         <span class="kick">Quality at origin</span>
         <h2 class="h1">Bought by grade, <em>checked</em> before it ships.</h2>
-        <p>From the chilli yards of Guntur to the pepper and coconut farms of Kerala: pre-shipment samples, lab reports and inspection at stuffing when you ask for it.</p>
+        <p>From farms and factories across India: pre-shipment samples, lab reports and inspection at stuffing when you ask for it, whatever the product.</p>
         <div class="ctas"><a class="btn red" href="#contact">Request a sample <span class="ar">→</span></a><a class="btn line" href="#products">Our products</a></div>
       </div>
       <div class="hs" data-d="9" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
         <span class="kick">Now distributing in Kerala</span>
-        <h2 class="h1">Graded spices, delivered <em>across Kerala.</em></h2>
+        <h2 class="h1">Food products and FMCG, <em>across Kerala.</em></h2>
         <p>Wholesale food products and FMCG from our Thiruvananthapuram office to supermarkets, stores, hotels and caterers, with every order tracked until it reaches your hands.</p>
         <div class="ctas"><a class="btn red" href="#contact" data-type="local">Become a stockist <span class="ar">→</span></a><a class="btn line" href="#kerala">Kerala supply</a></div>
       </div>
@@ -190,8 +210,8 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
 </section>
 
 <section class="strip" id="services" aria-label="Services"><div class="wrap">
-  <a class="svc" href="#products"><span class="n">01</span><div class="ic">{ico('ship')}</div><h3>Export from India</h3><p>Container loads of chilli, pepper and coconut to the Gulf and Asia.</p></a>
-  <a class="svc" href="#contact" data-type="export"><span class="n">02</span><div class="ic">{ico('import')}</div><h3>Import into the UAE</h3><p>Graded Indian produce cleared through UAE customs for trade buyers.</p></a>
+  <a class="svc" href="#products"><span class="n">01</span><div class="ic">{ico('ship')}</div><h3>Export from India</h3><p>Container loads of food, consumer and industrial goods to the Gulf and Asia.</p></a>
+  <a class="svc" href="#contact" data-type="export"><span class="n">02</span><div class="ic">{ico('import')}</div><h3>Import into the UAE</h3><p>Indian goods cleared through UAE customs for trade buyers.</p></a>
   <a class="svc" href="#kerala"><span class="n">03</span><div class="ic">{ico('van')}</div><h3>Kerala distribution</h3><p>Wholesale food products and FMCG across Kerala.</p></a>
   <a class="svc" href="#tracking"><span class="n">04</span><div class="ic">{ico('track')}</div><h3>Order tracking</h3><p>19 steps logged with photos and videos, day 1 to delivery.</p></a>
 </div></section>
@@ -202,16 +222,18 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
   <div>
     <span class="kick">About Alcanza</span>
     <h2>Rooted in Kerala, trading from Dubai</h2>
-    <p class="lede">Alcanza Global Exim LLP connects India's spice and coconut growers with buyers in the Gulf and beyond, and now supplies shops and kitchens across Kerala. Alcanza means "reach" in Spanish and Portuguese, and that is what we help buyers and growers do.</p>
+    <p class="lede">Alcanza Global Exim LLP connects Indian growers, processors and manufacturers with buyers in the Gulf and beyond, across food, consumer and industrial categories, and supplies shops and kitchens across Kerala. Alcanza means "reach" in Spanish and Portuguese, and that is what we help buyers and growers do.</p>
     <ul class="ticks"><li>Bought by grade and specification, checked against a sample before shipping</li><li>Clear prices, clear terms and documents on time, with no surprises at the port</li><li>One named contact for every buyer, on WhatsApp, email or in person</li></ul>
-    <div class="stats" aria-label="Alcanza in numbers"><div class="ct"><b>5</b><span>Export products</span></div><div class="ct"><b>4</b><span>First markets</span></div><div class="ct"><b>19</b><span>Tracking steps</span></div><div class="ct"><b>2</b><span>Offices</span></div></div>
+    <div class="stats" aria-label="Alcanza in numbers"><div class="ct"><b>10</b><span>Product categories</span></div><div class="ct"><b>4</b><span>First markets</span></div><div class="ct"><b>19</b><span>Tracking steps</span></div><div class="ct"><b>2</b><span>Offices</span></div></div>
     <div class="ctas"><a class="btn ink" href="about.html">More about us <span class="ar">→</span></a><a class="btn line" href="gallery.html">See the gallery</a></div>
   </div>
 </div></section>
 
 
 <section class="band" id="products"><div class="wrap">
-  <div class="sh row"><div><span class="kick">Our products</span><h2>Spices, nuts, onion and food packaging</h2></div><p class="lede">Grades, packing and specifications are agreed per order and confirmed against a sample before shipment. Food packaging comes in plastic, aluminium and paper.</p></div>
+  <div class="sh row"><div><span class="kick">What we export</span><h2>One partner for everything you source from India</h2></div><p class="lede">We are a general exporter. Tell us the product, specification and quantity, and we find the right maker, check the goods and ship them. Specifications are confirmed against a sample before shipment.</p></div>
+  <div class="cats">{''.join(f'<a class="cat" href="{("product-" + sl[0] + ".html") if len(sl) == 1 else "#contact"}"{"" if len(sl) == 1 else f' data-product="{html.escape(n)}"'}><span class="ic">{ico(i)}</span><b>{n}</b><small>{ex}</small>{f'<em>{len(sl)} product page' + ('s' if len(sl) > 1 else '') + '</em>' if sl else '<em>Sourced to order</em>'}</a>' for i, n, ex, sl in CATS)}</div>
+  <div class="sh row featx"><div><span class="kick">Featured products</span><h3 class="h2s">Products we ship today</h3></div></div>
   <div class="pgrid">{''.join(f"""<article class="pc"><a class="im" href="product-{n.lower().replace(' ', '-')}.html" aria-label="{n} details"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">HS {hs}</span></a><div class="body"><h3><a href="product-{n.lower().replace(' ', '-')}.html">{n}</a></h3><dl><dt>Grades</dt><dd>{g}</dd><dt>Origin</dt><dd>{o}</dd><dt>Packing</dt><dd>{pk}</dd></dl><div class="pc-l"><a class="lk" href="product-{n.lower().replace(' ', '-')}.html">View details <span class="ar">→</span></a><a class="lk q" href="#contact" data-product="{n}" data-type="export">Get a quote</a></div></div></article>""" for n, g, hs, o, pk, img, alt in P)}{''.join(f"""<article class="pc"><a class="im" href="product-{PKS[n]}.html" aria-label="{n} details"><img loading="lazy" decoding="async" src="images/{img}.jpg" alt="{alt}"><span class="hs6">Packaging</span></a><div class="body"><h3><a href="product-{PKS[n]}.html">{n}</a></h3><p class="muted" style="font-size:15px">{t}</p><div class="pc-l"><a class="lk" href="product-{PKS[n]}.html">View details <span class="ar">→</span></a><a class="lk q" href="#packaging">See sizes</a></div></div></article>""" for n, t, img, alt in PACK)}</div>
   <div class="more"><span class="muted">Also on request:</span>{''.join(f'<span class="chip">{m}</span>' for m in MORE)}</div>
   <div class="sizes" id="packaging"><div class="szh"><span class="kick">Food packaging</span><h3>Container sizes for kitchens, caterers and stores</h3><p class="note">Plastic, aluminium and paper. Tell us the size, material and quantity, and we quote by the carton.</p></div><div class="sz">{''.join(f'<a href="#contact" data-product="Food container {c}" data-type="local"><b>{c}</b><span>{sh}</span><small>{oz} · {ml.replace('about ', '~')}</small></a>' for c, sh, oz, ml in SIZES)}</div></div>
@@ -306,7 +328,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
         <label class="f">Country or city *<input name="country" required maxlength="80" placeholder="e.g. UAE, or Kochi"></label>
         <label class="f">Phone or WhatsApp<input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+971 … or +91 …"></label>
         <label class="f full">Email<input name="email" type="email" maxlength="160" autocomplete="email"></label>
-        <label class="f">Product *<select id="q-product" name="product" required><option value="">Choose a product</option><optgroup label="Spices, nuts and produce">{''.join(f'<option>{html.escape(p[0])}</option>' for p in P)}</optgroup><optgroup label="Food packaging">{''.join(f'<option>{html.escape(x)}</option>' for x in ['Plastic food containers', 'Aluminium foil containers', 'Paper food packaging'] + ['Food container ' + z[0] for z in SIZES])}</optgroup><optgroup label="Also on request">{''.join(f'<option>{html.escape(m)}</option>' for m in MORE)}</optgroup><option value="__other">Something else</option></select></label>
+        <label class="f">Product *<select id="q-product" name="product" required><option value="">Choose a product</option><optgroup label="Spices, nuts and produce">{''.join(f'<option>{html.escape(p[0])}</option>' for p in P)}</optgroup><optgroup label="Food packaging">{''.join(f'<option>{html.escape(x)}</option>' for x in ['Plastic food containers', 'Aluminium foil containers', 'Paper food packaging'] + ['Food container ' + z[0] for z in SIZES])}</optgroup><optgroup label="Product categories">{"".join(f"<option>{html.escape(c[1])}</option>" for c in CATS)}</optgroup><optgroup label="Also on request">{''.join(f'<option>{html.escape(m)}</option>' for m in MORE)}</optgroup><option value="__other">Something else</option></select></label>
         <label class="f full other-only" hidden>Which product? *<input name="product_other" maxlength="160" placeholder="e.g. Teja S17 dried red chilli, 5 kg packs"></label>
         <label class="f">Quantity<input name="quantity" maxlength="80" placeholder="e.g. 1 × 40ft, or 50 kg a week"></label>
         <label class="f exp-only">Delivery terms<select name="incoterm"><option value="">Not sure yet</option><option>FOB</option><option>CFR</option><option>CIF</option></select></label>
@@ -351,8 +373,8 @@ about = f'''<section class="ptitle">
   <div>
     <span class="kick">Who we are</span>
     <h2>Rooted in Kerala, trading from Dubai</h2>
-    <p class="lede">Alcanza Global Exim LLP is an India-registered export and import company. Our office in Thiruvananthapuram works with farmers, aggregators and processors across Kerala and South India, and runs our Kerala distribution. Our Dubai office looks after buyers in the UAE and the wider Gulf.</p>
-    <p class="lede">We trade a focused range: dried red chilli, black pepper, coconut, cashew kernels and onion, plus related spice and coconut products. Each one is bought by grade and checked against a sample before it ships.</p>
+    <p class="lede">Alcanza Global Exim LLP is an India-registered export and import company. Our office in Thiruvananthapuram works with farmers, processors and manufacturers across India, and runs our Kerala distribution. Our Dubai office looks after buyers in the UAE and the wider Gulf.</p>
+    <p class="lede">We are a general exporter. Today we ship dried red chilli, black pepper, coconut, cashew kernels, onion and food packaging, and we source to order across rice and pulses, FMCG, computer peripherals and electronics, industrial goods, textiles and home goods. Every product is bought to specification and checked against a sample before it ships.</p>
     <a class="btn red" href="./#contact">Talk to us <span class="ar">→</span></a>
   </div>
   <img loading="lazy" decoding="async" class="ph2" src="images/spices.jpg" alt="Open sacks of spices in a market">
@@ -379,8 +401,8 @@ about = f'''<section class="ptitle">
 <section class="band alt"><div class="wrap">
   <div class="sh"><span class="kick">What we do</span><h2>Export, import and Kerala distribution</h2></div>
   <div class="cards">
-    <div class="cd"><div class="ic">{ico('ship')}</div><h3>Export from India</h3><p>Container loads of chilli, pepper and coconut on FOB, CFR or CIF terms, with full export documents.</p></div>
-    <div class="cd"><div class="ic">{ico('import')}</div><h3>Import into the UAE</h3><p>Graded Indian produce brought into the UAE and cleared through customs for trade buyers.</p></div>
+    <div class="cd"><div class="ic">{ico('ship')}</div><h3>Export from India</h3><p>Food, agri, consumer, electronic and industrial goods on FOB, CFR or CIF terms, with full export documents.</p></div>
+    <div class="cd"><div class="ic">{ico('import')}</div><h3>Import into the UAE</h3><p>Indian goods brought into the UAE and cleared through customs for trade buyers.</p></div>
     <div class="cd"><div class="ic">{ico('van')}</div><h3>Kerala distribution</h3><p>Wholesale food products and FMCG for supermarkets, stores, hotels and caterers across Kerala.</p></div>
     <div class="cd"><div class="ic">{ico('track')}</div><h3>Order tracking</h3><p>Every order tracked in 19 steps in our Alcanza Trade app, with photos and videos. <a href="./#tracking">See how</a></p></div>
   </div>
@@ -445,9 +467,9 @@ gallery = f'''<section class="ptitle">
 <dialog class="lb" aria-label="Photo viewer"><img id="lbimg" alt=""><p id="lbcap"></p><div class="lbx"><button type="button" id="lbp" aria-label="Previous photo">←</button><button type="button" id="lbc">Close</button><button type="button" id="lbn" aria-label="Next photo">→</button></div></dialog>'''
 
 pages = {
- 'index.html': page('home', 'Alcanza Global Exim · Spices and coconut from origin to your port', 'Alcanza Global Exim LLP exports black pepper, dried red chilli (Teja S17, 334, Byadgi), coconut, cashew kernels and onion from India on FOB, CFR and CIF terms, imports into the UAE, and distributes across Kerala. Every order tracked in 19 steps.', home),
- 'about.html': page('about', 'About us · Alcanza Global Exim', 'About Alcanza Global Exim LLP: export, import and Kerala distribution of Indian spices and coconut, with offices in Dubai and Thiruvananthapuram.', about),
- 'gallery.html': page('gallery', 'Gallery · Alcanza Global Exim', 'Photos of export and import shipments, warehouse and distribution, and the spices and coconut Alcanza Global Exim trades.', gallery),
+ 'index.html': page('home', 'Alcanza Global Exim · General exporter from India to the Gulf and Asia', 'Alcanza Global Exim LLP is a general exporter from India: spices, nuts, produce, coconut products, rice and pulses, FMCG, food packaging, computer peripherals, electronics and industrial goods on FOB, CFR and CIF terms, imports into the UAE, and distributes across Kerala. Every order tracked in 19 steps.', home),
+ 'about.html': page('about', 'About us · Alcanza Global Exim', 'About Alcanza Global Exim LLP: general export and import of Indian goods and Kerala distribution, with offices in Dubai and Thiruvananthapuram.', about),
+ 'gallery.html': page('gallery', 'Gallery · Alcanza Global Exim', 'Photos of export and import shipments, warehouse and distribution, and the goods Alcanza Global Exim trades.', gallery),
 }
 # ---------------- product detail pages (Shafeq 2026-12-21) ----------------
 CHECKS_SPICE = ['Moisture', 'Aflatoxin and ochratoxin', 'Pesticide residues', 'Foreign matter and damaged pieces']
