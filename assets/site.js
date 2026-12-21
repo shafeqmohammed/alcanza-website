@@ -7,7 +7,14 @@ const SAVE=navigator.connection&&navigator.connection.saveData;
 /* theme */
 $$('.tgl').forEach(b=>b.addEventListener('click',()=>{const r=d.documentElement,cur=r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('alc-site-theme',n)}catch(e){}}));
 /* menu */
-const menu=$('.menu');if(menu)menu.addEventListener('click',e=>{if(e.target.closest('.drop a'))menu.open=false});
+const menu=$('.menu');if(menu)menu.addEventListener('click',e=>{if(e.target.closest('.drop a'))setTimeout(()=>{menu.open=false},0)});
+/* same-page section links (header, footer, buttons): scroll below the docked header, work in every browser */
+d.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;
+  const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname!==location.pathname||!u.hash||u.hash.length<2)return;
+  let t=null;try{t=d.getElementById(decodeURIComponent(u.hash.slice(1)))}catch(_){}if(!t)return;
+  e.preventDefault();const hd=$('header.site'),off=(hd?hd.getBoundingClientRect().height:0)+8;
+  scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-off),behavior:RM?'auto':'smooth'});
+  if(location.hash!==u.hash)history.pushState(null,'',u.hash);if(menu)setTimeout(()=>{menu.open=false},0)});
 /* year */
 $$('.yr').forEach(e=>e.textContent=new Date().getFullYear());
 /* back to top */
