@@ -192,3 +192,7 @@ if(figs.length&&lb){let cur=0;const vis=()=>figs.filter(f=>!f.hidden);
 /* Trade app showcase tabs */
 (()=>{const tabs=document.querySelectorAll('.appx-tabs button');if(!tabs.length)return;const imgs=document.querySelectorAll('.appx-shots img');
   tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));imgs.forEach(i=>i.hidden=i.dataset.shot!==t.dataset.shot)}))})();
+/* Trade app showcase: light / dark screens */
+(()=>{const sec=document.querySelector('.appx');if(!sec)return;const bs=sec.querySelectorAll('.appx-mode button');
+  bs.forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.mode;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));sec.classList.toggle('dark-on',!!m);
+    sec.querySelectorAll('img[src*="images/app/"]').forEach(i=>{i.src=i.getAttribute('src').replace(/(-dark)?\.jpg$/,m+'.jpg')})}))})();

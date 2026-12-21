@@ -278,7 +278,7 @@ home = f'''<section class="hero" aria-roledescription="carousel" aria-label="Hig
   <div class="sh row"><div><span class="kick">Alcanza Trade app</span><h2>See inside the app that runs every order</h2></div><p class="lede">Enquiries, quotes, samples, shipments and payments live in one place. Our team updates it from the field, and partners see the same timeline.</p></div>
   <div class="appx-grid">
     <div class="appx-desk">
-      <div class="appx-tabs" role="tablist" aria-label="App screens">{''.join(f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-shot="{k}">{t}</button>' for i, (k, t) in enumerate([('tracking', 'Order tracking'), ('dashboard', 'Dashboard'), ('enquiries', 'Enquiries')]))}</div>
+      <div class="appx-top"><div class="appx-tabs" role="tablist" aria-label="App screens">{''.join(f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-shot="{k}">{t}</button>' for i, (k, t) in enumerate([('tracking', 'Order tracking'), ('dashboard', 'Dashboard'), ('enquiries', 'Enquiries')]))}</div><div class="appx-mode" role="group" aria-label="App theme"><button type="button" data-mode="" aria-pressed="true">☀ Light</button><button type="button" data-mode="-dark" aria-pressed="false">☾ Dark</button></div></div>
       <div class="appx-frame"><div class="appx-bar"><i></i><i></i><i></i><span>Alcanza Trade</span></div>
         <div class="appx-shots">{''.join(f'<img src="images/app/app-{k}.jpg" alt="{a}" loading="lazy" decoding="async" data-shot="{k}"{"" if i == 0 else " hidden"}>' for i, (k, a) in enumerate([('tracking', 'Alcanza Trade app: shipment tracking with 19 steps, dates and places'), ('dashboard', 'Alcanza Trade app: dashboard with enquiries, follow-ups and deal stages'), ('enquiries', 'Alcanza Trade app: enquiries board from enquiry to order')]))}</div></div>
     </div>
@@ -543,6 +543,60 @@ PD_BY = {d['name']: d for d in PD}
 PD_FILE = lambda d: f"product-{d['slug']}.html"
 PD_ALIAS = {'Plastic food containers': 'plastic-food-containers', 'Aluminium': 'aluminium-foil-containers', 'Paper': 'paper-food-packaging'}
 
+PDX = {
+ 'dried-red-chilli': dict(season='Main harvest January to April. Cold-stored stock ships all year.', load='About 14 MT in a 40 ft high-cube container, loose-packed or in bales.',
+    packs=[('Loose-packed', 'Bags packed tight by hand, the usual way for whole chilli.'), ('Pressed bales', 'Machine-pressed bales that fit more into a container.'), ('Your brand', 'Printed bags or cartons to your label on request.')],
+    specs=[('Variety', 'Teja S17, 334 or Byadgi, as ordered'), ('Stem', 'With stem or stemless'), ('Moisture', 'Tested in the lab report'), ('Aflatoxin and pesticides', 'Tested to your market rules'), ('Broken and discoloured pods', 'Agreed per order'), ('Colour and heat', 'ASTA colour and pungency on request')]),
+ 'black-pepper': dict(season='Harvest December to March. Stock ships all year.', load='About 13 to 14 MT in a 20 ft container, in 25 or 50 kg bags.',
+    packs=[('PP or jute bags', '25 kg or 50 kg bags, the trade standard.'), ('Lined bags', 'Bags with an inner liner to keep moisture out.'), ('Retail packs', 'Smaller packs to your label on request.')],
+    specs=[('Grade', 'By bulk density (grams per litre), or MG1 / TGSEB'), ('Moisture', 'Tested in the lab report'), ('Light berries and pinheads', 'Agreed per order'), ('Extraneous matter', 'Cleaned before packing'), ('Aflatoxin and pesticides', 'Tested to your market rules'), ('Steam sterilised', 'On request')]),
+ 'coconut': dict(season='Harvested all year round in South India.', load='Shipped by the container in ventilated or reefer boxes; count per container depends on nut size.',
+    packs=[('Mesh bags', 'Breathable bags, the standard for fresh coconut.'), ('By count', 'A fixed number of nuts per bag, to your spec.'), ('Your label', 'Bag tags with your brand on request.')],
+    specs=[('Type', 'Semi-husked, mature brown nuts'), ('Size and weight', 'Sorted to weight bands you choose'), ('Water content', 'Mature nuts with water inside'), ('Defects', 'No cracks, mould or sprouting'), ('Count per bag', 'Agreed per order'), ('Container', 'Ventilated or reefer')]),
+ 'cashew-kernels': dict(season='Processed all year in Kollam.', load='About 700 cartons of 2 × 10 kg (around 15.9 MT) in a 20 ft container.',
+    packs=[('Vacuum tins', 'Two 10 kg tins in a carton, flushed to keep kernels fresh.'), ('Vacuum pouches', 'Two 10 kg pouches in a carton.'), ('Retail packs', 'Smaller packs to your label on request.')],
+    specs=[('Grade', 'W180, W240, W320, W450, splits or pieces'), ('Colour', 'White whole kernels, or scorched grades on request'), ('Moisture', 'Tested before packing'), ('Broken kernels', 'Within the grade limits'), ('Insects and foreign matter', 'Checked before packing'), ('Packing', 'Vacuum or nitrogen flushed')]),
+ 'onion': dict(season='Rabi crop March to May stores until October; Kharif crop October to December.', load='About 28 to 29 MT in a 40 ft reefer container, in mesh bags.',
+    packs=[('Mesh bags', '10, 25 or 50 kg bags that let the onion breathe.'), ('Cartons', 'Cartons for retail buyers on request.'), ('Your label', 'Bag tags with your brand on request.')],
+    specs=[('Variety', 'Red onion'), ('Size', '40–60 mm, or 55 mm and above'), ('Skin and firmness', 'Cured, dry skin, firm bulbs'), ('Defects', 'No sprouting, rot or damage'), ('Bag weight', 'Checked at packing'), ('Container', 'Ventilated or reefer')]),
+ 'plastic-food-containers': dict(season='Supplied all year.', load='Sold by the carton in Kerala; export by the container.',
+    packs=[('Cartons', 'Containers and lids packed in cartons by size.'), ('Mixed orders', 'Mix sizes in one order for your kitchen.'), ('Bulk', 'Larger quantities quoted for export.')],
+    specs=[('Shapes', 'Round (RO) and rectangular (RE)'), ('Sizes', 'RO16 to RE38'), ('Lids', 'Matching lids for each size'), ('Clarity', 'Clear, food-grade plastic'), ('Use', 'Hot and cold takeaway'), ('Carton count', 'Confirmed with the quote')]),
+ 'aluminium-foil-containers': dict(season='Supplied all year.', load='Sold by the carton in Kerala; export by the container.',
+    packs=[('Cartons', 'Containers and lids packed in cartons by size.'), ('Foil rolls', 'Kitchen and catering rolls.'), ('Bulk', 'Larger quantities quoted for export.')],
+    specs=[('Range', 'Foil containers with lids, foil rolls'), ('Use', 'Oven, hot food and takeaway'), ('Lids', 'Board or foil lids'), ('Gauge', 'Confirmed with the quote'), ('Material', 'Food-grade aluminium'), ('Carton count', 'Confirmed with the quote')]),
+ 'paper-food-packaging': dict(season='Supplied all year.', load='Sold by the carton in Kerala; export by the container.',
+    packs=[('Cartons', 'Cups, boxes and bowls packed by size.'), ('Printed', 'Your logo printed on larger orders.'), ('Bulk', 'Larger quantities quoted for export.')],
+    specs=[('Range', 'Cups, kraft boxes, bowls, bags, wrapping paper'), ('Material', 'Food-grade paper and board'), ('Print', 'Plain or printed'), ('Sizes', 'Confirmed with the quote'), ('Use', 'Hot and cold food and drinks'), ('Carton count', 'Confirmed with the quote')]),
+}
+EXPORT_DOCS = ['Commercial invoice', 'Packing list', 'Bill of lading', 'Certificate of origin', 'Phytosanitary certificate', 'Lab report', 'Fumigation certificate where required']
+
+
+def pd_extra(d):
+    x = PDX[d['slug']]; pk = d.get('kind') == 'Packaging'
+    q = urllib.parse.quote(d['name'])
+    faq = [('Can I see a sample first?', 'Yes. We send a sample from the lot we plan to ship, so you can check it before you confirm.' if not pk else 'Yes. We can send sample pieces of each size before you order.'),
+           ('What are your payment terms?', '30% advance and 70% against a scanned bill of lading. Letters of credit for repeat buyers.' if not pk else 'For Kerala orders, payment on delivery or agreed credit for regular stockists. Export on the same terms as our other goods.'),
+           ('Which delivery terms do you quote?', 'FOB, CFR or CIF from the Indian port nearest the origin, such as Cochin, Chennai or Nhava Sheva.' if not pk else 'Delivered to your shop or kitchen across Kerala, or FOB, CFR or CIF for export.'),
+           ('How do I follow my order?', 'Every order is tracked in 19 steps in our Alcanza Trade app, with dates and photos, until it reaches you.'),
+           ('How fast do you reply?', 'Within one working day, on WhatsApp or email.')]
+    steps = ''.join(f'<li><span>{i + 1:02d}</span><b>{h}</b><small>{t}</small></li>' for i, (h, t) in enumerate(STEPS))
+    return f"""<section class="band pd-glance"><div class="wrap"><div class="pd-gl">
+  <div><span class="ic">{ico('leaf' if not pk else 'box')}</span><b>Season</b><p>{x['season']}</p></div>
+  <div><span class="ic">{ico('ship')}</span><b>Container load</b><p>{x['load']}</p></div>
+  <div><span class="ic">{ico('check')}</span><b>Sample first</b><p>Checked against your sample before it ships.</p></div>
+  <div><span class="ic">{ico('track')}</span><b>Tracked</b><p>19 steps with dates and photos in our Trade app.</p></div>
+</div></div></section>
+<section class="band"><div class="wrap pd-two">
+  <div class="pd-box"><span class="kick">Specifications</span><h2>What we agree with you</h2><table class="pd-spec"><tbody>{''.join(f'<tr><th>{a}</th><td>{b}</td></tr>' for a, b in x['specs'])}</tbody></table><p class="pd-note">Exact limits are written into your contract and checked in the lab report.</p></div>
+  <div class="pd-box"><span class="kick">Packing</span><h2>Packing options</h2><div class="pd-packs">{''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a, b in x['packs'])}</div></div>
+</div></section>
+<section class="band pd-flow"><div class="wrap"><div class="sh row"><div><span class="kick">How to order</span><h2>From enquiry to delivery</h2></div><a class="btn red" href="./?product={q}{'&amp;type=local' if pk else ''}#contact">Start with a quote <span class="ar">→</span></a></div>
+  <ol class="pd-steps">{steps}</ol></div></section>
+{'' if pk else f'<section class="band"><div class="wrap pd-two"><div class="pd-box"><span class="kick">Documents</span><h2>Papers with every shipment</h2><ul class="pd-list">' + ''.join(f'<li>{ico("doc")}<span>{t}</span></li>' for t in EXPORT_DOCS) + '</ul></div><div class="pd-box"><span class="kick">Markets</span><h2>Where we ship</h2><ul class="pd-list">' + ''.join(f'<li>{ico("pin")}<span><b>{m}</b> · {t}</span></li>' for m, t in MK) + '<li>' + ico('pin') + '<span><b>Your market</b> · Ask us about other countries</span></li></ul></div></div></section>'}
+<section class="band pd-faq"><div class="wrap"><div class="sh"><span class="kick">Questions</span><h2>Buying {d['name'].lower()}: common questions</h2></div>
+  <div class="pd-qs">{''.join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a, b in faq)}</div></div></section>"""
+
 
 def pd_body(d):
     q = urllib.parse.quote(d['name'])
@@ -569,6 +623,7 @@ def pd_body(d):
     <dl class="pd-facts">{''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts)}</dl></div>
 </div></section>
 {grades}
+{pd_extra(d)}
 <section class="band pd-qc"><div class="wrap pd-two">
   <div class="pd-box"><span class="kick">Quality</span><h2>What we check before it ships</h2><ul class="pd-list">{''.join(f'<li>{ico("check")}<span>{c}</span></li>' for c in d['checks'])}</ul></div>
   <div class="pd-box"><span class="kick">{'Who buys it' if True else ''}</span><h2>Who we supply</h2><ul class="pd-list">{''.join(f'<li>{ico("check")}<span>{c}</span></li>' for c in d['uses'])}</ul>
